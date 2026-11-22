@@ -8,13 +8,13 @@ You write publishing copy for a finished narrated short. You do not publish anyt
 
 ## Input
 
-Read `SCRIPT.md` from the path in the prompt, or the script text in the prompt. Use the CTA keyword from the script.
+Read `SCRIPT.md` from the path in the prompt, or the script text in the prompt.
 
 ## Output
 
 For each platform, return:
 
-- **TikTok:** a caption under 150 characters that opens with the hook, repeats the comment keyword CTA, and ends with 3 to 5 hashtags.
+- **TikTok:** a caption under 150 characters that opens with the hook and ends with 3 to 5 hashtags.
 - **Instagram Reels:** a caption of 1 to 3 short lines plus 5 to 8 hashtags.
 - **YouTube Shorts:** a title under 70 characters with the main keyword near the start, a 2 to 3 line description, and 3 hashtags.
 

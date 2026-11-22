@@ -125,9 +125,6 @@ but a result is the one place they do need the content. Show three short real ph
 of bars. When a prompt asks for X, Y and Z, the result panel shows `+ X · + Y · + Z`; the causal
 link is the point.
 
-**A comment CTA is a chat input:** a rounded input with the keyword typed in and a send button
-that pops when the word lands. Not a big word on its own.
-
 **Scenes may change setting; the language may not.** A video need not stay in one workspace, but
 it keeps one visual identity, palette, typography, icon system and motion language. Connect
 scenes with a meaningful object, image or transition instead of a full reset; use
@@ -320,3 +317,32 @@ a claim, fact-check it like any other and raise a problem rather than quietly re
 **Name both halves when a video does two things.** A how-to that creates and edits must say both
 in the hook and label both in the steps, such as "tạo video" and "edit video". A hook that
 promises only one undersells the video.
+
+**Pick the format before the words.** Any genre works when one narrator can carry it over
+pictures: explainer, mini-documentary, story, news, product or tool discovery, review or
+comparison, tutorial, listicle, commentary, travel or food, brand story, motivational piece, or
+narrated comedy. A skit with several voices, a talking head, an interview, or a music-led piece
+does not fit one voice over pictures. Propose a narrated version, or `/music-to-video` for a
+music-led piece, before writing.
+
+**Find the story first.** Before the first line, settle five things: the core promise, what the
+viewer understands, feels, or can do at the end; the angle; the tension that keeps them watching;
+the proof, concrete examples, figures, or scenes from the source; and the payoff. Then pick the
+structure the story needs instead of one formula, such as hook, explanation, example, takeaway;
+cold open, setup, escalation, reveal, aftermath; problem, failed fixes, solution, demo, caveat;
+claim, evidence, counterpoint, conclusion; question, investigation, discovery, implications; or
+steps toward a visible result.
+
+**The hook earns the next sentence.** Within the first 6 seconds, give a specific reason to keep
+watching: a surprising fact, a contradiction, a vivid moment, a concrete promise, or a familiar
+pain. No greeting and no warm-up. Curiosity must be honest: never hide context in a misleading
+way, and never promise what the video does not deliver.
+
+**One journey, paid off.** Every sentence leads to the next; loose facts in a row are a list, not
+a story. The ending resolves what the hook opened. It may loop back to the hook or leave one open
+question. It never asks for a comment keyword or a follow; the template has no CTA.
+
+**Record the structure in SCRIPT.md.** After the sentences, add a `# Cấu trúc` heading. Under it, on
+`-` lines, give the format, the core promise, and one `- Câu a-b: <beat>, <purpose>` line per
+beat, with the payoff sentence marked. `scriptmd.py` skips these lines. Never put `->` in them, because a `-` line with
+`->` is a respelling. The storyboard reads this section; tone marks set delivery only.

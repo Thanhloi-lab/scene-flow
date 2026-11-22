@@ -24,12 +24,11 @@ if THEME not in ("neon3d", "terra3d", "toon3d", "atlas3d", "cleanui"):
     raise SystemExit("unknown theme: " + THEME)
 
 # ── PER-PROJECT ──────────────────────────────────────────────────────────────────────────
-SC = [("terra" if THEME == "terra3d" else "toon", 0.00), ("cta", 17.50), ("ec", 24.20)] if THEME in ("terra3d", "toon3d") else \
-     [("atlas", 0.00), ("cta", 17.50), ("ec", 24.20)] if THEME == "atlas3d" else \
-     [("neon", 0.00), ("cta", 17.50), ("ec", 24.20)]   # scene id, cut (s)
+SC = [("terra" if THEME == "terra3d" else "toon", 0.00), ("ec", 24.20)] if THEME in ("terra3d", "toon3d") else \
+     [("atlas", 0.00), ("ec", 24.20)] if THEME == "atlas3d" else \
+     [("neon", 0.00), ("ec", 24.20)]   # scene id, cut (s)
 EC_DUR = 2.75                     # the house end card at 2x (5.5 s -> 2.75 s)
 STEPS = ["i-laptopdl", "i-code", "i-send"]       # the step tracker's icons (sprite ids); [] for none
-CTA_WORD = "VIDEO"                # typed into the comment box on its word
 BRAND_NAME = "Soi Repo"
 BRAND_LOGO = "assets/logos/soi-repo-mark.svg"
 SLOGAN = "Slogan của bạn"         # the end card's line (the author's: "AI Agent Agency Việt Nam")
@@ -52,12 +51,6 @@ def probe(path):
 
 VO = probe("assets/audio/voiceover.mp3")
 assert VO, "assets/audio/voiceover.mp3 missing — run scripts/prep-voice.py first"
-if THEME in ("neon3d", "terra3d", "toon3d", "atlas3d"):
-    SC = [(SC[0][0], 0.00), ("cta", round(VO, 2)), ("ec", round(VO + 6.70, 2))]
-    START = dict(SC)
-    END = round(SC[-1][1] + EC_DUR, 2)
-    NEXT = {sid: (SC[k + 1][1] if k + 1 < len(SC) else END) for k, (sid, _) in enumerate(SC)}
-    DUR = {sid: round(NEXT[sid] - START[sid], 2) for sid in START}
 TITLE = json.load(io.open("meta.json", encoding="utf-8")).get("name", "Video")
 
 
@@ -309,19 +302,19 @@ def resolve_vignettes(theme):
         v["t"] = anchor_time(v["anchor"], "vignette %r" % v["id"], fail) if k else 0.0
         if previous is not None and v["t"] <= previous:
             vignette_error("anchors not strictly increasing in time", "%r at %.3f is not after %.3f" % (v["id"], v["t"], previous))
-        if v["t"] >= START["cta"]:
-            vignette_error("anchor at or after cta scene start", "%r resolves to %.3f; cta starts at %.2f"
-                           % (v["id"], v["t"], START["cta"]))
+        if v["t"] >= VO:
+            vignette_error("anchor at or after voice end", "%r resolves to %.3f; the voice ends at %.2f"
+                           % (v["id"], v["t"], VO))
         v["beats"] = {name: anchor_time(a, "vignette %r beat %r" % (v["id"], name), fail) for name, a in v.get("beats", {}).items()}
         previous = v["t"]
     return rows, regions
 
 
-def check_vignettes(rows, cta, theme):
+def check_vignettes(rows, ec, theme):
     quiet = None
     flashes = []
     for k, v in enumerate(rows):
-        v["end"] = rows[k + 1]["t"] if k + 1 < len(rows) else cta
+        v["end"] = rows[k + 1]["t"] if k + 1 < len(rows) else ec
         if theme in ("terra3d", "toon3d") and v["end"] - v["t"] < TERRA_MIN_LEN:
             vignette_error("vignette too short", "%r lasts %.2fs; a %s vignette needs at least %.1fs"
                            % (v["id"], v["end"] - v["t"], theme, TERRA_MIN_LEN))
@@ -371,15 +364,14 @@ def check_vignettes(rows, cta, theme):
 
 VIGNETTES, REGIONS = resolve_vignettes(THEME) if THEME in VIGNETTE_THEMES else (None, [])
 if THEME in VIGNETTE_THEMES:
-    # these scripts have no spoken CTA line, so the card waits for the last spoken syllable
-    spoken_end = max((x["e"] for x in syl), default=VO - 9.45)
-    cta_start = round(max(17.50, VIGNETTES[-1]["t"] + 2.50, spoken_end + 0.30), 2)
-    SC = [(SC[0][0], 0.00), ("cta", cta_start), ("ec", round(cta_start + 6.70, 2))]
+    spoken_end = max((x["e"] for x in syl), default=VO - 0.30)
+    ec = round(max(VIGNETTES[-1]["t"] + 2.50, spoken_end + 0.30), 2)   # the end card waits for the last spoken syllable
+    SC = [(SC[0][0], 0.00), ("ec", ec)]
     START = dict(SC)
     END = round(SC[-1][1] + EC_DUR, 2)
     NEXT = {sid: (SC[k + 1][1] if k + 1 < len(SC) else END) for k, (sid, _) in enumerate(SC)}
     DUR = {sid: round(NEXT[sid] - START[sid], 2) for sid in START}
-    check_vignettes(VIGNETTES, cta_start, THEME)
+    check_vignettes(VIGNETTES, ec, THEME)
 
 # cleanui: a 2D flow with no vignettes. cues.json lists the scenes in order; each scene after the first opens on the
 # recorded time of its anchor word, with its `in` kind. A beat is a named anchor word the timeline reads as @@t:name@@;
@@ -428,7 +420,7 @@ def resolve_cleanui():
         kinds.setdefault(sid, "cut")
         scenes.append((sid, t))
         last = t
-    spoken_end = max((x["e"] for x in syl), default=VO - 9.45)
+    spoken_end = max((x["e"] for x in syl), default=VO - 0.30)
     ec = round(max(last + 2.50, spoken_end + 0.30), 2)   # the end card waits for the last spoken syllable
     ids = [sid for sid, _ in scenes]
     beats = {}
@@ -501,7 +493,7 @@ for name, f in (("openai", "assets/logos/openai-path.txt"), ("claude", "assets/l
 blocks = {"@@title@@": esc(TITLE), "@@brand@@": esc(BRAND_NAME), "@@slogan@@": esc(SLOGAN), "@@logo@@": BRAND_LOGO}
 for tok, val in blocks.items():
     html = html.replace(tok, val)
-html = html.replace("/* @geo */", "var GEO = %s;" % json.dumps({"tk": TK_X, "cta": len(CTA_WORD)}), 1)
+html = html.replace("/* @geo */", "var GEO = %s;" % json.dumps({"tk": TK_X}), 1)
 if THEME in VIGNETTE_THEMES:
     assert html.count("@@vignettes@@") == 1
     vignette_data = [{"id": v["id"], "t": v["t"], "end": v["end"], "in": v["in"], "beats": v["beats"]} for v in VIGNETTES]
@@ -514,7 +506,7 @@ if THEME in VIGNETTE_THEMES:
 for sid in START:
     html = html.replace("@@start:%s@@" % sid, "%.2f" % START[sid])
     html = html.replace("@@dur:%s@@" % sid, "%.2f" % DUR[sid])
-html = html.replace("@@vo@@", "%.2f" % VO).replace("@@end@@", "%.2f" % END)
+html = html.replace("@@vo@@", "%.2f" % min(VO, START["ec"])).replace("@@end@@", "%.2f" % END)   # trailing silence stops at the end card
 if THEME == "cleanui":
     for name, t in CLEANUI["beats"].items():
         html = html.replace("@@t:%s@@" % name, "%.3f" % t)

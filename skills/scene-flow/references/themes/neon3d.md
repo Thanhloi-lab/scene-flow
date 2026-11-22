@@ -45,9 +45,9 @@ The root object has one `vignettes` list. Vignettes play in list order.
 | `beats` | Optional object of name to anchor. Each beat must fall inside its own vignette. The module reads it with `kit.beat(name)`. |
 | `in` | `{ "kind": "cut" \| "fly" \| "flash", "dur": seconds }`. Default kind `cut`. `dur` is 0.2 to 2.0; default 0.9 for fly and 0.3 otherwise. |
 
-The last vignette ends when the CTA scene starts. The CTA starts at the latest of 17.5 s, 2.5 s after
-the last vignette starts, and 0.3 s after the last spoken syllable in `syl-times.json`. The
-sample script has no spoken CTA line, so the card never covers the narration.
+The last vignette ends when the end card starts. The end card starts at the later of 2.5 s after the
+last vignette starts and 0.3 s after the last spoken syllable in `syl-times.json`, so it never
+covers the narration.
 
 ## Transitions
 
@@ -57,8 +57,8 @@ sample script has no spoken CTA line, so the card never covers the narration.
 | `fly` | The outgoing camera dives into the previous vignette's `portal()` object until its color fills the frame. The new vignette pulls back out of the same color. | The previous module must return `portal()`. `dur` must be at most 60% of the previous vignette. |
 | `flash` | A short capped flash with time-seeded glitch slices. | At most 3 flash transitions in any 1 s, per WCAG 2.3.1. The shader caps flash brightness. |
 
-Transitions between vignettes have no sound effects. The seams into the CTA and the end card use the
-same blur push and sound cues as every scene cut.
+Transitions between vignettes have no sound effects. The seam into the end card uses the
+same blur push and sound cue as every scene cut.
 
 ## Vignette modules
 

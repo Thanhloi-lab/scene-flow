@@ -92,7 +92,7 @@ The installer sets up:
 
 At the end it offers to run a HyperFrames check, which downloads the browser used to draw the video. When it finishes, open a new terminal and start your agent in the folder for your videos.
 
-Speech recognition and the AI voice run on Google Colab. You need a Google account. Setup is in the [user guide](docs/user-guide.md#voiceover).
+Speech recognition and the AI voice run on Google Colab. You need a Google account. Setup is in the [user guide](USER-GUIDE.md#voiceover).
 
 ### Update
 
@@ -269,7 +269,7 @@ A look sets only color, light, camera, and motion. 3D characters and objects com
 - Say "write the caption and hashtags" for a title, description, and hashtags.
 - Say "send it to Postiz" to create a draft. Claude posts immediately or schedules only when you ask for it explicitly.
 
-The [user guide](docs/user-guide.md) covers each step in detail, including voice options, feedback, publishing, and troubleshooting.
+The [user guide](USER-GUIDE.md) covers each step in detail, including voice options, feedback, publishing, and troubleshooting.
 
 ## Commands
 
@@ -295,7 +295,7 @@ You can also just describe what you want. Claude picks the right step.
 
 ## Your style
 
-Claude saves your feedback so it does not repeat a mistake. Preferences for all your videos go in `AGENTS.md` in the folder that holds them; feedback for one video goes in that video's `CLAUDE.md`. See [Keeping feedback for later videos](docs/user-guide.md#keeping-feedback-for-later-videos).
+Claude saves your feedback so it does not repeat a mistake. Preferences for all your videos go in `AGENTS.md` in the folder that holds them; feedback for one video goes in that video's `CLAUDE.md`. See [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
 
 ## License
 

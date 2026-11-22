@@ -104,7 +104,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
 
    | File | Settings |
    |---|---|
-   | `scripts/build.py` | `SC` scene cuts, `CTA_WORD` comment keyword, `STEPS` step counter, `BRAND_NAME`, `BRAND_LOGO`, `SLOGAN` |
+   | `scripts/build.py` | `SC` scene cuts, `STEPS` step counter, `BRAND_NAME`, `BRAND_LOGO`, `SLOGAN` |
    | `scripts/karaoke.py` | captions: `SIDES`, `DARK`, `SKIP` |
    | `scripts/add-sfx.py` | cues: `RISER`, `LASER`, `CLICK`, `POP`, `EXTRA`; gains are constants at the top of the file |
 
@@ -141,7 +141,7 @@ When a script arrives without audio, offer these three options in this order. If
    python scripts/tts.py [--voice "<name>" | --ref "<clip.wav>"]
    python "<skill>/scripts/colab-session.py" down     # as soon as voice and ASR are done
    ```
-   `up` saves the URL and token to `~/.config/scene-flow/colab.json` (mode 0600), which `tts.py` and `asr.py` read. Never print, copy, or commit the token. `COLAB_URL` and `COLAB_TOKEN` in `~/.config/scene-flow/.env` take precedence, for a server started by hand ([user guide](https://github.com/sitien173/scene-flow/blob/main/docs/user-guide.md#2-preparing-content)). `tts.py` writes `assets/audio/voiceover.mp3`.
+   `up` saves the URL and token to `~/.config/scene-flow/colab.json` (mode 0600), which `tts.py` and `asr.py` read. Never print, copy, or commit the token. `COLAB_URL` and `COLAB_TOKEN` in `~/.config/scene-flow/.env` take precedence, for a server started by hand ([user guide](https://github.com/sitien173/scene-flow/blob/main/USER-GUIDE.md#2-preparing-content)). `tts.py` writes `assets/audio/voiceover.mp3`.
 
 ## Voice last
 
@@ -172,7 +172,7 @@ python scripts/postiz.py renders/<file>.mp4
 - `POSTIZ_URL` and `POSTIZ_API_KEY` come from `~/.config/scene-flow/.env` (mode 600). Never ask the author to paste the key into the chat.
 - `postiz.json` holds `caption`, `hashtags`, `ai_generated` (`true` or `false`), `youtube_title`, and `channels`. The `caption-writer` sub-agent drafts the copy.
 - When `postiz-receipt.json` shows the file was already posted, `--schedule` and `--now` are refused unless `--again` is passed; a draft only warns.
-- Setup: [user guide §6](https://github.com/sitien173/scene-flow/blob/main/docs/user-guide.md#6-publishing-with-postiz).
+- Setup: [user guide §6](https://github.com/sitien173/scene-flow/blob/main/USER-GUIDE.md#6-publishing-with-postiz).
 
 ## Recording feedback
 

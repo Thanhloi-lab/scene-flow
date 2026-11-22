@@ -47,7 +47,7 @@ The root object has one `vignettes` list. Vignettes play in list order.
 | `ambience` | Optional `{ "file": "<project path>", "gain": "soft" \| "medium" \| "strong" }`. See [Sound map](#sound-map). |
 
 A vignette must last at least 1.0 s. Terra3d has no silence rule for cuts: a cut lands on the visual beat of
-the anchor word, even in the middle of speech. The last vignette ends when the CTA scene starts, by the same
+the anchor word, even in the middle of speech. The last vignette ends when the end card starts, by the same
 rule as neon3d. Every time comes from the recorded voice through the anchors; never write a time by hand.
 
 ## Vignette modules
@@ -174,8 +174,8 @@ Set `dur` to the vignette length so the move ends as the cut arrives. Keep every
 
 ## Sound map
 
-Terra3d has no sound on cuts. It gets no swoosh on the cuts between vignettes and none on the seams into
-the CTA and the end card. The one house cue is the thud at 0 s. Ambience is the sound of a place, mixed under
+Terra3d has no sound on cuts. It gets no swoosh on the cuts between vignettes and none on the seam into
+the end card. The one house cue is the thud at 0 s. Ambience is the sound of a place, mixed under
 its vignette, and the music bed stays under the voice as in every theme.
 
 No audio file is bundled. Each project downloads its own ambience through the bundled `freesound` skill, after

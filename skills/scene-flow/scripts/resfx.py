@@ -73,9 +73,6 @@ CUES = [
     # chapter 8 — the count, then the closing question
     (93.30, "tick", 0.18), (93.80, "tick", 0.18), (94.30, "tick", 0.18), (94.80, "tick", 0.18),
     (94.00, "done", 0.24),
-
-    # CTA
-    (101.00, "click", 0.30), (102.90, "pop", 0.24),
 ]
 
 # The end card has no narration under it, so these are REAL seconds and must NOT be

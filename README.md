@@ -92,7 +92,7 @@ Trình cài đặt chuẩn bị:
 
 Cuối cùng, trình cài đặt đề nghị chạy bước kiểm tra HyperFrames. Bước này tải trình duyệt dùng để vẽ video. Khi xong, mở cửa sổ dòng lệnh mới và khởi động agent của bạn trong thư mục làm video.
 
-Nhận dạng giọng nói và giọng AI chạy trên Google Colab, nên bạn cần một tài khoản Google. Cách thiết lập có trong [hướng dẫn sử dụng](docs/user-guide.md#voiceover), bản tiếng Anh.
+Nhận dạng giọng nói và giọng AI chạy trên Google Colab, nên bạn cần một tài khoản Google. Cách thiết lập có trong [hướng dẫn sử dụng](USER-GUIDE.md#voiceover), bản tiếng Anh.
 
 ### Cập nhật
 
@@ -182,7 +182,7 @@ Lệnh tắt: `/scene-flow:topic <lĩnh vực và người xem>`. Claude trả v
 
 ```text
 Viết kịch bản khoảng 60 giây về chủ đề số 2. Nguồn: <link>.
-Mở đầu bằng một câu hỏi, giọng nói chuyện, kết bằng lời kêu gọi comment từ khóa CHATBOT.
+Mở đầu bằng một câu hỏi, giọng nói chuyện, kết bằng một câu trả lời cho câu hỏi đó.
 ```
 
 Nếu đã có kịch bản, dán thẳng vào tin nhắn. Sau đó nhờ Claude kiểm tra:
@@ -234,7 +234,7 @@ Phong cách chỉ quyết định màu, ánh sáng, góc máy và chuyển độ
 - Nói "viết caption và hashtag" để có tiêu đề, mô tả và hashtag.
 - Nói "gửi lên Postiz" để tạo bản nháp. Claude chỉ đăng ngay hoặc hẹn giờ khi bạn yêu cầu rõ.
 
-[Hướng dẫn sử dụng](docs/user-guide.md) giải thích chi tiết từng bước: các cách có giọng đọc, góp ý, đăng bài và xử lý sự cố. Hướng dẫn hiện chỉ có bản tiếng Anh.
+[Hướng dẫn sử dụng](USER-GUIDE.md) giải thích chi tiết từng bước: các cách có giọng đọc, góp ý, đăng bài và xử lý sự cố. Hướng dẫn hiện chỉ có bản tiếng Anh.
 
 ## Lệnh
 
@@ -260,7 +260,7 @@ Bạn cũng có thể chỉ cần mô tả điều mình muốn. Claude tự ch�
 
 ## Phong cách của bạn
 
-Claude lưu lại góp ý của bạn để không lặp lại lỗi cũ. Sở thích chung cho mọi video nằm trong `AGENTS.md` ở thư mục chứa các video. Góp ý chỉ cho một video nằm trong `CLAUDE.md` của video đó. Xem [Keeping feedback for later videos](docs/user-guide.md#keeping-feedback-for-later-videos).
+Claude lưu lại góp ý của bạn để không lặp lại lỗi cũ. Sở thích chung cho mọi video nằm trong `AGENTS.md` ở thư mục chứa các video. Góp ý chỉ cho một video nằm trong `CLAUDE.md` của video đó. Xem [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
 
 ## Giấy phép
 

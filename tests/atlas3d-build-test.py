@@ -87,7 +87,7 @@ class Atlas3dBuild(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("atlas3d vignette table:", r.stdout)
         ledger = json.load(open(os.path.join(d, "ledger.json"), encoding="utf-8"))
-        self.assertEqual([s["id"] for s in ledger["seams"]], ["atlas->cta", "cta->ec"])
+        self.assertEqual([s["id"] for s in ledger["seams"]], ["atlas->ec"])
         self.assertEqual([v["id"] for v in ledger["vignettes"]], ["intro", "outro", "scene"])
         self.assertEqual(ledger["vignettes"][1]["in"], {"kind": "pan", "dur": 1.0})
         self.assertEqual(ledger["vignettes"][1]["kind"], "map")
@@ -251,9 +251,9 @@ class Atlas3dBuild(unittest.TestCase):
         r = self.add_sfx(d)
         self.assertEqual(r.returncode, 0, r.stderr)
         cues = self.sfx_cues(d)
-        # thud once, the beat sound at its resolved time, a swoosh on the pan and on each seam
+        # thud once, the beat sound at its resolved time, a swoosh on the pan and on the seam into the end card
         self.assertEqual([(c["t"], c["sound"]) for c in cues],
-                         [(0.0, "thud"), (0.7, "pen"), (5.5, "swoosh"), (17.5, "swoosh"), (24.2, "swoosh")])
+                         [(0.0, "thud"), (0.7, "pen"), (5.5, "swoosh"), (16.9, "swoosh")])
         pen = [c for c in cues if c["sound"] == "pen"][0]
         self.assertGreater(pen["gain"], 0)
         self.assertAlmostEqual(pen["dur"], 1.19, places=2)
@@ -267,7 +267,7 @@ class Atlas3dBuild(unittest.TestCase):
         json.dump(ledger, open(p, "w", encoding="utf-8"))
         r = self.add_sfx(d)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual([c["t"] for c in self.sfx_cues(d) if c["sound"] == "swoosh"], [5.5, 24.2])
+        self.assertEqual([c["t"] for c in self.sfx_cues(d) if c["sound"] == "swoosh"], [5.5])
 
     def test_add_sfx_rejects_unknown_ledger_sound(self):
         d = self.project()
@@ -340,7 +340,7 @@ class Atlas3dBuild(unittest.TestCase):
                 self.assertFalse(os.path.exists(os.path.join(out, "assets", "atlas3d", "audio")))
 
 
-    def test_long_voice_anchor_after_initial_cta(self):
+    def test_long_voice_anchor_after_placeholder_cuts(self):
         d = self.project()
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "60",
                         "-c:a", "pcm_s16le", "-f", "wav", os.path.join(d, "assets", "audio", "voiceover.mp3")], check=True)
@@ -389,8 +389,8 @@ class LedgerCuesAreAtlas3dOnly(unittest.TestCase):
 
 
 class Neon3dSfx(unittest.TestCase):
-    # add-sfx.py on a neon3d project must keep writing exactly what it wrote at base 18db0ca
-    BASE_CUES_SHA256 = "ca3da7f834ce151a1c31378afbcdb0b522371a349b6606c1e8e8e4f22a628c7d"
+    # add-sfx.py on a neon3d project must keep writing exactly what it wrote once the CTA scene was removed
+    BASE_CUES_SHA256 = "b4e677e796364519c1dabd238d34eb98f134e3945ddb90935cdb30db3b6ebba8"
 
     def test_sfx_cues_unchanged(self):
         out = tempfile.mkdtemp(dir=TMP)
@@ -403,7 +403,7 @@ class Neon3dSfx(unittest.TestCase):
         cues = open(os.path.join(d, "sfx-cues.json"), "rb").read()
         self.assertEqual(hashlib.sha256(cues).hexdigest(), self.BASE_CUES_SHA256)
         self.assertEqual([(c["t"], c["sound"]) for c in json.loads(cues)],
-                         [(0.0, "thud"), (71.7, "swoosh"), (78.4, "swoosh")])
+                         [(0.0, "thud"), (71.7, "swoosh")])
         html = open(os.path.join(d, "index.html"), encoding="utf-8").read()
         self.assertIn('src="assets/audio/bgm-little-things.mp3"', re.search(r'<audio id="music-bed"[^>]*>', html).group(0))
 

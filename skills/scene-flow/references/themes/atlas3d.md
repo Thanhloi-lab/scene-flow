@@ -122,12 +122,12 @@ Vignettes play in list order:
 | `id` | string | Matches `[a-z0-9][a-z0-9_-]*` (starts with a lowercase letter or digit, followed by lowercase letters, digits, `-`, or `_`). The module file is `vignettes/<id>.js`. Ids are unique. |
 | `kind` | string | Vignette kind: `"map"` (default) or `"backdrop"`. |
 | `image` | string | Required when `kind` is `"backdrop"`. Relative path to an existing image inside the project (e.g. `"backdrops/sample.webp"`). |
-| `anchor` | object | `{ "sentence": n, "word": "..." }`. The vignette starts when that word is spoken. The first vignette has no anchor and starts at 0.0. Subsequent anchors must resolve strictly in increasing time order and before the CTA scene start. |
+| `anchor` | object | `{ "sentence": n, "word": "..." }`. The vignette starts when that word is spoken. The first vignette has no anchor and starts at 0.0. Subsequent anchors must resolve strictly in increasing time order and before the voice ends. |
 | `beats` | object | Optional map of beat name to `{ "sentence": n, "word": "..." }`. Each beat must resolve within its vignette (`v.t <= t < v.end`). Modules read beat offsets in seconds via `kit.beat(name)`. |
 | `in` | object | `{ "kind": "cut" \| "pan", "dur": seconds }`. Default kind is `cut`. Duration is between 0.3 and 2.0 seconds (default 1.0 for `pan`, 0.3 for `cut`). |
 | `sfx` | object | Optional map of beat name to sound cue identifier. `build.py` checks `[a-z0-9-]+`, and `add-sfx.py` accepts only `thud`, `swoosh`, `pop`, `laser`, `click`, `pen`, `coins`, or `drum`. Each key must name a beat defined in `beats`. |
 
-The last vignette ends when the CTA scene starts. The CTA starts at the latest of 17.5 s, 2.5 s after the last vignette starts, and 0.3 s after the last spoken syllable in `syl-times.json`.
+The last vignette ends when the end card starts. The end card starts at the later of 2.5 s after the last vignette starts and 0.3 s after the last spoken syllable in `syl-times.json`.
 
 ## Transitions
 
@@ -355,7 +355,7 @@ Placement guidelines:
 - `vignettes.json missing vignette module: '<id>': vignettes/<id>.js`
 - `vignettes.json banned API: <file>:<line> uses '<pattern>'; frames must depend on seek time only`
 - `vignettes.json anchors not strictly increasing in time: '<id>' at <time> is not after <prev>`
-- `vignettes.json anchor at or after cta scene start: '<id>' resolves to <time>; cta starts at <cta>`
+- `vignettes.json anchor at or after voice end: '<id>' resolves to <time>; the voice ends at <time>`
 - `vignettes.json beat outside its vignette: '<id>' beat '<name>' at <time> is outside <start>-<end>`
 - `vignettes.json pan with backdrop: '<id>' pans between '<prev>' and '<id>'; pan needs two map vignettes`
 - `vignettes.json pan too long: '<id>' pan of <dur>s exceeds 60% of its vignette (<len>s)`

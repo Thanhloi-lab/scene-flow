@@ -71,8 +71,6 @@ QUERIES = [
     # chapter 8
     ("trong tuong lai", 80), ("bang tay", 82), ("tao ra nhieu phuong an", 85),
     ("phuong an dung nhat", 88),
-    # cta
-    ("comment designer", 94),
 ]
 
 print("  %-34s %8s %10s" % ("cum tu", "thuc te", "authored"))

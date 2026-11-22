@@ -47,8 +47,8 @@ interruptions; 4 dB down they read as one gesture.
 
 ### Ambience (terra3d)
 
-Terra3d has no sound on cuts, so `scripts/add-sfx.py` writes no swoosh for it, the seams into the CTA and
-the end card included. In place of cues it mixes ambience: a Freesound file looped under each vignette
+Terra3d has no sound on cuts, so `scripts/add-sfx.py` writes no swoosh for it, the seam into the end card
+included. In place of cues it mixes ambience: a Freesound file looped under each vignette
 that names one in `vignettes.json`, with a 0.25 s fade in and out. Unlike the house cues, the file is
 different in every project, so `add-sfx.py` measures the file and computes the gain with the model above.
 The `gain` field names a category, which sets the target mean level:

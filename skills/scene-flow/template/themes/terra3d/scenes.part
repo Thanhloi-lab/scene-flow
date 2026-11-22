@@ -4,15 +4,6 @@
         </div>
       </div>
 
-      <div class="scene clip" id="sc-cta" data-start="@@start:cta@@" data-duration="@@dur:cta@@" data-track-index="1">
-        <div class="wrap" id="w-cta">
-          <div class="cta-card" id="cta-card">
-            <div class="cta-label">BẠN NGHĨ SAO?</div>
-            <div class="cta-title">CÔNG TRÌNH NÀO<br>LÀM BẠN NGẠC NHIÊN?</div>
-          </div>
-        </div>
-      </div>
-
       <div class="scene clip" id="sc-ec" data-start="@@start:ec@@" data-duration="@@dur:ec@@" data-track-index="1">
         <div class="wrap" id="w-ec">
           <img id="ec-logo" src="@@logo@@" alt="">

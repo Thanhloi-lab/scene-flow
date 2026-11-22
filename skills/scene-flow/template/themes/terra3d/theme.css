@@ -49,10 +49,6 @@
       .kw { position:relative; display:inline-block; padding:0 8px; margin:0 -3px; }
       .kb { position:relative; color:#FFFFFF; -webkit-text-stroke:4px var(--outline); paint-order:stroke fill; }
 
-      .cta-card { position:absolute; top:650px; left:72px; right:72px; padding:54px 42px 60px; border-radius:32px; background:#FFFFFF;
-                  box-shadow:0 28px 66px rgba(27,43,58,0.3); text-align:center; }
-      .cta-label { color:var(--muted); font-size:27px; font-weight:800; letter-spacing:0.08em; }
-      .cta-title { margin-top:24px; color:var(--ink); font-size:52px; font-weight:800; line-height:1.25; }
 
       #ec-logo { position:absolute; top:548px; left:420px; display:block; width:240px; height:240px; object-fit:contain; }
       #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--ink); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }

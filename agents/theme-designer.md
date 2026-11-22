@@ -57,7 +57,7 @@ Run this phase only when the prompt says the spec is approved. Fork the base the
 - `skills/scene-flow/references/themes/<name>.md`: identity, captions, seams, markup catalogue, sound map, and checks, in the shape of the existing guides.
 - `skills/scene-flow/scripts/new-project.py`: add the name to `--theme` choices and its asset list.
 - `scripts/build.py` and `scripts/karaoke.py` only if the theme needs new build or caption behavior.
-- Docs: `skills/scene-flow/SKILL.md`, `README.md`, `docs/user-guide.md`, `skills/scene-flow/scripts/README.md`.
+- Docs: `skills/scene-flow/SKILL.md`, `README.md`, `USER-GUIDE.md`, `skills/scene-flow/scripts/README.md`.
 - Tests and CI: `tests/theme-fixture.sh` voice length for the theme, a theme test if it has build rules, `.github/workflows/ci.yml`, and the theme option in `.github/ISSUE_TEMPLATE/bug_report.yml`.
 
 **Reference audio.** When the stated rights cover redistribution, separate the music bed and each SFX from the narration with a source-separation tool already installed, trim each SFX to its event, match the house gains, and record each file in `skills/scene-flow/assets/SOURCES.md` with the reference as source and the author's rights statement as basis. Ship only stems with no audible narration. Without redistribution rights, use the substitutes named in SPEC.md.

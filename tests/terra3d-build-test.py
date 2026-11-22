@@ -99,7 +99,7 @@ class Terra3dBuild(unittest.TestCase):
         self.assertEqual(list(starts), expected_ids)
         self.assertEqual(starts["globe"], "0.00")
         ledger = json.load(open(os.path.join(d, "ledger.json"), encoding="utf-8"))
-        self.assertEqual([s["id"] for s in ledger["seams"]], ["terra->cta", "cta->ec"])
+        self.assertEqual([s["id"] for s in ledger["seams"]], ["terra->ec"])
         self.assertEqual([v["id"] for v in ledger["vignettes"]], expected_ids)
         for v in ledger["vignettes"][1:]:
             self.assertEqual(v["in"]["kind"], "cut")

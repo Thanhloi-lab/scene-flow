@@ -30,7 +30,7 @@ SCENES = [
     ("h1",  "HOOK",   "the promise in one picture: the product, its logo, something moving", 1, 1),
     ("s1",  "STEP 1", "first step",                                                            2, 2),
     ("p1",  "PROMPT", "the prompt card, lit word by word",                                     3, 4),
-    ("cta", "CTA",    "comment keyword in a chat input",                                       5, 5),
+    ("e1",  "PAYOFF", "the payoff the hook promised",                                          5, 5),
 ]
 # ──────────────────────────────────────────────────────────────────────────────────
 
@@ -62,8 +62,7 @@ for sid, label, idea, a, b in SCENES:
     scenes.append({"id": sid, "label": label, "idea": idea, "start": sent[a - 1]["start"], "end": sent[b - 1]["end"],
                    "dur": round(sent[b - 1]["end"] - sent[a - 1]["start"], 2), "sentences": [a, b]})
 
-CTA_HOLD = 2.2
-EC_IN = round(VO_END + CTA_HOLD, 2)
+EC_IN = round(VO_END + 0.30, 2)   # the end card waits 0.3 s after the last syllable, as in build.py
 EC_DUR = 2.75        # the house end card runs at 2x (5.5 s -> 2.75 s)
 plan = {"pace": PACE, "vo_end": VO_END, "ec_in": EC_IN, "duration": round(EC_IN + EC_DUR, 2),
         "sentences": sent, "scenes": scenes}

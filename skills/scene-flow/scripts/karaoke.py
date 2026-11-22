@@ -16,7 +16,7 @@ import re
 # ── PER-PROJECT ──────────────────────────────────────────────────────────────────
 # Cues inside these windows sit in a narrower band to the RIGHT of a lower-left mascot:
 # (from, to, band class). "side hk" clears the big pointing mascot (its arm reaches x 600, see
-# head.part .kc.side.hk); "side" suits the 576-px CTA mascot. End a window on a CUE boundary,
+# head.part .kc.side.hk); "side" suits a 576-px mascot. End a window on a CUE boundary,
 # or the last cue is cut short at the edge.
 SIDES = []           # e.g. [(0.0, 4.77, "side hk"), (85.85, 90.90, "side")]
 

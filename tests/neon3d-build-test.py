@@ -67,7 +67,7 @@ class Neon3dBuild(unittest.TestCase):
         self.assertEqual(starts, {"intro": "0.00", "metr": "9.10", "hack": "17.90", "reward": "26.70", "o3": "32.30",
                                   "aware": "42.30", "monitor": "50.30", "hide": "56.70", "watch": "63.10"})
         ledger = json.load(open(os.path.join(d, "ledger.json"), encoding="utf-8"))
-        self.assertEqual([s["id"] for s in ledger["seams"]], ["neon->cta", "cta->ec"])
+        self.assertEqual([s["id"] for s in ledger["seams"]], ["neon->ec"])
         self.assertEqual([v["id"] for v in ledger["vignettes"]],
                          ["intro", "metr", "hack", "reward", "o3", "aware", "monitor", "hide", "watch"])
         self.assertEqual(ledger["vignettes"][3]["in"], {"kind": "fly", "dur": 0.9})
@@ -85,7 +85,7 @@ class Neon3dBuild(unittest.TestCase):
         self.edit_vignettes(d, lambda rows: rows[4].update(anchor={"sentence": 2, "word": "Năm"}, beats={}))
         self.rejects(d, "anchors not strictly increasing", "'o3'")
 
-    def test_anchor_at_or_after_cta(self):
+    def test_anchor_at_or_after_voice_end(self):
         d = self.project()
 
         def late(words):
@@ -95,7 +95,7 @@ class Neon3dBuild(unittest.TestCase):
                     w["e"] += 20.0
         self.edit_words(d, late)
         self.edit_vignettes(d, lambda rows: rows[8].update(beats={}))
-        self.rejects(d, "anchor at or after cta scene start", "'watch'")
+        self.rejects(d, "anchor at or after voice end", "'watch'")
 
     def test_missing_module(self):
         d = self.project()
