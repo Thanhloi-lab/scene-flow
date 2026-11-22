@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/sitien173/scene-flow/compare/v0.4.5...v0.5.0) (2026-11-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **scene-flow:** the cleanui `open` seam kind is removed. Projects with `"in": "open"` in cues.json must use `slide`, `fade`, or `cut`. Swoosh now plays on hard cuts only, not on chapter openers.
+
+### Features
+
+* **scene-flow:** rebuild cleanui theme from 1080p reference ([#23](https://github.com/sitien173/scene-flow/issues/23)) ([aac3797](https://github.com/sitien173/scene-flow/commit/aac37971c7c0ae5f702591299562ba18d89a0b8b))
+
 ## [0.4.5](https://github.com/sitien173/scene-flow/compare/v0.4.4...v0.4.5) (2026-11-21)
 
 
