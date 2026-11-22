@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0](https://github.com/sitien173/scene-flow/compare/v0.5.0...v0.6.0) (2026-11-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **agents:** new projects have no sc-cta scene and build.py no longer reads CTA_WORD.
+
+### Features
+
+* **agents:** genre-agnostic script pipeline without CTA ([#25](https://github.com/sitien173/scene-flow/issues/25)) ([b72a2d2](https://github.com/sitien173/scene-flow/commit/b72a2d28b70ca62a2000d8c18b6b812934635457))
+
 ## [0.5.0](https://github.com/sitien173/scene-flow/compare/v0.4.5...v0.5.0) (2026-11-22)
 
 
