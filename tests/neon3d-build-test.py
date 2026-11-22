@@ -46,6 +46,14 @@ class Neon3dBuild(unittest.TestCase):
         change(data["vignettes"])
         json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False)
 
+    def edit_look(self, d, change):
+        p = os.path.join(d, "look.json")
+        with open(p, encoding="utf-8") as f:
+            look = json.load(f)
+        change(look)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(look, f, ensure_ascii=False)
+
     def edit_words(self, d, change):
         p = os.path.join(d, "syl-times.json")
         words = json.load(open(p, encoding="utf-8"))
@@ -161,6 +169,39 @@ class Neon3dBuild(unittest.TestCase):
                 row.update(anchor={"sentence": 2, "word": words[k]}, beats={}, **{"in": {"kind": "flash", "dur": 0.2}})
         self.edit_vignettes(d, flashes)
         self.rejects(d, "too many flashes", "WCAG 2.3.1")
+
+    def test_look_json_reaches_index_kit_and_captions(self):
+        d = self.project()
+
+        def recolour(look):
+            look["palette"]["primary"] = "#FF6B2C"
+            look["background"]["canvas"] = "#0B1020"
+            look["caption"]["lit"] = "#00C2A8"
+        self.edit_look(d, recolour)
+        self.assertEqual(self.build(d).returncode, 0)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn("--primary:#FF6B2C;", page)
+        self.assertIn("--bg-canvas:#0B1020;", page)
+        self.assertIn('"primary":"#FF6B2C"', page)  # window.SF_LOOK, read by the kit
+        k = subprocess.run([sys.executable, "scripts/karaoke.py"], cwd=d, capture_output=True, text=True)
+        self.assertEqual(k.returncode, 0, k.stderr)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn('color: "#00C2A8"', page)
+        self.assertNotIn('color: "#FFC247"', page)
+
+    def test_rejects_bad_look_colour(self):
+        d = self.project()
+        self.edit_look(d, lambda look: look["palette"].update(primary="violet"))
+        r = self.build(d)
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("look.json palette.primary", r.stderr)
+
+    def test_missing_look_json(self):
+        d = self.project()
+        os.remove(os.path.join(d, "look.json"))
+        r = self.build(d)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("look.json missing", r.stderr)
 
 
 if __name__ == "__main__":

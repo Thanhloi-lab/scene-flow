@@ -1,5 +1,5 @@
 // A reward crystal: a faceted gem spinning above a stepped pedestal, with two orbit rings and a light beam.
-export function rewardCore(kit, { color = kit.PALETTE.amber, beamColor = kit.PALETTE.magenta, radius = 0.8 } = {}) {
+export function rewardCore(kit, { color = kit.PALETTE.highlight, beamColor = kit.PALETTE.secondary, radius = 0.8 } = {}) {
   const { THREE } = kit;
   const group = new THREE.Group();
 

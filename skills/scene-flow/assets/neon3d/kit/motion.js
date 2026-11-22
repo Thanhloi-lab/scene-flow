@@ -1,6 +1,6 @@
 // Motion helpers. Every helper is a pure function of the time it is given; none keeps state between frames.
 import * as THREE from "three";
-import { glow } from "./look.js";
+import { glow, PALETTE } from "./look.js";
 
 export const clamp01 = x => Math.min(1, Math.max(0, Number.isFinite(x) ? x : 0));
 export const lerp = (a, b, x) => a + (b - a) * x;
@@ -55,7 +55,7 @@ export function orbit(camera, t, { center = [0, 1, 0], radius = 8, height = 3, a
 }
 
 // Glowing pixel cubes rising from a base point, fading as they climb.
-export function pixels({ color = "#3DE8FF", count = 24, origin = [0, 0, 0], spread = 0.6, height = 2.2, size = 0.07, speed = 0.35, seed = 7 } = {}) {
+export function pixels({ color = PALETTE.accent, count = 24, origin = [0, 0, 0], spread = 0.6, height = 2.2, size = 0.07, speed = 0.35, seed = 7 } = {}) {
   const r = rand(seed);
   const seeds = Array.from({ length: count }, () => [r(), r() * Math.PI * 2, 0.4 + r() * 0.6]);
   const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, size, size), glow(color, 2.4), count);
@@ -79,7 +79,7 @@ export function pixels({ color = "#3DE8FF", count = 24, origin = [0, 0, 0], spre
 }
 
 // A glowing segment that travels along a curve through `points`; a dim tube shows the whole path.
-export function trail(points, { color = "#3DE8FF", radius = 0.05, length = 0.25, speed = 0.3, dim = 0.22, closed = false, segments = 160 } = {}) {
+export function trail(points, { color = PALETTE.accent, radius = 0.05, length = 0.25, speed = 0.3, dim = 0.22, closed = false, segments = 160 } = {}) {
   const curve = new THREE.CatmullRomCurve3(points.map(v3), closed);
   const geometry = new THREE.TubeGeometry(curve, segments, radius, 8, closed);
   const group = new THREE.Group();
@@ -101,7 +101,7 @@ export function trail(points, { color = "#3DE8FF", radius = 0.05, length = 0.25,
 }
 
 // Typewriter text on the vignette's DOM layer. Returns update(t); the text types from `start` at `cps` characters per second.
-export function type(layer, text, { x = 540, y = 300, size = 58, color = "#F4F1FF", glowColor = "#7C4DFF", start = 0, cps = 18, caret = true } = {}) {
+export function type(layer, text, { x = 540, y = 300, size = 58, color = PALETTE.ink, glowColor = PALETTE.primary, start = 0, cps = 18, caret = true } = {}) {
   const el = document.createElement("div");
   el.className = "nv-text";
   el.style.left = x + "px";

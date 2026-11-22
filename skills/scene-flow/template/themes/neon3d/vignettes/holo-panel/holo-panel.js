@@ -1,6 +1,6 @@
 // A floating hologram panel: glowing frame, title bar, scrolling code lines, an optional stamp, and a base emitter
 // that projects it. The screen is the fly-in portal.
-export function holoPanel(kit, { width = 2, height = 1.25, title = "", lines = 4, accent = kit.PALETTE.cyan, stamp = "", seed = 1 } = {}) {
+export function holoPanel(kit, { width = 2, height = 1.25, title = "", lines = 4, accent = kit.PALETTE.accent, stamp = "", seed = 1 } = {}) {
   const { THREE, PALETTE } = kit;
   const r = kit.rand(seed);
   const widths = Array.from({ length: 24 }, () => 0.35 + r() * 0.6);
@@ -8,8 +8,10 @@ export function holoPanel(kit, { width = 2, height = 1.25, title = "", lines = 4
   const accentHex = new THREE.Color(accent).getStyle();
 
   const texture = kit.canvasTexture(512, Math.round(512 * height / width), (g, w, h) => {
-    g.fillStyle = "rgba(11,8,32,0.92)";
+    g.globalAlpha = 0.92;
+    g.fillStyle = PALETTE.bg;
     g.fillRect(0, 0, w, h);
+    g.globalAlpha = 1;
     g.fillStyle = accentHex;
     g.globalAlpha = 0.22;
     g.fillRect(0, 0, w, 64);
@@ -18,7 +20,7 @@ export function holoPanel(kit, { width = 2, height = 1.25, title = "", lines = 4
     g.fillStyle = PALETTE.ink;
     g.textBaseline = "middle";
     g.fillText(title, 28, 34);
-    [PALETTE.red, PALETTE.amber, PALETTE.teal].forEach((c, k) => {
+    [PALETTE.bad, PALETTE.highlight, PALETTE.good].forEach((c, k) => {
       g.fillStyle = c;
       g.beginPath();
       g.arc(w - 40 - k * 30, 32, 9, 0, Math.PI * 2);

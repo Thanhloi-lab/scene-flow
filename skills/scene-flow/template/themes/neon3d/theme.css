@@ -1,11 +1,10 @@
       :root {
-        --canvas:#0B0820; --ink:#F4F1FF; --muted:#D8CFF5; --violet:#7C4DFF; --magenta:#FF3DCB; --cyan:#3DE8FF; --amber:#FFB23D;
         --font:"Be Vietnam Pro","Segoe UI",sans-serif;
       }
-      html, body { width:1080px; height:1920px; margin:0; padding:0; overflow:hidden; background:var(--canvas); }
+      html, body { width:1080px; height:1920px; margin:0; padding:0; overflow:hidden; background:var(--bg-canvas); }
       body { color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
       #root { position:relative; width:1080px; height:1920px; overflow:hidden;
-              background:radial-gradient(ellipse 90% 68% at 50% 30%, #1E1145 0%, #0B0820 66%, #07051A 100%); }
+              background:radial-gradient(ellipse 90% 68% at 50% 30%, var(--bg-glow) 0%, var(--bg-canvas) 66%, var(--bg-edge) 100%); }
 
       .scene { position:absolute; inset:0; z-index:1; }
       .wrap { position:absolute; inset:0; will-change:transform, opacity; }
@@ -15,7 +14,7 @@
       .nv-layer { position:absolute; inset:0; display:none; }
       .nv-text { position:absolute; left:0; transform:translateX(-50%); color:var(--ink); font-size:58px; font-weight:800;
                  line-height:1.15; letter-spacing:0.02em; white-space:pre; text-align:center;
-                 text-shadow:0 0 18px rgba(124,77,255,0.85),0 0 4px rgba(0,0,0,0.9); }
+                 text-shadow:0 0 18px color-mix(in srgb, var(--primary) 85%, transparent),0 0 4px rgba(0,0,0,0.9); }
       .nv-text .nv-caret { display:inline-block; width:0.08em; height:0.9em; margin-left:0.06em; vertical-align:-0.08em;
                            background:currentColor; box-shadow:0 0 12px currentColor; }
 
@@ -27,12 +26,12 @@
 
       #kara { position:absolute; z-index:21; inset:0; pointer-events:none; }
       .kc { position:absolute; left:64px; right:64px; bottom:640px; text-align:center; }
-      .kin { display:block; color:#FFFFFF; font-size:50px; font-weight:800; line-height:1.34; text-transform:none; white-space:nowrap; opacity:0; }
+      .kin { display:block; color:var(--caption-unlit); font-size:50px; font-weight:800; line-height:1.34; text-transform:none; white-space:nowrap; opacity:0; }
       .kw { position:relative; display:inline-block; padding:0 8px; margin:0 -3px; }
-      .kb { position:relative; color:#FFFFFF; -webkit-text-stroke:3px var(--canvas); paint-order:stroke fill;
+      .kb { position:relative; color:var(--caption-unlit); -webkit-text-stroke:3px var(--bg-canvas); paint-order:stroke fill;
             text-shadow:0 0 3px #000000,0 0 8px rgba(0,0,0,0.9); }
 
 
       #ec-logo { position:absolute; top:548px; left:420px; display:block; width:240px; height:240px; object-fit:contain; }
       #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--ink); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }
-      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:#CFC4F0; font-size:36px; font-weight:600; line-height:1.4; text-align:center; }
+      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--soft); font-size:36px; font-weight:600; line-height:1.4; text-align:center; }

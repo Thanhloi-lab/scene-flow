@@ -1,0 +1,27 @@
+{
+  "palette": {
+    "primary": "#7C4DFF",
+    "secondary": "#FF3DCB",
+    "accent": "#3DE8FF",
+    "highlight": "#FFB23D",
+    "good": "#14E3B0",
+    "bad": "#FF4D6A",
+    "ink": "#F4F1FF",
+    "muted": "#D8CFF5",
+    "soft": "#CFC4F0"
+  },
+  "background": {
+    "canvas": "#0B0820",
+    "glow": "#1E1145",
+    "edge": "#07051A",
+    "sky": null,
+    "fog": "#120A2A",
+    "floor": null,
+    "grid": true,
+    "ground": true
+  },
+  "caption": {
+    "lit": "#FFC247",
+    "unlit": "#FFFFFF"
+  }
+}

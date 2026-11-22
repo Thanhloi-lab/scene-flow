@@ -16,19 +16,6 @@
 #     bed      -33   file -19.8   gain 0.219 (Little Things Immaterial from 0:00, mean over the film's
 #                                            105 s; 12 dB under the voice — between the house -31 and
 #                                            the -35 the author asked for on the last video)
-# atlas3d sounds (Freesound, CC0; measured 2026-11-20 with scripts/sfx-gain.py):
-#     pen      -29   file -42.3   gain 6.5   (Scribble, a mono file: the premix's stereo upmix costs 3 dB, so
-#                                            sfx-gain.py's 4.62 becomes 6.5; the premix has no data-volume
-#                                            ceiling, the one-element-per-cue path (PREMIX = False) would clamp it)
-#                                            LIMIT: one pen peaks at 0.25, so three on one moment reach 0.76 but four
-#                                            reach 1.0+ (1.016 measured) and the premix assert stops add-sfx.py,
-#                                            although build.py accepts four pen beats on one anchor. The gains stay)
-#     coins    -29   file -28.0   gain 0.89
-#     drum     -22   file -24.5   gain 0.90  (the model asks 1.33, but the file peaks at -0.3 dB and 1.33 clips the
-#                                            premix; 0.90 keeps the peak at 0.87, mean about -25.4 dB)
-#     bed      -33   file -22.7   gain 0.305 (Short Pizzicato Song from 0:00, 56.3 s; the mean is the same over
-#                                            26.95 s, 56.3 s and 105 s of film. A film longer than the file gets
-#                                            a looped render, see LOOP_OVERLAP)
 
 import io
 import json
@@ -60,16 +47,9 @@ G_RISER = 0.17
 G_BED = 0.219
 G_CLICK = 0.60
 
-G_PEN = 6.5
-G_COINS = 0.89
-G_DRUM = 0.90
-G_BED_ATLAS3D = 0.305
-
-DURATION = {"thud": 3.11, "swoosh": 1.12, "pop": 0.72, "laser": 0.37, "risercut3": 3.20, "click": 0.25,
-            "pen": 1.19, "coins": 2.26, "drum": 2.99}
-# gain of each sound a ledger cue may name (the atlas3d vignettes.json "sfx" beats and its pan whoosh)
-CUE_GAIN = {"thud": G_THUD, "swoosh": G_SWOOSH, "pop": G_POP, "laser": G_LASER, "click": G_CLICK,
-            "pen": G_PEN, "coins": G_COINS, "drum": G_DRUM}
+DURATION = {"thud": 3.11, "swoosh": 1.12, "pop": 0.72, "laser": 0.37, "risercut3": 3.20, "click": 0.25}
+# gain of each sound a ledger cue may name (the cleanui cues.json "sfx" beats)
+CUE_GAIN = {"thud": G_THUD, "swoosh": G_SWOOSH, "pop": G_POP, "laser": G_LASER, "click": G_CLICK}
 
 # The author's rules, applied literally:
 #   thud    once, at the start of the video
@@ -83,20 +63,13 @@ CUE_GAIN = {"thud": G_THUD, "swoosh": G_SWOOSH, "pop": G_POP, "laser": G_LASER, 
 #           of the hook's first sentence, where the picture stops dead (flash + snap)
 THUD = [(0.00, "thud", G_THUD)]
 LEDGER = json.load(io.open("ledger.json", encoding="utf-8"))
-# terra3d and toon3d have no sound on cuts, the seam into the end card included. A seam row may set "swoosh": false
-# (cleanui: slides and fades get none, only hard cuts do); every other seam row gets one.
-SWOOSH = [] if LEDGER.get("theme") in ("terra3d", "toon3d") else [(float(r["cut"]), "swoosh", G_SWOOSH) for r in LEDGER["seams"] if r.get("swoosh", True)]
-ATLAS3D = os.path.exists("meta.json") and json.load(io.open("meta.json", encoding="utf-8")).get("theme") == "atlas3d"
-# toon3d: build.py resolves each vignettes.json sfx beat into a ledger cue, read below like atlas3d's.
-TOON3D = os.path.exists("meta.json") and json.load(io.open("meta.json", encoding="utf-8")).get("theme") == "toon3d"
+# A seam row may set "swoosh": false (cleanui: slides and fades get none, only hard cuts do); every other seam row gets one.
+SWOOSH = [(float(r["cut"]), "swoosh", G_SWOOSH) for r in LEDGER["seams"] if r.get("swoosh", True)]
 CLEANUI = os.path.exists("meta.json") and json.load(io.open("meta.json", encoding="utf-8")).get("theme") == "cleanui"
-# atlas3d: build.py resolves a whoosh per `pan` and each vignettes.json `sfx` beat into ledger cues. A pan that
-# lands on a seam already has the seam's swoosh, so it adds none. cleanui: cues.json `sfx` beats. Other themes ignore ledger cues.
+# cleanui: build.py resolves each cues.json `sfx` beat into a ledger cue. neon3d ignores ledger cues.
 CUES = []
-for c in LEDGER.get("cues", []) if (ATLAS3D or CLEANUI or TOON3D) else []:
+for c in LEDGER.get("cues", []) if CLEANUI else []:
     assert c["sound"] in CUE_GAIN, "ledger cue at %.2fs names an unknown sound: %s" % (c["t"], c["sound"])
-    if c["sound"] == "swoosh" and any(abs(c["t"] - t) < 0.05 for t, _, _ in SWOOSH):
-        continue
     CUES.append((float(c["t"]), c["sound"], CUE_GAIN[c["sound"]]))
 
 # ── PER-PROJECT ─────────────────────────────────────────────────────────────
@@ -104,10 +77,7 @@ BED = "assets/audio/bgm-little-things.mp3"     # the house bed; any track works 
                                                # a file mean near -16 dB (re-measure a new track)
 BED_LABEL = "Little Things Immaterial"
 LOOP_BED = False       # True: a film longer than the bed gets a looped render (the render never loops a clip)
-if ATLAS3D:
-    BED, BED_LABEL, G_BED, LOOP_BED = "assets/audio/bgm-pizzicato.mp3", "Short Pizzicato Song", G_BED_ATLAS3D, True
-# The atlas3d bed's tail is below -57 dB for its last 5.6 s, so each repeat starts 5 s early under that tail:
-# no gap and no click, and nothing audible is crossfaded.
+# Each repeat starts this many seconds early, under the bed's quiet tail; measure the tail of the bed you loop.
 LOOP_OVERLAP = 5.0
 RISER = []        # e.g. [(1.36, "risercut3", G_RISER)]   -> peaks at 4.56
 LASER = [(t - 0.05, "laser", G_LASER) for t in (
@@ -126,22 +96,6 @@ POP = [
 # assets/audio/sfx-glass.mp3: add DURATION["glass"] = its length, gain from scripts/sfx-gain.py
 EXTRA = [
 ]                 # e.g. (12.40, "glass", 0.45)
-
-# Ambience (terra3d): the ledger's per-vignette {file, gain} loops under its vignette span, fading in and out over
-# AMBIENCE_FADE. gain names a category; its target is a mean level under the bed (-33 dB) and so under the voice, and
-# the file's gain follows the model above. Neighbouring vignettes that share a file and category are one span, so the
-# loop does not restart or dip at the cut between them.
-AMBIENCE_DB = {"soft": -42, "medium": -39, "strong": -36}
-AMBIENCE_FADE = 0.25
-AMBIENCE = []     # (start, end, file, category)
-for v in LEDGER.get("vignettes", []):
-    a = v.get("ambience")
-    if not a:
-        continue
-    if AMBIENCE and AMBIENCE[-1][1] == v["t"] and AMBIENCE[-1][2:] == (a["file"], a["gain"]):
-        AMBIENCE[-1] = (AMBIENCE[-1][0], v["end"]) + AMBIENCE[-1][2:]
-    else:
-        AMBIENCE.append((v["t"], v["end"], a["file"], a["gain"]))
 
 rows = THUD + SWOOSH + CUES + RISER + LASER + CLICK + EXTRA + [(t, "pop", G_POP_SOFT if soft else G_POP) for t, soft in POP]
 rows.sort()
@@ -200,7 +154,6 @@ bed = "" if not os.path.exists(BED) else ('      <audio id="music-bed" class="cl
 # audio elements (voice, bed, effects) instead of ~100. sfx-cues.json keeps the list.
 # Set PREMIX = False to go back to one element per cue.
 PREMIX = True
-assert PREMIX or not AMBIENCE, "ambience is mixed into the premix: leave PREMIX = True"
 MIX = "assets/audio/sfx-mix.mp3"
 
 block = []
@@ -221,20 +174,6 @@ if PREMIX:
         a = int(round(t * SR))
         b = min(len(mix), a + len(clip))
         mix[a:b] += g * clip[:b - a]
-    ambience_cues = []
-    for t0, t1, f, cat in AMBIENCE:
-        raw = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", f, "-f", "f32le", "-ac", "2",
-                              "-ar", str(SR), "-"], check=True, capture_output=True).stdout
-        loop = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)
-        rms = float(np.sqrt((loop.astype(np.float64) ** 2).mean()))
-        assert rms > 0, "ambience file is silent: " + f
-        g = 10 ** (AMBIENCE_DB[cat] / 20) / rms     # gain = 10^((target - file mean dB) / 20)
-        a = int(round(t0 * SR))
-        b = min(len(mix), int(round(t1 * SR)))
-        i = np.arange(b - a)
-        fade = np.minimum(np.minimum(i, b - a - 1 - i) / (AMBIENCE_FADE * SR), 1.0)
-        mix[a:b] += g * fade[:, None] * np.resize(loop, (b - a, 2))
-        ambience_cues.append({"t": round(t0, 3), "sound": f, "gain": round(g, 4), "dur": round(t1 - t0, 3)})
     peak = float(np.abs(mix).max())
     assert peak < 1.0, "effects mix clips (peak %.3f) — lower the gains" % peak
     wav = "assets/audio/sfx-mix.wav"
@@ -247,10 +186,7 @@ if PREMIX:
     import os
     os.remove(wav)
     print("  effects premix: %d cues -> %s (peak %.2f)" % (len(rows), MIX, peak))
-    if AMBIENCE:
-        print("  ambience: %d spans, %s" % (len(AMBIENCE), ", ".join("%s %.1f-%.1f s %s" % (f, t0, t1, cat)
-                                                                  for t0, t1, f, cat in AMBIENCE)))
-    json.dump([{"t": round(t, 3), "sound": snd, "gain": g, "dur": DURATION[snd]} for t, snd, g in rows] + ambience_cues,
+    json.dump([{"t": round(t, 3), "sound": snd, "gain": g, "dur": DURATION[snd]} for t, snd, g in rows],
               io.open("sfx-cues.json", "w", encoding="utf-8"), indent=1)
     block.append(
         '      <audio id="sx000" class="clip" data-start="0" data-duration="%.1f"\n'

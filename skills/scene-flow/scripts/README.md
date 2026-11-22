@@ -6,10 +6,10 @@ and write project files in the working directory (`SCRIPT.md`, `beats.json`, `as
 
 ## Themes and project branding
 
-`new-project.py` requires `--theme neon3d|terra3d|toon3d|atlas3d|cleanui`; there is no default theme. It copies the selected theme into
+`new-project.py` requires `--theme neon3d|cleanui`; there is no default theme. It copies the selected theme into
 the project's `parts/`, records the theme in `meta.json`, and copies that theme's assets. An older project without a
-`theme` value builds as neon3d. A project that names `dark`, `paper`, or `world3d` stops with
-`theme <name> was removed; only neon3d, terra3d, toon3d, atlas3d and cleanui are supported`. In `build.py`, `BRAND_NAME` defaults to `Soi Repo`
+`theme` value builds as neon3d. A project that names a removed theme stops with
+`theme <name> was removed; only neon3d and cleanui are supported`. In `build.py`, `BRAND_NAME` defaults to `Soi Repo`
 and `BRAND_LOGO` to `soi-repo-mark.svg`.
 `SLOGAN` starts as `Slogan của bạn`.
 
@@ -44,7 +44,7 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 
 | script | generic? | edit per project |
 |---|---|---|
-| `new-project.py` | **yes** | — run from the skill: shared template + selected theme + scripts + assets into a new folder; `--theme neon3d|terra3d|toon3d|atlas3d|cleanui` (required) |
+| `new-project.py` | **yes** | — run from the skill: shared template + selected theme + scripts + assets into a new folder; `--theme neon3d|cleanui` (required) |
 | `prep-voice.py` | **yes** | `--tempo` only when the author chooses a faster read |
 | `tts.py` | **yes** | — Vietnamese voice from SCRIPT.md via VieNeu-TTS on Colab, or on this machine with `--provider local`: default voice Hải Đăng, `--voice <preset>`, `--ref <clip.wav>`, `--list`; or via Vibi with `--provider vibi` (`VIBI_API_KEY` from `.env`, `--voice <ElevenLabs id>`, `--lang`, `--model`); or via the ElevenLabs API with `--provider elevenlabs` (`ELEVENLABS_API_KEY` from `.env`, same options plus `--list`); applies the `scriptmd.py` marks; levels it with prep-voice.py |
 | `asr.py` | mostly | `language="vi"`; model as argv (`small`, `medium`) via OpenAI Whisper on Colab, or whisper.cpp on this machine with `--local` through `hyperframes transcribe` |
@@ -61,6 +61,7 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 | `silences.py` | **yes** | — optional times as argv print whether each sits in silence |
 | `make-media.py` | engine yes | the `CLIPS` and `CROPS` lists (segments, crops, blur boxes) |
 | `cdp.mjs` | **yes** | — `shot <url> <out.png> [--w --h --dpr --wait --js --clip --pad]`, `eval <url> <out.txt> --expr`, `page <url> <out.webp> --targets "name=selector,..." [--json --max-h --wait]` |
+| `look.py` | **yes** | — loads and checks `look.json` for `build.py` and `karaoke.py`; colors are `#RRGGBB` or another role name |
 | `build.py` | mostly | `SC` (cuts), `STEPS`, `BRAND_NAME`, `BRAND_LOGO`, `SLOGAN`, `PARTS` |
 | `karaoke.py` | mostly | `SIDES`, `DARK`, `SKIP`; add `COMPOUNDS` for new two-syllable words |
 | `add-sfx.py` | mostly | `RISER`, `LASER`, `CLICK`, `POP`, `EXTRA`, `BED`. Duration, voice end and swooshes are read from the files |
@@ -89,14 +90,6 @@ without `portal()`, a cut outside silence, and more than 3 flashes in 1 s. See t
 [neon3d theme guide](../references/themes/neon3d.md).
 [`tests/neon3d-check.mjs`](https://github.com/sitien173/scene-flow/blob/main/tests/neon3d-check.mjs) checks determinism, blank frames, and
 layout in a built project. Set `CHROME_PATH` to `chrome-headless-shell` and pass the built project directory.
-
-Atlas3d projects receive `vignettes.json`, `vignettes/`, `backdrops/`, and a sample `SCRIPT.md` at the project root,
-plus the local Three.js runtime, map data, and the atlas3d kit. Build them with `bash scripts/make.sh` too.
-`build.py` prints the vignette table and rejects bad anchors, missing modules, banned APIs, invalid regions, a pan
-with a backdrop vignette, a pan longer than 60% of its vignette, and a cut outside silence. See the
-[atlas3d theme guide](../references/themes/atlas3d.md).
-[`tests/atlas3d-check.mjs`](https://github.com/sitien173/scene-flow/blob/main/tests/atlas3d-check.mjs) checks determinism,
-map consistency, region colors, serif labels, and layout in a built project. Set `CHROME_PATH` as for the neon3d check.
 
 ## Patching an index.html the author has previewed
 

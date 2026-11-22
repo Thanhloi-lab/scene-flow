@@ -1,6 +1,6 @@
 // A server tower: a dark cabinet with glowing blade slots and status LEDs that blink in a seeded pattern
 // and turn red, blade by blade, as alert rises.
-export function serverTower(kit, { units = 8, color = kit.PALETTE.violet, ledColor = kit.PALETTE.teal, alertColor = kit.PALETTE.red, seed = 1 } = {}) {
+export function serverTower(kit, { units = 8, color = kit.PALETTE.primary, ledColor = kit.PALETTE.good, alertColor = kit.PALETTE.bad, seed = 1 } = {}) {
   const { THREE } = kit;
   const r = kit.rand(seed);
   const unitH = 0.2;

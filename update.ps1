@@ -49,9 +49,17 @@ function Update-Plugin($a) {
       # Codex has no update command; adding again reinstalls from the refreshed marketplace.
       codex plugin marketplace upgrade scene-flow | Out-Host
       if ($LASTEXITCODE -eq 0) { codex plugin add scene-flow@scene-flow | Out-Host }
+      # Codex plugins do not ship agents, so the agents are rewritten to ~/.codex/agents.
+      if ($LASTEXITCODE -eq 0) { python (Join-Path (Get-Source) 'convert-agents.py') codex "$HOME\.codex\agents" | Out-Host }
     }
     'pi' { pi update (Get-PiSource) | Out-Host }
-    'agy' { agy plugin install (Get-Source) | Out-Host }
+    'agy' {
+      # agy rejects agents/*.md in Claude format, so agy installs a staged copy whose agents are converted.
+      $stage = Join-Path $env:TEMP ('scene-flow-agy-' + [guid]::NewGuid())
+      python (Join-Path (Get-Source) 'install-agy-ide.py') --stage $stage | Out-Host
+      if ($LASTEXITCODE -eq 0) { agy plugin install $stage | Out-Host }
+      Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
+    }
     'antigravity' { python (Join-Path (Get-Source) 'install-agy-ide.py') | Out-Host }
   }
   $LASTEXITCODE -eq 0

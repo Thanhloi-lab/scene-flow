@@ -10,7 +10,7 @@
     "height": 1.25,
     "title": "Task 01",
     "lines": 4,
-    "accent": "#3DE8FF",
+    "accent": "accent",
     "stamp": "",
     "seed": 1
   },

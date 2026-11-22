@@ -8,8 +8,8 @@
   "opts": {
     "size": 5,
     "cell": 0.3,
-    "color": "#7C4DFF",
-    "exitColor": "#FFB23D",
+    "color": "primary",
+    "exitColor": "highlight",
     "seed": 5
   },
   "scene_flow_version": "0.4.0"

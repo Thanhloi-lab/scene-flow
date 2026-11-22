@@ -1,6 +1,6 @@
 // A chain of thought as a floating graph: seeded glowing nodes on a sphere shell, joined to their nearest
 // neighbours, with signal sparks running along the edges. A few accent nodes mark suspect thoughts.
-export function thoughtGraph(kit, { color = kit.PALETTE.cyan, accent = kit.PALETTE.magenta, nodes = 14, radius = 1.2, center = [0, 1.8, 0], seed = 1 } = {}) {
+export function thoughtGraph(kit, { color = kit.PALETTE.accent, accent = kit.PALETTE.secondary, nodes = 14, radius = 1.2, center = [0, 1.8, 0], seed = 1 } = {}) {
   const { THREE } = kit;
   const r = kit.rand(seed);
   const group = new THREE.Group();

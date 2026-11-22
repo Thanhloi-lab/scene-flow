@@ -3,6 +3,8 @@
         {"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/","neon3d/kit":"./assets/neon3d/kit/index.js"}}
       </script>
       <script>
+        // The project's look.json, read by the kit (assets/neon3d/kit/look.js) before the module below runs.
+        window.SF_LOOK = @@look@@;
         window.__hf = window.__hf || {};
         window.__hf.buildReady = window.__hf.buildReady || {};
         let resolveNeon3dReady, rejectNeon3dReady;

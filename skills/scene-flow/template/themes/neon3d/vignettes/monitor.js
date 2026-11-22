@@ -6,13 +6,13 @@ export function build(kit) {
   const { THREE, PALETTE } = kit;
   const scene = kit.stage({ fog: "#0E0A30", top: "#16205A" });
   const camera = kit.camera(40);
-  const graph = thoughtGraph(kit, { color: PALETTE.cyan, accent: PALETTE.magenta, nodes: 16, radius: 0.95, center: [0, 1.9, 0], seed: 17 });
-  const pulse = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 8, 96), kit.glow(PALETTE.red, 2.6, { opacity: 1 }));
+  const graph = thoughtGraph(kit, { color: PALETTE.accent, accent: PALETTE.secondary, nodes: 16, radius: 0.95, center: [0, 1.9, 0], seed: 17 });
+  const pulse = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 8, 96), kit.glow(PALETTE.bad, 2.6, { opacity: 1 }));
   pulse.position.set(0, 1.9, 0);
-  const bot = agentBot(kit, { color: PALETTE.teal, eyeColor: PALETTE.cyan, size: 0.55, seed: 18 });
+  const bot = agentBot(kit, { color: PALETTE.good, eyeColor: PALETTE.accent, size: 0.55, seed: 18 });
   bot.group.position.set(0, 0, 0.8);
   scene.add(graph.group, pulse, bot.group);
-  const label = kit.type("CHUỖI LẬP LUẬN", { y: 300, start: 0.5, glowColor: PALETTE.cyan });
+  const label = kit.type("CHUỖI LẬP LUẬN", { y: 300, start: 0.5, glowColor: PALETTE.accent });
   const punishAt = kit.beat("punish");
   function update(t) {
     kit.orbit(camera, t, { center: [0, 1.5, 0], radius: 10, height: 1.2, angle: 0.4, speed: -0.12, look: [0, 0.55, 0] });

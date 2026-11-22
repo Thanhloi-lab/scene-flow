@@ -77,7 +77,7 @@ await new Promise(ok => server.listen(0, "127.0.0.1", ok));
 const base = "http://127.0.0.1:" + server.address().port + "/";
 
 try {
-  for (const theme of ["neon3d", "atlas3d", "terra3d"]) {
+  for (const theme of ["neon3d"]) {
     const kit = await import(pathToFileURL(join(ROOT, "skills", "scene-flow", "assets", theme, "kit", "glb.js")).href);
     const url = base + theme + "/box.glb";
     const before = requests;

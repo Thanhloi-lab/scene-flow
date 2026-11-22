@@ -81,6 +81,49 @@ comment: `random`, `Date`, `performance`, `requestAnimationFrame`, `setAnimation
 Keep heroes above the caption band, which sits about 640 px above the bottom of the 1080 x 1920 frame.
 Typed labels sit near y 300.
 
+## Look: colors and background
+
+`look.json` in the project root sets every colour and the background. Change the look there. Do not change
+`theme.css`, `assets/neon3d/kit/look.js`, or the colours in a sample vignette.
+
+At build time `build.py` writes the file into the page as `window.SF_LOOK`. The kit builds `PALETTE` and the
+`stage()` defaults from it. `scripts/look.py` checks every value on each build. A colour is `#RRGGBB`, or the
+name of another palette role whose value is `#RRGGBB`. A bad value stops the build and the message names the key.
+
+| `look.json` key | Default | Drives |
+|---|---|---|
+| `palette.primary` | `#7C4DFF` | `PALETTE.primary`, the main hue. The default colour of `neon()`. Tints the sky and grid when `background.sky` is `null`. |
+| `palette.secondary` | `#FF3DCB` | `PALETTE.secondary`, the second hue for characters and beams. |
+| `palette.accent` | `#3DE8FF` | `PALETTE.accent`, highlights, label glow, and trails. |
+| `palette.highlight` | `#FFB23D` | `PALETTE.highlight`, rewards, exits, and shortcuts. |
+| `palette.good` | `#14E3B0` | `PALETTE.good`, passes and healthy states. |
+| `palette.bad` | `#FF4D6A` | `PALETTE.bad`, alerts and failures. |
+| `palette.ink` | `#F4F1FF` | `PALETTE.ink`, the overlay text and the page text (`--ink`). |
+| `palette.muted` | `#D8CFF5` | The corner watermark text (`--muted`). |
+| `palette.soft` | `#CFC4F0` | The end-card slogan (`--soft`). |
+| `background.canvas` | `#0B0820` | `PALETTE.bg`, the page colour (`--bg-canvas`), the outline around captions, and the bottom of the sky. |
+| `background.glow` | `#1E1145` | The centre of the page's radial background. |
+| `background.edge` | `#07051A` | The edge of the page's radial background. |
+| `background.sky` | `null` | The top of the 3D sky. `null` mixes `fog` 22% toward `primary`. |
+| `background.fog` | `#120A2A` | `PALETTE.fog`, the distance fog, the middle of the sky, and the default `stage({ fog })`. |
+| `background.floor` | `null` | The ground disc. `null` mixes `canvas` 35% toward `fog`. |
+| `background.grid` | `true` | Shows the 24-unit grid on the ground, drawn darker than the sky colour. |
+| `background.ground` | `true` | Shows the ground disc. |
+| `caption.lit` | `#FFC247` | The word being spoken (`karaoke.py`). |
+| `caption.unlit` | `#FFFFFF` | Words not yet spoken (`karaoke.py` and `--caption-unlit`). |
+
+The defaults match the sample look as it shipped. `palette.soft` is an addition for the slogan colour.
+
+Rules for new vignettes and models:
+
+- Use `PALETTE.<role>` only, never raw hex. `PALETTE` holds the palette roles, `bg` (the canvas), and `fog`.
+  If a scene needs a mood that no role gives, add a role to `look.json` and use it.
+- The sample still has raw hex in five scenes: the `fog` and `top` values of `watch`, `metr`, `o3`, `reward`,
+  and `monitor`, plus the white glints in `reward-core` and `thought-graph`. They match no role, so they stay.
+  Do not copy them.
+- In `model.json`, a colour option holds the role name that the vignette passes, such as `"accent"` for
+  `PALETTE.accent`. No script reads these values.
+
 ## Kit
 
 `assets/neon3d/kit/index.js` builds the `kit` object passed to `build`. The source files are the
@@ -88,7 +131,7 @@ reference for every option.
 
 | Group | Members |
 |---|---|
-| Look, `look.js` | `PALETTE`, `stage({ fog })`, `neon(color)` toon material with rim light, `glow(color, intensity)` for bloom, `halo(color)`, `canvasTexture` |
+| Look, `look.js` | `PALETTE` (roles from `look.json`), `stage({ fog })`, `neon(color)` toon material with rim light, `glow(color, intensity)` for bloom, `halo(color)`, `canvasTexture` |
 | GLB, `glb.js` | `loadGlb`, `validateClip`, `cloneGlb`, `clipPose`; see [Models](#models) |
 | Motion, `motion.js` | `clamp01`, `lerp`, `ease`, `progress`, `pop`, `rand`, `dolly`, `orbit`, `pixels`, `trail`, `type` |
 | Per vignette | `THREE`, `camera(fov)`, `beat(name)`, and `type(text, opts)` bound to the vignette's text layer |

@@ -6,8 +6,8 @@
   "glb": "",
   "clips": [],
   "opts": {
-    "color": "#3DE8FF",
-    "accent": "#FF3DCB",
+    "color": "accent",
+    "accent": "secondary",
     "nodes": 14,
     "radius": 1.2,
     "center": [

@@ -4,6 +4,7 @@
   python install-agy-ide.py                      ~/.gemini/config/plugins/scene-flow
   python install-agy-ide.py --project DIR        DIR/.agents/plugins/scene-flow
   python install-agy-ide.py --uninstall [--project DIR]
+  python install-agy-ide.py --stage DIR          copies the plugin into DIR for agy plugin install
 
 A folder is replaced or removed only when it carries the marker this script writes.
 """
@@ -12,6 +13,7 @@ import json
 import os
 import shutil
 import stat
+import subprocess
 import sys
 from pathlib import Path
 
@@ -82,6 +84,18 @@ def check_destination(dst):
         raise Refused(f"{dst} has no scene-flow marker; it was not installed by this script")
 
 
+def stage(folder):
+    """Copy the plugin into folder, with agents/ converted for agy. agents/*.md itself is Claude format."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in ALLOWLIST:
+        if (SRC / name).is_dir():
+            shutil.copytree(SRC / name, folder / name, ignore=ignore)
+        else:
+            shutil.copy2(SRC / name, folder / name)
+    subprocess.run([sys.executable, str(SRC / "convert-agents.py"), "agy", str(folder / "agents")], check=True)
+    shutil.copy2(SRC / "plugin.json", folder / "plugin.json")
+
+
 def install(dst):
     if SRC == dst or dst in SRC.parents:
         raise Refused(f"source {SRC} is inside {dst}")
@@ -94,12 +108,7 @@ def install(dst):
     existed = dst.exists()
     staging.mkdir(parents=True)
     (staging / MARKER).write_text(json.dumps({"owner": OWNER}) + "\n", encoding="utf-8")
-    for name in ALLOWLIST:
-        if (SRC / name).is_dir():
-            shutil.copytree(SRC / name, staging / name, ignore=ignore)
-        else:
-            shutil.copy2(SRC / name, staging / name)
-    shutil.copy2(SRC / "plugin.json", staging / "plugin.json")
+    stage(staging)
 
     if existed:
         dst.rename(old)
@@ -129,6 +138,7 @@ def main():
     parser = argparse.ArgumentParser(description="Install scene-flow for the Antigravity IDE.")
     parser.add_argument("--project", metavar="DIR", help="install into DIR/.agents/plugins instead of the user folder")
     parser.add_argument("--uninstall", action="store_true", help="remove an install made by this script")
+    parser.add_argument("--stage", metavar="DIR", help="copy the plugin with converted agents into DIR, for agy plugin install")
     args = parser.parse_args()
 
     if args.project is not None:
@@ -138,10 +148,15 @@ def main():
     dst = parent / "scene-flow"
 
     try:
+        if args.stage is not None:
+            stage(Path(args.stage).resolve())
+            return 0
         print(uninstall(dst) if args.uninstall else install(dst))
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)
         return 1
+    except subprocess.CalledProcessError:
+        return 1  # convert-agents.py has already printed the reason
     except OSError as e:
         print(f"error: {e}; close Antigravity and rerun if it is open", file=sys.stderr)
         return 1

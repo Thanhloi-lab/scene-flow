@@ -68,37 +68,13 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check" | tail -1)"
           echo "$got"
-          test "$got" = f18d356b0bb03e970c89c317e2fd24ad723d55aa64c66fae35f9382ee4218716
+          test "$got" = 9030fca3d61f61d0f24e4607e1ee29c4f4ce1ce81efb6e7249aa07b81d00df44
 
       - name: Neon3d build checks
         run: python3 tests/neon3d-build-test.py
 
       - name: GLB loader checks
         run: node tests/glb-test.mjs
-
-      - name: Terra3d build checks
-        run: python3 tests/terra3d-build-test.py
-
-      - name: Terra3d fixture hash
-        run: |
-          got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-terra3d" --theme terra3d | tail -1)"
-          echo "$got"
-          test "$got" = e1d83e80213e871bb05a691a494681f59b2e87bf8e026219346ea9f90b34a237
-
-      - name: Toon3d build checks
-        run: python3 tests/toon3d-build-test.py
-
-      - name: Toon3d fixture hash
-        run: |
-          got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-toon3d" --theme toon3d | tail -1)"
-          echo "$got"
-          test "$got" = 4569922e47b1448c8f7d992f0cb163deb4421b82c9bcbd12942037593a64153b
-
-      - name: Atlas3d map checks
-        run: python3 tests/atlas3d-map-test.py
-
-      - name: Atlas3d build checks
-        run: python3 tests/atlas3d-build-test.py
 
       - name: Cleanui build checks
         run: python3 tests/cleanui-build-test.py
@@ -107,7 +83,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-cleanui" --theme cleanui | tail -1)"
           echo "$got"
-          test "$got" = e4d8f8bd30816b1b29d4514bbde44072ccc3bd9c25960978f88679f6ca4d28fc
+          test "$got" = 39bc782741276be81af58063b5740fba5bf178eb72e3195b48cbe611825b9a71
 
   actionlint:
     runs-on: ubuntu-24.04

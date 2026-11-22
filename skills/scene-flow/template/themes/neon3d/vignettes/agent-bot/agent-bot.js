@@ -1,6 +1,6 @@
 // A hovering AI agent: rounded head with a visor face of two pill eyes, an antenna with a glowing tip,
 // two floating hands, and a hover ring. Pops in, hovers, hops, looks, squints, and raises its hands.
-export function agentBot(kit, { color = kit.PALETTE.violet, eyeColor = kit.PALETTE.cyan, size = 1, seed = 1 } = {}) {
+export function agentBot(kit, { color = kit.PALETTE.primary, eyeColor = kit.PALETTE.accent, size = 1, seed = 1 } = {}) {
   const { THREE, PALETTE } = kit;
   const r = kit.rand(seed);
   const phase = r() * Math.PI * 2;
@@ -40,7 +40,7 @@ export function agentBot(kit, { color = kit.PALETTE.violet, eyeColor = kit.PALET
   visorShape.quadraticCurveTo(-vw, vh, -vw, vh - vr);
   visorShape.lineTo(-vw, -vh + vr);
   visorShape.quadraticCurveTo(-vw, -vh, -vw + vr, -vh);
-  const visor = new THREE.Mesh(new THREE.ShapeGeometry(visorShape, 12), new THREE.MeshBasicMaterial({ color: PALETTE.night }));
+  const visor = new THREE.Mesh(new THREE.ShapeGeometry(visorShape, 12), new THREE.MeshBasicMaterial({ color: PALETTE.bg }));
   visor.position.set(0, 1.05, 0.481);
   visor.userData.portalColor = eyeColor;
   rig.add(visor);

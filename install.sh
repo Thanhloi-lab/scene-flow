@@ -222,6 +222,15 @@ source_dir() {
   local d=${XDG_DATA_HOME:-$HOME/.local/share}/scene-flow
   if [[ -d $d/.git ]]; then git -C "$d" pull -q --ff-only >&2; else git clone -q --depth 1 "https://github.com/$REPO" "$d" >&2; fi && echo "$d"
 }
+# agy rejects agents/*.md in Claude format, so agy installs a staged copy whose agents are converted.
+agy_install() {  # agy_install SRC
+  local stage rc
+  stage=$(mktemp -d)
+  python "$1/install-agy-ide.py" --stage "$stage" && agy plugin install "$stage"
+  rc=$?
+  rm -rf "$stage"
+  return $rc
+}
 installed_for() {
   case $1 in
     claude) claude plugin list --json </dev/null 2>/dev/null | python -c 'import json, sys
@@ -236,10 +245,12 @@ install_for() {
   case $1 in
     claude) { grep -q '"name": *"scene-flow"' <<<"$(claude plugin marketplace list --json </dev/null 2>/dev/null)" ||
                 claude plugin marketplace add "$REPO"; } && claude plugin install scene-flow@scene-flow ;;
+    # Codex plugins do not ship agents, so the agents are written to ~/.codex/agents.
     codex) { grep -q 'Marketplace `scene-flow`' <<<"$(codex plugin list </dev/null 2>/dev/null)" ||
-               codex plugin marketplace add "$REPO"; } && codex plugin add scene-flow@scene-flow ;;
+               codex plugin marketplace add "$REPO"; } && codex plugin add scene-flow@scene-flow &&
+             src=$(source_dir) && python "$src/convert-agents.py" codex "$HOME/.codex/agents" ;;
     pi) pi install "https://github.com/$REPO" ;;
-    agy) src=$(source_dir) && agy plugin install "$src" ;;
+    agy) src=$(source_dir) && agy_install "$src" ;;
     antigravity) src=$(source_dir) && python "$src/install-agy-ide.py" ;;
   esac
 }

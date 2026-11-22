@@ -36,8 +36,8 @@ Chọn một bài nhạc nền và mức hiệu ứng âm thanh riêng cho kênh
 
 Chưa có thì scene-flow dùng bộ âm thanh có sẵn:
 
-- **Nhạc nền:** "Little Things Immaterial" cho `neon3d`, `terra3d`, `toon3d` và `cleanui`. "Short Pizzicato Song" cho `atlas3d`, tự lặp lại khi video dài hơn bài nhạc.
-- **Hiệu ứng:** tiếng "whoosh" ở mỗi lần chuyển cảnh, một tiếng "thud" mở đầu video, tiếng "pop" khi biểu tượng quan trọng hiện ra, tiếng click cho con số quan trọng. `atlas3d` có thêm tiếng bút, tiếng xu và tiếng trống. Riêng `terra3d` không có tiếng chuyển cảnh. `cleanui` chỉ có "whoosh" ở cắt cảnh dứt khoát và ở đầu mỗi chương.
+- **Nhạc nền:** "Little Things Immaterial" cho `neon3d` và `cleanui`.
+- **Hiệu ứng:** tiếng "whoosh" ở mỗi lần chuyển cảnh, một tiếng "thud" mở đầu video, tiếng "pop" khi biểu tượng quan trọng hiện ra, tiếng click cho con số quan trọng. `cleanui` chỉ có "whoosh" ở cắt cảnh dứt khoát và ở đầu mỗi chương.
 
 ### 4. Phong cách hình ảnh
 
@@ -46,9 +46,6 @@ Claude hỏi bạn chọn phong cách cho mỗi video. Một kênh nên giữ m�
 | Phong cách | Trông như thế nào | Hợp với chủ đề |
 |---|---|---|
 | `neon3d` | Các cảnh 3D ngắn trên sân khấu neon tối, ánh sáng phát quang | Công nghệ, công cụ AI, phần mềm, sản phẩm số |
-| `terra3d` | Các cảnh 3D ban ngày: quả địa cầu với tuyến đường, tàu trên biển, địa hình nhìn từ drone, mặt cắt đất và nước. Cắt cảnh dứt khoát theo từng từ, phụ đề hiện từng chữ | Kỹ thuật, công trình, địa lý, lịch sử |
-| `toon3d` | Cảnh 3D kiểu hoạt hình, nét viền đen, góc nhìn cao ba phần tư: tấm pin, mái nhà, khung giá, biến tần. Cắt cảnh dứt khoát theo từng câu, từ khóa trong danh sách tô màu đỏ | Quy trình lắp đặt, công trình, thiết bị, hướng dẫn kỹ thuật
-| `atlas3d` | Bản đồ thế giới kiểu cổ, máy quay lướt giữa các vùng, lãnh thổ nổi khối 3D, nhân vật chibi đứng trên bản đồ, xen cảnh nền ảnh | Lịch sử, địa lý, địa chính trị, kinh tế kể trên bản đồ |
 | `cleanui` | Nền sáng 2D, thẻ và ô biểu tượng bo góc, chữ phụ đề tô sáng từng từ, nhân vật mascot gốc. Hiển thị các bước dùng công cụ AI và phần mềm | Công cụ AI, ứng dụng, phần mềm, hướng dẫn từng bước |
 
 ### 5. Hình ảnh và video thật
@@ -122,7 +119,7 @@ Trình cài đặt tự thêm plugin cho các agent nó tìm thấy. Muốn tự
 | agy | `git clone https://github.com/sitien173/scene-flow` rồi `agy plugin install scene-flow` |
 | Antigravity IDE | `git clone https://github.com/sitien173/scene-flow` rồi chạy `python install-agy-ide.py` trong thư mục vừa tải. Xem [README.EN.md](README.EN.md#antigravity-ide) |
 
-Các lệnh và agent hỗ trợ ở phần dưới chỉ chạy trong Claude Code.
+Các lệnh ở phần dưới chỉ chạy trong Claude Code. Các agent hỗ trợ cũng chạy trong agy, Antigravity IDE và Codex.
 
 ## Dựng kênh TikTok nhiều video
 
@@ -151,13 +148,13 @@ Nếu bạn chưa có ý tưởng, Claude hỏi bạn thích chủ đề gì, mu
 Tạo video mới cho kênh:
 
 ```bash
-./new-video.sh <slug> "Tên video" <neon3d|terra3d|toon3d|atlas3d|cleanui> [file giọng đọc]
+./new-video.sh <slug> "Tên video" <neon3d|cleanui> [file giọng đọc]
 ```
 
 Trên Windows:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|terra3d|toon3d|atlas3d|cleanui> [file giọng đọc]
+powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|cleanui> [file giọng đọc]
 ```
 
 Ghi vào `AGENTS.md` những điều áp dụng cho mọi video của kênh, ví dụ màu thương hiệu, cách xưng hô, câu kết cố định, hoặc "tối đa 5 hashtag, luôn có #xuhuong". Mỗi lần làm video, mở Claude Code trong thư mục của video đó, không mở ở thư mục kênh. Nếu dùng Git, bỏ qua `publish/` và các thư mục `renders/`, `snapshots/`, `assets/audio/src/` của từng video vì chúng nặng.
@@ -223,7 +220,7 @@ Tự thêm `VIBI_API_KEY=<key>` hoặc `ELEVENLABS_API_KEY=<key>` vào `~/.confi
 Tạo video từ kịch bản này. Phải có logo của các công cụ được nhắc tới. Hạn chế chữ trên hình.
 ```
 
-Claude hỏi bạn chọn `neon3d`, `terra3d`, `toon3d`, `atlas3d` hay `cleanui`, căn hình theo giọng đọc, rồi gửi link xem thử. Nhắc tên phong cách ngay trong prompt nếu bạn đã biết mình muốn gì.
+Claude hỏi bạn chọn `neon3d` hay `cleanui`, căn hình theo giọng đọc, rồi gửi link xem thử. Nhắc tên phong cách ngay trong prompt nếu bạn đã biết mình muốn gì.
 
 Phong cách chỉ quyết định màu, ánh sáng, góc máy và chuyển động. Nhân vật và vật thể 3D đến từ kịch bản: Claude dựng mới theo đúng phong cách, rồi hỏi "Lưu vào thư viện kênh?". Nếu bạn đồng ý, model được lưu vào `library/<phong cách>/` của kênh, và các video sau của kênh dùng lại thay vì dựng lại.
 

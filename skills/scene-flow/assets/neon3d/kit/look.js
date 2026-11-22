@@ -1,10 +1,21 @@
 // The neon look: palette, foggy stage, toon gradient material with rim light, glow and halo.
+// Colours come from the project's look.json: build.py writes it to window.SF_LOOK before the module script.
+// Without it (Node tests), the defaults below apply; they match template/themes/neon3d/look.json.
 import * as THREE from "three";
 
-export const PALETTE = {
-  violet: "#7C4DFF", magenta: "#FF3DCB", teal: "#14E3B0", cyan: "#3DE8FF", amber: "#FFB23D",
-  red: "#FF4D6A", night: "#0B0820", deep: "#120A2A", ink: "#F4F1FF",
+const SAVED = globalThis.SF_LOOK || {};
+const DEFAULT_PALETTE = {
+  primary: "#7C4DFF", secondary: "#FF3DCB", accent: "#3DE8FF", highlight: "#FFB23D", good: "#14E3B0", bad: "#FF4D6A",
+  ink: "#F4F1FF", muted: "#D8CFF5", soft: "#CFC4F0",
 };
+const DEFAULT_BACKGROUND = { canvas: "#0B0820", fog: "#120A2A", sky: null, floor: null, grid: true, ground: true };
+export const LOOK = {
+  palette: { ...DEFAULT_PALETTE, ...SAVED.palette },
+  background: { ...DEFAULT_BACKGROUND, ...SAVED.background },
+};
+
+// The colours a vignette may use: the palette roles, plus bg (the background canvas) and fog.
+export const PALETTE = { ...LOOK.palette, bg: LOOK.background.canvas, fog: LOOK.background.fog };
 
 function canvasTexture(width, height, draw) {
   const canvas = document.createElement("canvas");
@@ -30,8 +41,10 @@ function haloMap() {
 }
 
 // A scene with a vertical gradient sky, distance fog and a dark ground that takes colored halos instead of shadows.
-export function stage({ fog = PALETTE.deep, top, bottom = PALETTE.night, near = 10, far = 36, ground = true } = {}) {
-  top ||= "#" + new THREE.Color(fog).lerp(new THREE.Color(PALETTE.violet), 0.22).getHexString();
+// Defaults come from the look's background; a vignette passes fog, top or bottom only to set its own mood.
+export function stage({ fog = PALETTE.fog, top = LOOK.background.sky, bottom = PALETTE.bg, near = 10, far = 36,
+    ground = LOOK.background.ground, grid: showGrid = LOOK.background.grid } = {}) {
+  top ||= "#" + new THREE.Color(fog).lerp(new THREE.Color(PALETTE.primary), 0.22).getHexString();
   const scene = new THREE.Scene();
   scene.background = canvasTexture(4, 256, (g, w, h) => {
     const grad = g.createLinearGradient(0, 0, 0, h);
@@ -53,11 +66,15 @@ export function stage({ fog = PALETTE.deep, top, bottom = PALETTE.night, near = 
       g.fillRect(0, 0, w, h);
     });
     fade.colorSpace = THREE.NoColorSpace;
+    const floorColor = LOOK.background.floor ? new THREE.Color(LOOK.background.floor)
+      : new THREE.Color(bottom).lerp(new THREE.Color(fog), 0.35);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshBasicMaterial({
-      color: new THREE.Color(bottom).lerp(new THREE.Color(fog), 0.35), alphaMap: fade, transparent: true, depthWrite: false }));
+      color: floorColor, alphaMap: fade, transparent: true, depthWrite: false }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.002;
     scene.add(floor);
+  }
+  if (showGrid) {
     const grid = new THREE.GridHelper(24, 24, fog, fog);
     grid.material.color.set(top).multiplyScalar(0.55);
     grid.material.transparent = true;
@@ -117,7 +134,7 @@ const FRAGMENT = /* glsl */`
 
 // Toon gradient material: dark low color to bright high color over the geometry's own height range (bottom..top),
 // plus a hot rim that blooms. Works on instanced meshes.
-export function neon(color = PALETTE.violet, { low, high, rim, bottom = 0, top = 2, rimGain = 1.6, rimPower = 2.4, glow = 0 } = {}) {
+export function neon(color = PALETTE.primary, { low, high, rim, bottom = 0, top = 2, rimGain = 1.6, rimPower = 2.4, glow = 0 } = {}) {
   const c = new THREE.Color(color);
   return new THREE.ShaderMaterial({
     fog: true,
@@ -135,13 +152,13 @@ export function neon(color = PALETTE.violet, { low, high, rim, bottom = 0, top =
 }
 
 // Emissive material; intensity above 1 is what the bloom pass picks up.
-export function glow(color = PALETTE.cyan, intensity = 2.2, { fog = true, opacity = 1 } = {}) {
+export function glow(color = PALETTE.accent, intensity = 2.2, { fog = true, opacity = 1 } = {}) {
   return new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), fog,
     transparent: opacity < 1, opacity });
 }
 
 // A soft additive light pool, flat on the ground by default.
-export function halo(color = PALETTE.violet, radius = 1.4, intensity = 1.2) {
+export function halo(color = PALETTE.primary, radius = 1.4, intensity = 1.2) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2),
     new THREE.MeshBasicMaterial({ map: haloMap(), color: new THREE.Color(color).multiplyScalar(intensity),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));

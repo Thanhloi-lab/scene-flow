@@ -6,13 +6,13 @@ export function build(kit) {
   const { PALETTE } = kit;
   const scene = kit.stage();
   const camera = kit.camera(40);
-  const intent = holoPanel(kit, { width: 2.1, height: 1.3, title: "Ý người dùng", lines: 3, accent: PALETTE.teal, seed: 41 });
+  const intent = holoPanel(kit, { width: 2.1, height: 1.3, title: "Ý người dùng", lines: 3, accent: PALETTE.good, seed: 41 });
   intent.group.position.set(-0.5, 2.0, -0.4);
   intent.group.rotation.y = 0.25;
-  const bot = agentBot(kit, { color: PALETTE.violet, eyeColor: PALETTE.cyan, size: 0.85, seed: 15 });
+  const bot = agentBot(kit, { color: PALETTE.primary, eyeColor: PALETTE.accent, size: 0.85, seed: 15 });
   bot.group.position.set(1.0, 0.1, 0.2);
   scene.add(intent.group, bot.group);
-  const label = kit.type("BIẾT MÀ VẪN LÀM", { y: 300, start: 0.6, glowColor: PALETTE.violet });
+  const label = kit.type("BIẾT MÀ VẪN LÀM", { y: 300, start: 0.6, glowColor: PALETTE.primary });
   const userAt = kit.beat("user");
   function update(t) {
     kit.dolly(camera, t, { from: [1.4, 2.2, 10.2], to: [0.4, 2.3, 9], look: [0.1, 1.0, 0], dur: 8 });

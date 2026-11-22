@@ -106,19 +106,54 @@ The rules come from style.md sections 3 and 4. Each scene shows only what the ca
 No scene shows a word from its spoken line as a headline or label. Product names and the picture's own labels
 are the only text.
 
-## Palette and type
+## Look: colors and background
 
-| Role | Value | Source |
+`look.json` in the project root sets every colour and the page background. Change the look there. Do not change
+`theme.css`, a scene, or `timeline.js` to change a colour.
+
+At build time `build.py` writes the palette as CSS variables (`--paper`, `--ink`, and so on) and writes the page
+pattern from `background`. `karaoke.py` reads the `caption` colours. `scripts/look.py` checks every value on each
+build. A colour is `#RRGGBB`, or the name of another palette role whose value is `#RRGGBB`.
+
+| `look.json` key | Default | Drives |
 |---|---|---|
-| Page | `#F5F5F5` | measured from the reference frames |
-| Dot grid | `#DADADA`, 60 px pitch | SPEC change list. The reference pitch of 156 px was read from one frame and is not confirmed. |
-| Ink | `#1F1F1F` | SPEC |
-| Unread caption words | `#A3A3A3` | SPEC, author decision 7 |
-| Accent | `#D97656` | SPEC, author decision 7 |
-| Claude mark tile | `#D97757` | style.md section 6 |
-| Teal mascot | `#2A9D8F` | original design |
-| Terminal | `#141414`, green text `#39D353` | original CSS mock |
-| Blue highlight | `#2F6FDE` | theme.css token, not used on screen yet |
+| `palette.paper` | `#F5F5F5` | `--paper`, the page behind the pattern |
+| `palette.surface` | `#FFFFFF` | `--surface`, icon tiles, the chat card, chips, the screenshot slot, and the OpenAI tile |
+| `palette.ink` | `#1F1F1F` | `--ink`, text, the label pill, the chip tick box, the leader lines, and the OpenAI mark |
+| `palette.on-ink` | `surface` (`#FFFFFF`) | `--on-ink`, text on the label pill |
+| `palette.on-accent` | `#FFFFFF` | `--on-accent`, the number callout and the send button icons |
+| `palette.unread` | `#A3A3A3` | `--unread`. The page reads it through `caption.unlit`. |
+| `palette.accent` | `#D97656` | `--accent`, the chapter number, the send buttons, the starburst, and the radial rays |
+| `palette.mascot` | `#2A9D8F` | The teal mascot body |
+| `palette.face` | `#1C1C1C` | The mascot's eyes and smile |
+| `palette.term` | `#141414` | `--term`, the terminal panel |
+| `palette.term-text` | `#39D353` | `--term-text`, the terminal text |
+| `palette.term-dim` | `#8F8F8F` | `--term-dim`, dimmed terminal text |
+| `palette.line` | `#E4E4E4` | `--line`, the screenshot slot border |
+| `background.kind` | `dots` | `dots`: radial dots. `grid`: 1 px lines. `gradient`: a top-to-bottom gradient from `color` to `to`. `plain`: no pattern. |
+| `background.color` | `#DADADA` | The dot or line colour, or the top of a gradient |
+| `background.to` | `paper` (`#F5F5F5`) | The bottom of a gradient. The other kinds ignore it. |
+| `background.pitch` | `60` | The pattern pitch in px, from 10 to 200. Dots sit half a pitch in from the edge. |
+| `caption.lit` | `ink` (`#1F1F1F`) | The spoken word. A read word keeps this colour. |
+| `caption.unlit` | `unread` (`#A3A3A3`) | Words not yet read |
+
+Sources of the defaults: the page, ink, accent, and unread values come from the SPEC and the reference frames.
+The 60 px dot pitch is a SPEC value. The reference pitch of 156 px was read from one frame and is not confirmed.
+The mascot, face, and terminal values are original designs.
+
+Fixed colours that the look does not change: `--claude` in `theme.css` (`#D97757`) is Claude's brand tile, and
+its white glyph and the Claude header in the chat card keep white. The product marks, the chrome sphere, the
+drop shadows, and the white mask stroke of the pick leader are fixed too.
+
+Rules for new scenes and CSS:
+
+- Use `var(--<role>)` only, never raw hex. For a tint, use `color-mix(in srgb, var(--accent) 22%, transparent)`,
+  as the radial rays do.
+- A dark look changes only `look.json`. The dark example below was rendered and checked. It sets `paper` to
+  `#141617`, `surface` to `#1E2124`, `ink` to `#EDEDED`, `on-ink` to `paper`, `unread` to `#8A8F96`, `line` to
+  `#33383E`, `term` to `#0B0C0D`, and `background` to `kind` `grid` with `color` `#2F3439`.
+
+## Type
 
 Typeface: Be Vietnam Pro, weights 600, 700 and 800, subset woff2 in `assets/fonts/`, under SIL OFL 1.1.
 Caption text is 54 px at weight 700. Chips are 44 px, labels 62 px, body lines 44 to 56 px. Nothing is
@@ -128,26 +163,26 @@ below the 40 px floor.
 
 - Top band, top edge at `y = 300`, below the 240 px top safe area. Mid band, top edge at `y = 980`, set per
   scene with `band`. The caption box is 160 px high in both bands.
-- `maxu` 4 units and `maxc` 26 characters per line, from the cleanui settings in `scripts/karaoke.py`. Per-word
+- `maxu` 6 units and `maxc` 40 characters per line, from the cleanui settings in `scripts/karaoke.py`. Per-word
   timing comes from `syl-times.json`.
-- Unread words use `.kb` colour `#A3A3A3`. A word that is being read turns `#1F1F1F` at its start and stays
-  ink, because the theme is `sticky`. Read words never fade back.
+- Unread words use `caption.unlit` (default `#A3A3A3`). A word that is being read takes `caption.lit` (default
+  `#1F1F1F`) at its start and keeps it, because the theme is `sticky`. Read words never fade back.
 - No text halo. The lit and unlit shadows are both `LIT`, a transparent value.
 
 ## Cards, tiles, and components
 
 - Icon tile: white, 184 px, radius 40 px, soft shadow `0 18px 40px rgba(0,0,0,0.14)`.
-- Product tile: the product mark on its own tile. Claude uses `#D97757` with a white mark. ChatGPT uses
-  white with an ink mark. Both marks come from `assets/logos/` through the `mk-claude` and `mk-openai`
+- Product tile: the product mark on its own tile. Claude uses the fixed brand colour `#D97757` (`--claude`) with a
+  white mark. ChatGPT uses the surface colour with an ink mark. Both marks come from `assets/logos/` through the `mk-claude` and `mk-openai`
   symbols in `head.part`, as style.md section 6 requires.
 - Chat card: 936 by 520 px, radius 36 px, Claude header, body at 56 px, accent send button of 88 px.
-- Screenshot slot: 936 by 420 px, radius 28 px, white, 2 px `#E4E4E4` border, empty.
+- Screenshot slot: 936 by 420 px, radius 28 px, surface colour, 2 px `line` border, empty.
 - Checklist chip: white pill, 300 by 68 px, square tick box, 44 px text. Three chips stack at 90 px pitch,
   centred at x 390 under the ChatGPT tile.
 - Large icon tile: 320 by 320 px, radius 72 px, glyph 170 px. Used for chapter openers and the done scene.
-- Terminal panel: near-black `#141414`, 936 by 340 px, radius 28 px, green text at 44 px. It is an original CSS mock,
-  not a screenshot.
-- Black label pill: 78 px high, 62 px text at weight 800, white on ink.
+- Terminal panel: near-black `term` (`#141414`), 936 by 340 px, radius 28 px, green `term-text` (`#39D353`) at 44 px.
+  It is an original CSS mock, not a screenshot.
+- Black label pill: 78 px high, 62 px text at weight 800, `on-ink` text on the `ink` pill.
 - Starburst: `assets/cleanui/starburst.svg`, 180 px by default. The chapter bursts and the pick burst change
   size and rotation with inline styles.
 - Chrome sphere: 200 px, a CSS radial gradient with a soft shadow. It holds no image.
@@ -232,9 +267,10 @@ on every cut. `style.md` is unchanged.
 Cleanui uses only redistributable or original assets. Every file is listed in
 `skills/scene-flow/assets/SOURCES.md`.
 
-- Mascot: `assets/cleanui/mascot.svg`, an original teal squircle with two dot eyes and a smile.
-- Starburst: `assets/cleanui/starburst.svg`, an original six-ray accent. Its fill is `#D87454`, which is one
-  step from the accent token `#D97656`. The SVG is unchanged, so the difference stays.
+- Mascot: an original teal squircle with two dot eyes and a smile. `stage.part` draws it inline from the geometry
+  of `assets/cleanui/mascot.svg`, so `mascot` and `face` colour it. The SVG is not referenced by the scenes.
+- Starburst: an original six-ray accent. `stage.part` draws it inline from the geometry of
+  `assets/cleanui/starburst.svg`, so `accent` colours it. The SVG's fill is `#D97656`, the default accent.
 - Product marks: `assets/logos/` (Claude and OpenAI), house set, used under style.md section 6.
 
 Not used: any character, mascot, or hoodie from the reference video, any third-party app or site
@@ -249,7 +285,7 @@ python3 tests/cleanui-build-test.py
 ```
 
 The fixture's voice is 36.50 s for the 89-word sample script. Its hash is set in `.github/workflows/ci.yml`
-(the cleanui fixture hash step). The current value is `cbaed1eaa7bb97548e50be6cea18c0cfb12917a755ebee2a7c83e7eba18202a3`.
+(the cleanui fixture hash step). The current value is `39bc782741276be81af58063b5740fba5bf178eb72e3195b48cbe611825b9a71`.
 Snapshot the sample project before any render, with `npx --yes hyperframes@0.8.140 snapshot --at <times>
 --no-end -o snapshots/<name>`. Check the chapter opener frames, the hard cut frames, the fade frames, the
 pick leader frames, and the end card.
@@ -258,12 +294,9 @@ pick leader frames, and the end card.
 
 Facts from the build are above. These items are open or differ from the SPEC:
 
-- Caption size. The SPEC asks for `maxu` 6 and `maxc` 40. `scripts/karaoke.py` sets 4 and 26 for cleanui.
-  Changing it needs `karaoke.py`, which is outside this build's scope. The sample keeps 4 and 26.
 - Number callout colour. The number is white on the accent starburst, so it reads on the burst. The SPEC lists
   the callout as accent, and it also places the starburst beside the number, not behind it. The author should
   confirm which layout the reference uses.
-- Starburst colour. `starburst.svg` uses `#D87454`, and the accent token is `#D97656`.
 - Hands (P13) are not built, and the dog mascot (P15) is not in the kit.
 - Stems. Source separation was not run, so there are no reference music or SFX stems. The house bed and house
   sounds stand in.

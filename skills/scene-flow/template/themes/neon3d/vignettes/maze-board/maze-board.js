@@ -1,6 +1,6 @@
 // A floating maze tile: a seeded perfect maze of glowing walls on a dark slab, a start pad, and a pulsing exit gate.
 // Returns the solution path through the cells so a trail can follow it.
-export function mazeBoard(kit, { size = 5, cell = 0.3, color = kit.PALETTE.violet, exitColor = kit.PALETTE.amber, seed = 1 } = {}) {
+export function mazeBoard(kit, { size = 5, cell = 0.3, color = kit.PALETTE.primary, exitColor = kit.PALETTE.highlight, seed = 1 } = {}) {
   const { THREE } = kit;
   const r = kit.rand(seed);
   const n = size;
@@ -52,10 +52,10 @@ export function mazeBoard(kit, { size = 5, cell = 0.3, color = kit.PALETTE.viole
     wallMesh.setMatrixAt(i, m);
   });
 
-  const slab = new THREE.Mesh(new THREE.BoxGeometry(span + 0.2, 0.12, span + 0.2), kit.neon(kit.PALETTE.night, { high: color, bottom: -0.12, top: 0, rimGain: 1.2 }));
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(span + 0.2, 0.12, span + 0.2), kit.neon(kit.PALETTE.bg, { high: color, bottom: -0.12, top: 0, rimGain: 1.2 }));
   slab.position.y = -0.06;
   const start = new THREE.Vector3(center(0), 0, center(0));
-  const pad = new THREE.Mesh(new THREE.CircleGeometry(cell * 0.32, 24), kit.glow(kit.PALETTE.cyan, 2));
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(cell * 0.32, 24), kit.glow(kit.PALETTE.accent, 2));
   pad.rotation.x = -Math.PI / 2;
   pad.position.copy(start).setY(0.01);
   const exit = new THREE.Mesh(new THREE.TorusGeometry(cell * 0.32, cell * 0.07, 10, 32), kit.glow(exitColor, 3));

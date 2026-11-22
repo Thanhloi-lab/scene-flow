@@ -41,6 +41,14 @@ class CleanuiBuild(unittest.TestCase):
         return subprocess.run([sys.executable, os.path.join("scripts", script)], cwd=d, capture_output=True, text=True,
                               env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 
+    def edit_look(self, d, change):
+        p = os.path.join(d, "look.json")
+        with open(p, encoding="utf-8") as f:
+            look = json.load(f)
+        change(look)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(look, f, ensure_ascii=False)
+
     def edit_cues(self, d, change):
         p = os.path.join(d, "cues.json")
         data = json.load(open(p, encoding="utf-8"))
@@ -127,6 +135,42 @@ class CleanuiBuild(unittest.TestCase):
         self.assertEqual(page.count('id="kara"'), 1)
         self.assertEqual(page.count("tl.set({}, {}, 38.85);"), 1)
         self.assertNotIn("@@", page)
+
+    def test_dark_look_reaches_index_and_captions(self):
+        d = self.project()
+
+        def dark(look):
+            look["palette"].update(paper="#141617", surface="#1E2124", ink="#EDEDED", **{"on-ink": "paper"})
+            look["background"].update(kind="grid", color="#2F3439")
+        self.edit_look(d, dark)
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        self.assertEqual(self.run_in(d, "karaoke.py").returncode, 0)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn("--paper:#141617;", page)
+        self.assertIn("--surface:#1E2124;", page)
+        self.assertIn("--on-ink:#141617;", page)
+        self.assertIn("--bg-color:#2F3439;", page)
+        self.assertIn("#bg { background-image:linear-gradient(var(--bg-color) 1px", page)
+        self.assertIn('color: "#EDEDED"', page)  # caption.lit = ink, read by karaoke.py
+
+    def test_page_pattern_follows_background_kind(self):
+        rules = {"dots": "radial-gradient(circle, var(--bg-color) 3px",
+                 "grid": "linear-gradient(var(--bg-color) 1px",
+                 "gradient": "background:linear-gradient(180deg, var(--bg-color), var(--bg-to));",
+                 "plain": "background:var(--bg-color);"}
+        for kind, rule in rules.items():
+            with self.subTest(kind=kind):
+                d = self.project()
+                self.edit_look(d, lambda look: look["background"].update(kind=kind))
+                self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+                self.assertIn(rule, open(os.path.join(d, "index.html"), encoding="utf-8").read())
+
+    def test_rejects_unknown_background_kind(self):
+        d = self.project()
+        self.edit_look(d, lambda look: look["background"].update(kind="stripes"))
+        r = self.run_in(d, "build.py")
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("look.json background.kind", r.stderr)
 
 
 if __name__ == "__main__":
