@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.0](https://github.com/sitien173/scene-flow/compare/v0.6.0...v0.7.0) (2026-11-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* new-project.py no longer accepts --theme atlas3d, terra3d or toon3d. Projects need a look.json at the root.
+
+### Features
+
+* drive neon3d and cleanui colors and background from look.json ([9ac455d](https://github.com/sitien173/scene-flow/commit/9ac455d4e4d624937796078f22a1f7ad24da4c0c))
+* remove three themes, add look.json, smaller sub-agent models ([#27](https://github.com/sitien173/scene-flow/issues/27)) ([9ac455d](https://github.com/sitien173/scene-flow/commit/9ac455d4e4d624937796078f22a1f7ad24da4c0c))
+
 ## [0.6.0](https://github.com/sitien173/scene-flow/compare/v0.5.0...v0.6.0) (2026-11-22)
 
 
