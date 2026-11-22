@@ -384,12 +384,14 @@ if THEME in VIGNETTE_THEMES:
 # cleanui: a 2D flow with no vignettes. cues.json lists the scenes in order; each scene after the first opens on the
 # recorded time of its anchor word, with its `in` kind. A beat is a named anchor word the timeline reads as @@t:name@@;
 # it is named <scene>-<what> and must sit inside its scene. Beat sounds go to the ledger as cues (add-sfx.py).
-# in kind -> seam: a chapter opener slides up, a slide goes left (blurred), a cut is hard (type "hard": visibility only).
+# in kind -> seam: a slide goes left (blurred), a fade dissolves (blur-free opacity), a cut is hard (type "hard": visibility only).
+# A band is where the caption sits: "top" is y 300, "mid" is y 980 (between a tile above and a panel below).
 CLEANUI_IN = {
-    "open": {"kind": "slide", "axis": "y", "dir": -1, "exit": 0.36, "dur": 0.50, "swoosh": True, "blur": 0},
-    "slide": {"kind": "slide", "axis": "x", "dir": -1, "exit": 0.34, "dur": 0.42, "swoosh": False, "blur": 8},
-    "cut": {"kind": "hard", "axis": "x", "dir": -1, "swoosh": True, "blur": 0},
+    "slide": {"kind": "slide", "axis": "x", "dir": -1, "exit": 0.20, "dur": 0.47, "swoosh": False, "blur": 8, "technique": "slide left, blur"},
+    "fade": {"kind": "fade", "axis": "x", "dir": -1, "exit": 0.23, "dur": 0.27, "swoosh": False, "blur": 0, "technique": "dissolve"},
+    "cut": {"kind": "cut", "axis": "x", "dir": -1, "swoosh": True, "blur": 0, "technique": "hard cut"},
 }
+CLEANUI_BANDS = {"top": 300, "mid": 980}
 CLEANUI_SOUNDS = ("pop", "laser", "click")
 
 
@@ -402,11 +404,14 @@ def resolve_cleanui():
     rows = data.get("scenes") if isinstance(data, dict) else None
     if not isinstance(rows, list) or not rows:
         cues_error("invalid scenes", "scenes must be a non-empty list")
-    scenes, kinds, last = [], {}, 0.0
+    scenes, kinds, bands, last = [], {}, {}, 0.0
     for k, row in enumerate(rows):
         sid = row.get("id") if isinstance(row, dict) else None
         if not isinstance(sid, str) or not re.fullmatch(r"[a-z][a-z0-9]*", sid) or sid == "ec" or sid in kinds:
             cues_error("invalid scene id", "entry %d: %r needs a unique id of lowercase letters or digits, not ec" % (k, sid))
+        if row.get("band", "top") not in CLEANUI_BANDS:
+            cues_error("invalid band", "%r band must be one of %s" % (sid, ", ".join(CLEANUI_BANDS)))
+        bands[sid] = row.get("band", "top")
         if k == 0:
             if "in" in row or "at" in row:
                 cues_error("invalid first scene", "%r starts at 0; remove its in and at" % sid)
@@ -420,7 +425,7 @@ def resolve_cleanui():
             if t <= last:
                 cues_error("scenes not in order", "%r at %.2f is not after %.2f" % (sid, t, last))
             kinds[sid] = row["in"]
-        kinds.setdefault(sid, "open")
+        kinds.setdefault(sid, "cut")
         scenes.append((sid, t))
         last = t
     spoken_end = max((x["e"] for x in syl), default=VO - 9.45)
@@ -444,7 +449,7 @@ def resolve_cleanui():
             cues_error("invalid sfx", "each sfx needs beat (a beat name) and sound (one of %s)" % ", ".join(CLEANUI_SOUNDS))
         sfx.append({"t": beats[row["beat"]], "sound": row["sound"]})
     kinds["ec"] = "cut"
-    return {"scenes": scenes + [("ec", ec)], "in": kinds, "beats": beats,
+    return {"scenes": scenes + [("ec", ec)], "in": kinds, "bands": bands, "beats": beats,
             "sfx": sorted(sfx, key=lambda c: (c["t"], c["sound"]))}
 
 
@@ -458,24 +463,22 @@ if THEME == "cleanui":
 
 
 def cleanui_seams():
-    """One ledger row per cut. Slides are seam-stamp `cut` rows (x or y, dir -1) with a swoosh only on chapter
-    openers; hard cuts are type "hard" rows with visibility only. Blurred slides also go to timeline.js."""
+    """One ledger row per scene change. A slide is a seam-stamp `cut` row (x, dir -1) with blur tweens in SLIDES.
+    A fade and a hard cut are type "hard" rows (visibility only); a fade also gets an opacity tween in SLIDES.
+    A swoosh follows the spec's swoosh flag."""
     seams, slides = [], []
     for k in range(1, len(SC)):
         a, b = SC[k - 1][0], SC[k][0]
         spec = CLEANUI_IN[CLEANUI["in"][b]]
-        hard = spec["kind"] == "hard"
         exit_side = {"selector": "#w-" + a, "axis": spec["axis"], "dir": spec["dir"]}
         entry_side = {"selector": "#w-" + b, "axis": spec["axis"], "dir": spec["dir"]}
-        row = {"id": "%s->%s" % (a, b), "cut": SC[k][1], "swoosh": spec["swoosh"],
-               "technique": "hard cut" if hard else ("chapter slide up" if spec["axis"] == "y" else "slide left")}
-        if hard:
+        row = {"id": "%s->%s" % (a, b), "cut": SC[k][1], "swoosh": spec["swoosh"], "technique": spec["technique"]}
+        if spec["kind"] in ("fade", "cut"):
             row["type"] = "hard"
-        else:
+        if spec["kind"] != "cut":
             exit_side["dur"], entry_side["dur"] = spec["exit"], spec["dur"]
-            if spec["blur"]:
-                slides.append({"exit": exit_side["selector"], "entry": entry_side["selector"], "cut": SC[k][1],
-                               "exDur": spec["exit"], "enDur": spec["dur"], "blur": spec["blur"]})
+            slides.append({"exit": exit_side["selector"], "entry": entry_side["selector"], "cut": SC[k][1],
+                           "exDur": spec["exit"], "enDur": spec["dur"], "blur": spec["blur"], "fade": spec["kind"] == "fade"})
         row["exit"], row["entry"] = exit_side, entry_side
         seams.append(row)
     return seams, slides
@@ -517,6 +520,9 @@ if THEME == "cleanui":
         html = html.replace("@@t:%s@@" % name, "%.3f" % t)
     assert html.count("@@slides@@") == 1
     html = html.replace("@@slides@@", json.dumps(CLEANUI_SLIDES, separators=(",", ":")))
+    assert html.count("@@bands@@") == 1
+    html = html.replace("@@bands@@", json.dumps([[START[s], CLEANUI_BANDS[v]] for s, v in CLEANUI["bands"].items()],
+                                                separators=(",", ":")))
 assert "@@" not in html, "unfilled token: " + html[html.index("@@") - 40: html.index("@@") + 40]
 assert "<!-- @" not in html and "/* @" not in html, "unfilled placeholder"
 io.open("index.html", "w", encoding="utf-8").write(html)

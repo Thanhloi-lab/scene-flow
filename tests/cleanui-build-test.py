@@ -60,14 +60,17 @@ class CleanuiBuild(unittest.TestCase):
         ledger = json.load(open(os.path.join(d, "ledger.json"), encoding="utf-8"))
         seams = {s["id"]: s for s in ledger["seams"]}
         self.assertEqual(len(seams), 8)
-        # swoosh only on chapter openers (open) and hard cuts (cut); never on slides
+        # swoosh only on hard cuts (cut); never on slides or fades
         self.assertTrue(seams["hook->ch1"]["swoosh"])
         self.assertTrue(seams["draft->ch2"]["swoosh"])
         self.assertTrue(seams["check->pick"]["swoosh"])
         self.assertTrue(seams["ask->ec"]["swoosh"])
-        for slide in ("ch1->draft", "ch2->check", "pick->done", "done->ask"):
+        for slide in ("ch1->draft", "pick->done", "done->ask"):
             self.assertFalse(seams[slide]["swoosh"], slide)
             self.assertNotIn("type", seams[slide], slide)
+        self.assertFalse(seams["ch2->check"]["swoosh"])
+        self.assertEqual(seams["ch2->check"]["type"], "hard")
+        self.assertEqual(seams["ch2->check"]["technique"], "dissolve")
         self.assertEqual(seams["check->pick"]["type"], "hard")
         self.assertEqual(seams["ask->ec"]["type"], "hard")
         self.assertEqual(len(ledger["cues"]), 8)
@@ -105,6 +108,16 @@ class CleanuiBuild(unittest.TestCase):
         d = self.project()
         self.edit_cues(d, lambda c: c["scenes"][1].update({"id": "ec"}))
         self.rejects(d, "invalid scene id")
+
+    def test_rejects_removed_open_seam(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c["scenes"][1].update({"in": "open"}))
+        self.rejects(d, "invalid in")
+
+    def test_rejects_unknown_caption_band(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c["scenes"][6].update({"band": "low"}))
+        self.rejects(d, "band must be one of")
 
     def test_page_has_one_tail_pin_and_caption_container(self):
         d = self.project()

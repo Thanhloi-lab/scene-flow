@@ -107,7 +107,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-cleanui" --theme cleanui | tail -1)"
           echo "$got"
-          test "$got" = bc095d2c850f0878b13fcbbac4d3705f2a3b22014929d902e6c4311b771389bc
+          test "$got" = eb7662acbe7fcb8479d3b277e1f1b33eb660dbd387bea25f8158936491d73b15
 
   actionlint:
     runs-on: ubuntu-24.04

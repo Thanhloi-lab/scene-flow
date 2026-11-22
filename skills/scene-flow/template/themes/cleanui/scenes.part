@@ -1,5 +1,6 @@
       <div class="scene clip" id="sc-hook" data-start="@@start:hook@@" data-duration="@@dur:hook@@" data-track-index="1">
         <div class="wrap" id="w-hook">
+          <div class="radial" id="hook-radial" style="opacity:0;"></div>
           <div class="logo logo-claude" id="hook-claude" style="left:228px; top:700px;"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-claude"/></svg></div>
           <div class="logo logo-openai" id="hook-gpt" style="left:668px; top:700px;"><svg viewBox="0 0 256 260" aria-hidden="true"><use href="#mk-openai"/></svg></div>
           <div class="name" id="hook-claude-name" style="left:170px; top:910px;">Claude</div>
@@ -12,7 +13,7 @@
           <div class="num" style="top:560px;">01</div>
           <div class="tile big" style="left:380px; top:700px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
           <div class="h1 chap" id="ch1-title" style="top:1070px;"><span class="bot">Viết bản nháp</span></div>
-          <img class="burst" src="assets/cleanui/starburst.svg" alt="" style="left:820px; top:520px;">
+          <img class="burst" id="ch1-burst" src="assets/cleanui/starburst.svg" alt="" style="left:820px; top:520px;">
           <img class="mascot" id="ch1-mascot" src="assets/cleanui/mascot.svg" alt="" style="left:760px; top:1230px;">
         </div>
       </div>
@@ -24,6 +25,7 @@
             <div class="chat-body">Mở bài · Thân bài · Kết luận</div>
             <div class="send" id="draft-send"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></div>
           </div>
+          <div class="shot" style="top:1200px;"></div>
         </div>
       </div>
 
@@ -32,7 +34,7 @@
           <div class="num" style="top:560px;">02</div>
           <div class="tile big" style="left:380px; top:700px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></div>
           <div class="h1 chap" id="ch2-title" style="top:1070px;"><span class="bot">Kiểm tra lại</span></div>
-          <img class="burst" src="assets/cleanui/starburst.svg" alt="" style="left:820px; top:520px;">
+          <img class="burst" id="ch2-burst" src="assets/cleanui/starburst.svg" alt="" style="left:780px; top:480px; width:240px; height:240px; transform:rotate(30deg);">
           <img class="mascot" id="ch2-mascot" src="assets/cleanui/mascot.svg" alt="" style="left:760px; top:1230px;">
         </div>
       </div>
@@ -53,13 +55,32 @@
           <div class="logo logo-openai" id="pick-gpt" style="left:668px; top:700px;"><svg viewBox="0 0 256 260" aria-hidden="true"><use href="#mk-openai"/></svg></div>
           <div class="name" style="left:170px; top:920px;">Claude</div>
           <div class="name" style="left:610px; top:920px;">ChatGPT</div>
+          <img class="burst" id="pick-burst" src="assets/cleanui/starburst.svg" alt="" style="left:390px; top:1100px; width:300px; height:300px; transform:rotate(15deg);">
+          <div class="callnum" id="pick-number" style="left:390px; top:1190px;">2</div>
+          <svg class="leader" id="pick-leader" viewBox="0 0 1080 1920" aria-hidden="true" style="visibility:hidden;">
+            <defs>
+              <mask id="pick-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+                <path id="pick-draw" d="M302 1369 Q360 1369 400 1300" fill="none" stroke="#FFFFFF" stroke-width="14"
+                      stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+              </mask>
+            </defs>
+            <path d="M302 1369 Q360 1369 400 1300" fill="none" stroke="#1F1F1F" stroke-width="5" stroke-dasharray="14 12"
+                  mask="url(#pick-mask)"/>
+            <circle cx="302" cy="1369" r="9" fill="#1F1F1F"/>
+            <circle cx="400" cy="1300" r="9" fill="#1F1F1F"/>
+          </svg>
+          <div class="label" id="pick-label" style="left:72px; top:1330px; visibility:hidden;">Claude</div>
         </div>
       </div>
 
       <div class="scene clip" id="sc-done" data-start="@@start:done@@" data-duration="@@dur:done@@" data-track-index="1">
         <div class="wrap" id="w-done">
-          <div class="tile big" id="done-file" style="left:380px; top:640px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></div>
-          <div class="term" style="top:1040px;"><span class="dim">$</span> quy-trinh --ghi<br>saved quy-trinh.md</div>
+          <div class="tile big" id="done-file" style="left:380px; top:620px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></div>
+          <div class="glyph" id="done-glyph" style="left:770px; top:705px;">
+            <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="70" fill="none" stroke="#1F1F1F" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+          </div>
+          <div class="term" id="done-term" style="top:1180px;"><span class="dim">$</span> save --output<br>saved output.md</div>
         </div>
       </div>
 
@@ -70,6 +91,7 @@
           <div class="name" style="left:170px; top:850px;">Claude</div>
           <div class="name" style="left:610px; top:850px;">ChatGPT</div>
           <div class="send-big" id="ask-send" style="left:460px; top:1000px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></div>
+          <div class="sphere" id="ask-sphere" style="left:770px; top:1290px;"></div>
         </div>
       </div>
 

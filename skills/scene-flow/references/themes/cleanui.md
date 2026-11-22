@@ -2,9 +2,10 @@
 
 Cleanui is a flat 2D explainer look for short narrated videos about working with AI tools. A warm
 off-white page with a faint dot grid carries white icon tiles with soft shadows, product marks, a chat card,
-a checklist, and one original teal mascot at each chapter opener. Text on screen is short: a chapter title,
-product names and the picture's own labels. The spoken line stays in the captions only. Captions sit
-in the top band and show one word at a time: spoken words turn ink and stay ink, unread words are grey.
+a checklist, a screenshot slot, and one original teal mascot at each chapter opener. Text on screen is short:
+a chapter title, product names, and the picture's own labels. The spoken line stays in the captions only.
+Captions sit in the top band, or in the mid band on the scenes that set it. They show one word at a time:
+spoken words turn ink and stay ink, unread words are grey.
 Select it with `--theme cleanui` when creating a project. There are no 3D assets and no WebGL.
 
 This theme has no vignettes. Its scene list, beats, and sounds live in `cues.json`, and its sample
@@ -28,25 +29,34 @@ a word, resolved against `syl-times.json` by `build.py`.
 
 | Key | Meaning |
 |---|---|
-| `scenes` | Ordered scene list. The first scene starts at 0 and has no `in` or `at`. Every later scene needs `in` and `at`. |
+| `scenes` | Ordered scene list. The first scene starts at 0 and has no `in` or `at`. Every later scene needs `in` and `at`. A scene may set `band`. |
 | `beats` | Named anchor words that drive the motion. The name is `<scene>-<what>` and the anchor must sit inside its scene. |
 | `sfx` | Sound per beat. Each row names a beat and one of `pop`, `laser`, `click`. |
 
 Scene `in` kinds:
 
-| `in` | Seam into the scene | Swoosh |
-|---|---|---|
-| `open` | Chapter opener. Slides up 0.50 s, the outgoing scene exits in 0.36 s. No blur. | yes |
-| `slide` | Normal cut. Slides left 0.42 s with an 8 px blur, the outgoing scene blurs out in 0.34 s. | no |
-| `cut` | Hard cut. Visibility only, no motion. | yes |
+| `in` | Seam into the scene | Ledger type | Swoosh | Motion |
+|---|---|---|---|---|
+| `slide` | Blur slide left. The outgoing scene blurs out in 0.20 s, the incoming scene clears from 8 px blur in 0.47 s. | none (x-axis cut row) | no | blur only, on top of the x-axis cut |
+| `fade` | Dissolve. The outgoing scene fades out in 0.23 s, the incoming scene fades in over 0.27 s. | `hard` | no | opacity only, no blur |
+| `cut` | Hard cut. Visibility only, no motion. | `hard` | yes | none |
 
 The end card `ec` always starts with a hard cut, so it gets a swoosh. Its time is the later of the last scene
 plus 2.50 s and the last spoken syllable plus 0.30 s.
+
+Scene `band` (optional, default `top`):
+
+| `band` | Caption top edge | Use |
+|---|---|---|
+| `top` | y 300 | default |
+| `mid` | y 980 | scenes whose top area holds a large marks or a tile, such as the done scene |
 
 Rules that `build.py` enforces with an error:
 
 - Scene ids are lowercase letters or digits, unique, and not `ec`.
 - Scene start times are strictly increasing.
+- `in` must be `slide`, `fade`, or `cut`. The former `open` kind is removed, and a build with `open` fails with `invalid in`.
+- `band` must be `top` or `mid`. Any other value fails with `band must be one of`.
 - A beat name must start with an existing scene id, and its time must fall inside that scene.
 - A sound must name an existing beat and one of the three sound names.
 
@@ -56,31 +66,42 @@ Each scene in `scenes.part` is a `div.scene.clip` with id `sc-<id>` and a wrappe
 `data-start` and `data-duration` use `@@start:<id>@@` and `@@dur:<id>@@`, which `build.py` fills in.
 
 `timeline.js` reads beat times through `@@t:<beat>@@`. It calls the shared helpers in `parts/script.js`
-(`pop`, `show`, `bump`, `tl`). It also takes the blur tweens from `@@slides@@`, which `build.py` fills with
-the blurred seams. `timeline.js` must end with the tail pin `tl.set({}, {}, @@end@@);`, because
-`karaoke.py` requires exactly one.
+(`pop`, `show`, `bump`, `tl`). Two tokens come from `build.py`:
+
+- `@@slides@@` holds the blur and fade seams. `timeline.js` adds the blur or opacity tweens for each one.
+- `@@bands@@` holds the caption band per scene, and `timeline.js` sets `.kc` top at each scene start.
+
+`timeline.js` must end with the tail pin `tl.set({}, {}, @@end@@);`, because `karaoke.py` requires exactly one.
+
+The screenshot slot `.shot` is an empty styled frame. It holds no image and no text. The author places a
+screenshot there in a later step, so a slot never carries a third-party image.
 
 Text sizes:
 
 - Chapter title: `.h1.chap` with `.bot` at 104 px, weight 800. This is the style.md floor for chapter titles. It is
   one line and it is a short label, not the spoken sentence.
 - In-scene headline: `.h1` with `.top` at 72 px and `.bot` at 88 px. The sample uses none, because the caption
-  already carries every spoken line. Use it only for a title that adds meaning the voice does not say.
+  already carries every spoken line.
 - Number and step counter: `.num` at 104 px, accent colour.
+- Number callout: `.callnum` at 120 px, weight 800, white, on a starburst.
+- Label pill: `.label` at 62 px, weight 800, white on the ink pill (style.md section 3 label size).
 
 ## On-screen text and the sample scene plan
 
 The rules come from style.md sections 3 and 4. Each scene shows only what the caption does not:
 
-- The hook has no headline. The two product marks pop in on the first words, and the names sit under them.
+- The hook has a radial ray overlay behind the two product marks. The marks pop in on their words, and the names sit under them.
 - Each chapter opener has a number, a short title that the chapter's word reveals (`ch1-title` on "viết",
   `ch2-title` on "kiểm"), a large icon tile that shows the meaning (sparkles for a draft, a search glass for a
-  check), and the teal mascot.
+  check), a starburst, and the teal mascot.
 - The draft card body is a structure outline, "Mở bài · Thân bài · Kết luận". It is not the spoken line.
+  Below the card, an empty screenshot slot waits for the author's image.
 - The checklist is three chips under the ChatGPT tile. They are a picture of the list, not a copy of the sentence.
-- The done scene shows a file tile and a two-line terminal mock: the command and the saved file name.
-- The ask scene shows the two product marks and the send button, with no question text.
-- The pick scene has the two product marks only. No label repeats the spoken verb.
+- The pick scene shows the two product marks, a starburst with the number "2", a dashed leader, and the label
+  "Claude". The label is a product name, not the spoken verb.
+- The done scene shows a file tile, a download glyph, and a two-line terminal mock: the command and the saved
+  file name. Its caption uses the mid band.
+- The ask scene shows the two product marks, the send button, and a chrome sphere, with no question text.
 
 No scene shows a word from its spoken line as a headline or label. Product names and the picture's own labels
 are the only text.
@@ -90,23 +111,26 @@ are the only text.
 | Role | Value | Source |
 |---|---|---|
 | Page | `#F5F5F5` | measured from the reference frames |
-| Dot grid | `#DCDCDC`, 156 px pitch | measured on one frame (approximate) |
-| Ink | `#1C1C1C` | measured |
+| Dot grid | `#DADADA`, 60 px pitch | SPEC change list. The reference pitch of 156 px was read from one frame and is not confirmed. |
+| Ink | `#1F1F1F` | SPEC |
 | Unread caption words | `#A3A3A3` | SPEC, author decision 7 |
-| Accent | `#D87454` | SPEC, author decision 7 |
+| Accent | `#D97656` | SPEC, author decision 7 |
 | Claude mark tile | `#D97757` | style.md section 6 |
 | Teal mascot | `#2A9D8F` | original design |
+| Terminal | `#141414`, green text `#39D353` | original CSS mock |
 | Blue highlight | `#2F6FDE` | theme.css token, not used on screen yet |
 
 Typeface: Be Vietnam Pro, weights 600, 700 and 800, subset woff2 in `assets/fonts/`, under SIL OFL 1.1.
-Caption text is 56 px at weight 700. Chips are 44 px, labels 62 px, body lines 44 to 56 px. Nothing is
+Caption text is 54 px at weight 700. Chips are 44 px, labels 62 px, body lines 44 to 56 px. Nothing is
 below the 40 px floor.
 
 ## Captions
 
-- Top band, top edge at `y = 300`, below the 240 px top safe area. The caption box is 160 px high.
-- `minu` 1, `maxu` 4 units and `maxc` 26 characters per line. Per-word timing comes from `syl-times.json`.
-- Unread words use `.kb` colour `#A3A3A3`. A word that is being read turns `#1C1C1C` at its start and stays
+- Top band, top edge at `y = 300`, below the 240 px top safe area. Mid band, top edge at `y = 980`, set per
+  scene with `band`. The caption box is 160 px high in both bands.
+- `maxu` 4 units and `maxc` 26 characters per line, from the cleanui settings in `scripts/karaoke.py`. Per-word
+  timing comes from `syl-times.json`.
+- Unread words use `.kb` colour `#A3A3A3`. A word that is being read turns `#1F1F1F` at its start and stays
   ink, because the theme is `sticky`. Read words never fade back.
 - No text halo. The lit and unlit shadows are both `LIT`, a transparent value.
 
@@ -117,29 +141,63 @@ below the 40 px floor.
   white with an ink mark. Both marks come from `assets/logos/` through the `mk-claude` and `mk-openai`
   symbols in `head.part`, as style.md section 6 requires.
 - Chat card: 936 by 520 px, radius 36 px, Claude header, body at 56 px, accent send button of 88 px.
-- Checklist chip: white pill, 300 by 68 px, square tick box, 44 px text, per the SPEC checklist component. Three
-  chips stack at 90 px pitch, centred at x 390 under the ChatGPT tile.
+- Screenshot slot: 936 by 420 px, radius 28 px, white, 2 px `#E4E4E4` border, empty.
+- Checklist chip: white pill, 300 by 68 px, square tick box, 44 px text. Three chips stack at 90 px pitch,
+  centred at x 390 under the ChatGPT tile.
 - Large icon tile: 320 by 320 px, radius 72 px, glyph 170 px. Used for chapter openers and the done scene.
-- Terminal panel: near-black `#141414`, radius 28 px, green text. It is an original CSS mock, not a
-  screenshot.
-- Black label pill: 62 px, weight 800. The component is kept, but the sample does not use it.
+- Terminal panel: near-black `#141414`, 936 by 340 px, radius 28 px, green text at 44 px. It is an original CSS mock,
+  not a screenshot.
+- Black label pill: 78 px high, 62 px text at weight 800, white on ink.
+- Starburst: `assets/cleanui/starburst.svg`, 180 px by default. The chapter bursts and the pick burst change
+  size and rotation with inline styles.
+- Chrome sphere: 200 px, a CSS radial gradient with a soft shadow. It holds no image.
+- Download glyph: 150 px, a dashed ring with the Lucide download icon at 70 px in the centre.
+- Radial rays: 1000 px circle, accent rays from a conic gradient, faded out at the rim by a radial mask.
 
 ## Camera and transition timings
 
-No camera moves. All motion is 2D: slides, blur, and pops.
+No camera moves. All motion is 2D: slides, blur, dissolves, pops, and draws.
 
 | Move | Timing |
 |---|---|
-| Chapter opener slide up | 0.50 s entry, starts on the seam cut time |
-| Normal slide left with blur | 0.42 s entry, 8 px blur, 0.34 s exit before the cut |
+| Blur slide | 0.20 s exit blur to 8 px (`power3.in`), 0.47 s entry clear from 8 px (`power4.out`) |
+| Dissolve | 0.23 s exit fade (`power1.in`), 0.27 s entry fade (`power1.out`) |
 | Hard cut | 0 s, visibility only |
 | Pop on beat | `pop()` with `back.out(1.6)`, 0.5 s |
 | Press on send button | `bump()` to 0.86 scale, 0.12 s down, 0.3 s back |
-| Pick emphasis | Claude tile `bump` to 1.08 and GPT tile dims to 0.35 alpha |
+| Pick emphasis | Claude tile `bump` to 1.08, ChatGPT tile to 0.35 alpha over 0.3 s |
+| Leader draw | dashed path drawn through a mask, 0.43 s, `power2.out`, after a 0.1 s fade in |
+| Radial rays | scale 0.6 to 1 and opacity 0 to 1 over 0.2 s, fade out over 0.3 s starting 0.2 s later |
+| Terminal slide | 0.53 s from x -110% and blur 8 px to rest (`power3.out`) |
+| Download ring | dash offset 0 to -38 over 0.8 s, linear |
 
-Seams are stamped into `index.html` by `motion-doctrine`'s `seam-stamp.mjs` from `ledger.json`. Slides use
-the `cut` type with `x` or `y` axis. Hard cuts are rows with `type` set to `hard`, which seam-stamp turns
-into visibility only.
+Seams are stamped into `index.html` by `motion-doctrine`'s `seam-stamp.mjs` from `ledger.json`. Slide rows
+carry no `type` key and use the x axis. Fade and cut rows are `hard`, which seam-stamp turns into visibility
+only. The blur and the opacity tweens come from `@@slides@@` in `timeline.js`.
+
+## Patterns and where the kit uses them
+
+The patterns come from the cleanui reference breakdown (`research/theme-cleanui/SHOTS.md`, section 8).
+Each row names the kit part that implements it.
+
+| Pattern | Kit part | Used in the sample |
+|---|---|---|
+| P01 hard cut | `cut` seam, `hard` ledger row | hook to ch1, draft to ch2, check to pick, ask to ec |
+| P02 blur slide | `slide` seam, `SLIDES` blur tweens | ch1 to draft, pick to done, done to ask |
+| P03 dissolve | `fade` seam, `SLIDES` opacity tweens | ch2 to check. The ledger technique name is `dissolve`; the tween changes opacity only, with no blur. |
+| P04 pop | `pop()` helper | marks, bursts, mascots, chips, file tile, sphere |
+| P05 radial overlay | `#hook-radial` | hook |
+| P06 leader line draw | `#pick-leader`, `#pick-draw` | pick |
+| P07 number callout | `.callnum` on a starburst | pick, "2" |
+| P08 starburst variants | `.burst` with inline size and rotation | ch1, ch2, pick |
+| P09 black label pill | `.label` | pick, "Claude" |
+| P10 caption word highlight | `karaoke.py` with `.kin`, `.kw`, `.kb` | every scene |
+| P11 terminal slide with blur | `#done-term` | done |
+| P12 chrome sphere | `.sphere` | ask |
+| P14 dashed download glyph | `.glyph`, `#done-glyph` | done |
+
+Not in the kit: P13 composited hands, dropped by the SPEC, and P15 the dog mascot, which is a third-party
+character and is not cloned.
 
 ## Sound map
 
@@ -148,23 +206,26 @@ Sounds come from the house set in `assets/audio/` only. No Freesound clips are u
 | Sound | Use | Level |
 |---|---|---|
 | `thud` | start of the video, added by `add-sfx.py` | house default |
-| `swoosh` | chapter openers and hard cuts only | house default, see the rule below |
-| `pop` | hook claude mark, chapter mascot, check chip | `G_POP` |
+| `swoosh` | hard cut seams only: hook to ch1, draft to ch2, check to pick, ask to ec | house default, see the rule below |
+| `pop` | pop beats, such as the hook marks, chapter mascots, check chip, and pick number | `G_POP` |
 | `laser` | send button press, pick | `G_LASER` |
 | `click` | reserved for numbers, not used in the sample | `G_CLICK` |
 
-Music: `bgm-little-things.mp3`, the house bed, under the voice. In the sample build the bed sits 12 dB
-under the voice. Tempo and genre are not verified, see the open items below.
+The sample's beats and sounds are the rows in `cues.json` `sfx`. The file is the source of truth.
 
-### Theme rule: swoosh only on hard cuts and chapter openers
+Music: `bgm-little-things.mp3`, the house bed, under the voice. In the sample build the bed sits 12 dB
+under the voice. The reference tempo is estimated at 87 BPM, with low confidence. The genre is not
+verified, see the open items below.
+
+### Theme rule: swoosh only on hard cuts
 
 This rule is specific to cleanui. It overrides the house rule in `style.md` section 7, which puts a swoosh
 on every cut. `style.md` is unchanged.
 
 - Each ledger seam row carries `swoosh`. `add-sfx.py` adds a swoosh only when the flag is true. Its default
   is true, so other themes are unchanged.
-- cleanui sets `swoosh` true for `open` and `cut` seams, and false for `slide` seams.
-- Slides with a blur do not play a swoosh, so the blur carries the transition without extra sound.
+- cleanui sets `swoosh` true for `cut` seams only. Slide and fade seams are false.
+- Slides and fades do not play a swoosh, so the blur or the dissolve carries the transition without extra sound.
 
 ## Original assets and what cleanui does not use
 
@@ -172,12 +233,13 @@ Cleanui uses only redistributable or original assets. Every file is listed in
 `skills/scene-flow/assets/SOURCES.md`.
 
 - Mascot: `assets/cleanui/mascot.svg`, an original teal squircle with two dot eyes and a smile.
-- Starburst: `assets/cleanui/starburst.svg`, an original six-ray accent.
+- Starburst: `assets/cleanui/starburst.svg`, an original six-ray accent. Its fill is `#D87454`, which is one
+  step from the accent token `#D97656`. The SVG is unchanged, so the difference stays.
 - Product marks: `assets/logos/` (Claude and OpenAI), house set, used under style.md section 6.
 
 Not used: any character, mascot, or hoodie from the reference video, any third-party app or site
 screenshot, any stock photo, and the reference's music or sound effects. Terminal and chat panels are
-drawn in CSS.
+drawn in CSS. Screenshot slots stay empty until the author supplies an image.
 
 ## Checks
 
@@ -186,17 +248,28 @@ bash tests/theme-fixture.sh /tmp/sf-cleanui --theme cleanui
 python3 tests/cleanui-build-test.py
 ```
 
-The fixture's voice is 36.50 s for the 89-word sample script. Its hash is set in `.github/workflows/ci.yml`.
+The fixture's voice is 36.50 s for the 89-word sample script. Its hash is set in `.github/workflows/ci.yml`
+(the cleanui fixture hash step). The current value is `cbaed1eaa7bb97548e50be6cea18c0cfb12917a755ebee2a7c83e7eba18202a3`.
 Snapshot the sample project before any render, with `npx --yes hyperframes@0.8.140 snapshot --at <times>
---no-end -o snapshots/<name>`. Check the chapter opener frames, the hard cut frames, and the end card.
+--no-end -o snapshots/<name>`. Check the chapter opener frames, the hard cut frames, the fade frames, the
+pick leader frames, and the end card.
 
-## Open items, unverified
+## Open items and mismatches
 
-These values come from the approved SPEC and are not verified:
+Facts from the build are above. These items are open or differ from the SPEC:
 
-- Tempo (86 or 108 BPM) and genre of the reference bed. The house track is used in its place.
+- Caption size. The SPEC asks for `maxu` 6 and `maxc` 40. `scripts/karaoke.py` sets 4 and 26 for cleanui.
+  Changing it needs `karaoke.py`, which is outside this build's scope. The sample keeps 4 and 26.
+- Number callout colour. The number is white on the accent starburst, so it reads on the burst. The SPEC lists
+  the callout as accent, and it also places the starburst beside the number, not behind it. The author should
+  confirm which layout the reference uses.
+- Starburst colour. `starburst.svg` uses `#D87454`, and the accent token is `#D97656`.
+- Hands (P13) are not built, and the dog mascot (P15) is not in the kit.
+- Stems. Source separation was not run, so there are no reference music or SFX stems. The house bed and house
+  sounds stand in.
+- Tempo and genre of the reference bed. The 87 BPM value is estimated with low confidence.
+- Voice-under-music level in LUFS. The reference level is not measured, so the 12 dB setting is a proposal.
+- Fade curve. The dissolve is an opacity tween with the eases listed above. It is not a measured curve.
 - Safe areas: top 240 px and bottom 440 px. Platform guidance has not been checked.
-- Dot-grid pitch of 156 px. It was measured on one frame.
-- Voice-under-music level in LUFS. Stem separation was not available, so the reference level is not measured.
 - Text review: the sample no longer repeats captions as headlines. The author should confirm this in the
   preview before the first real video.

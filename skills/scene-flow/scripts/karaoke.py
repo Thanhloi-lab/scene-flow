@@ -77,8 +77,8 @@ THEME_SETTINGS = {
     },
     # light page: unread words grey, the word being read turns ink and stays ink ("sticky": read words keep the lit colour)
     "cleanui": {
-        "maxu": 4, "maxc": 26, "maxc_side": 26,
-        "lit_color": "#1C1C1C", "lit_shadow": "LIT",
+        "maxu": 6, "maxc": 40, "maxc_side": 40,
+        "lit_color": "#1F1F1F", "lit_shadow": "LIT",
         "unlit_color": "#A3A3A3", "unlit_shadow": "LIT",
         "dark_unlit_color": "#A3A3A3", "dark_unlit_shadow": "LIT",
         "minu": 1, "boxed": False, "sticky": True,

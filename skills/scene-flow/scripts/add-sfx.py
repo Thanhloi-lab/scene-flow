@@ -84,7 +84,7 @@ CUE_GAIN = {"thud": G_THUD, "swoosh": G_SWOOSH, "pop": G_POP, "laser": G_LASER, 
 THUD = [(0.00, "thud", G_THUD)]
 LEDGER = json.load(io.open("ledger.json", encoding="utf-8"))
 # terra3d and toon3d have no sound on cuts, their seams into the CTA and end card included. A seam row may set "swoosh": false
-# (cleanui: slides get none, only hard cuts and chapter openers do); every other seam row gets one.
+# (cleanui: slides and fades get none, only hard cuts do); every other seam row gets one.
 SWOOSH = [] if LEDGER.get("theme") in ("terra3d", "toon3d") else [(float(r["cut"]), "swoosh", G_SWOOSH) for r in LEDGER["seams"] if r.get("swoosh", True)]
 ATLAS3D = os.path.exists("meta.json") and json.load(io.open("meta.json", encoding="utf-8")).get("theme") == "atlas3d"
 # toon3d: build.py resolves each vignettes.json sfx beat into a ledger cue, read below like atlas3d's.

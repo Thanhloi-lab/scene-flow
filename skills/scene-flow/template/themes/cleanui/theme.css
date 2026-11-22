@@ -1,5 +1,5 @@
       :root {
-        --paper:#F5F5F5; --dot:#DCDCDC; --ink:#1C1C1C; --unread:#A3A3A3; --accent:#D87454;
+        --paper:#F5F5F5; --dot:#DADADA; --ink:#1F1F1F; --unread:#A3A3A3; --accent:#D97656;
         --claude:#D97757; --blue:#2F6FDE; --token:#F2C230; --term:#141414; --teal:#2A9D8F;
         --font:"Be Vietnam Pro","Segoe UI",sans-serif;
       }
@@ -7,9 +7,9 @@
       body { color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
       #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--paper); }
 
-      /* the page: a faint dot grid, 156 px pitch, one dot per cell (ink-free, no shading) */
+      /* the page: a faint dot grid, 60 px pitch, one dot per cell (ink-free, no shading) */
       #bg { position:absolute; inset:0; background-image:radial-gradient(circle, var(--dot) 3px, transparent 3.5px);
-            background-size:156px 156px; background-position:78px 78px; }
+            background-size:60px 60px; background-position:30px 30px; }
 
       .scene { position:absolute; inset:0; z-index:1; }
       .wrap { position:absolute; inset:0; will-change:transform, opacity; }
@@ -40,6 +40,8 @@
       .h1 .bot { display:block; font-size:88px; font-weight:800; line-height:1.1; }
       .h1.chap .bot { font-size:104px; font-weight:800; line-height:1.05; }   /* chapter title floor, style.md section 3 */
       .num { position:absolute; left:72px; font-size:104px; font-weight:800; line-height:1; color:var(--accent); }
+      /* number callout: 120 px, white on the accent starburst behind it, centred in its own box (chapter number keeps 104 px accent) */
+      .callnum { position:absolute; width:300px; text-align:center; font-size:120px; font-weight:800; line-height:1; color:#FFFFFF; }
 
       /* chat card: a white panel with a Claude header and an accent send button */
       .chat { position:absolute; left:72px; width:936px; height:520px; box-sizing:border-box; padding:48px;
@@ -56,6 +58,10 @@
                   display:flex; align-items:center; justify-content:center; box-shadow:0 18px 40px rgba(0,0,0,0.14); }
       .send-big .ico { stroke:#FFFFFF; width:72px; height:72px; }
 
+      /* screenshot slot: an empty styled frame where the author places a screenshot. It holds no image and no text. */
+      .shot { position:absolute; left:72px; width:936px; height:420px; box-sizing:border-box; border-radius:28px;
+              background:#FFFFFF; border:2px solid #E4E4E4; box-shadow:0 18px 40px rgba(0,0,0,0.10); }
+
       /* checklist chip: white pill, square tick box, 44 px/600 */
       .chip { position:absolute; width:300px; height:68px; box-sizing:border-box; border-radius:34px; background:#FFFFFF;
               box-shadow:0 10px 24px rgba(0,0,0,0.10); display:flex; align-items:center; gap:14px; padding:0 22px;
@@ -68,18 +74,38 @@
               box-shadow:0 18px 40px rgba(0,0,0,0.20); }
       .term .dim { color:#8F8F8F; }
 
-      /* black label pill: 62 px/800 */
-      .label { position:absolute; padding:14px 30px; border-radius:24px; background:var(--ink); color:#FFFFFF;
-               font-size:62px; font-weight:800; line-height:1.1; white-space:nowrap; }
+      /* black label pill: 78 px high, 62 px/800 white text (style.md section 3 label size) */
+      .label { position:absolute; height:78px; box-sizing:border-box; padding:0 30px; border-radius:39px; background:var(--ink);
+               color:#FFFFFF; font-size:62px; font-weight:800; line-height:78px; white-space:nowrap; }
 
-      /* teal mascot and orange corner accent: art files in assets/cleanui */
+      /* chrome sphere: a CSS radial gradient with a soft drop shadow (no image) */
+      .sphere { position:absolute; width:200px; height:200px; border-radius:50%;
+                background:radial-gradient(circle at 34% 28%, #FFFFFF 0%, #E6EAF0 14%, #A9B2BF 38%, #5B6472 66%, #2A2F38 88%, #14171C 100%);
+                box-shadow:0 30px 50px rgba(0,0,0,0.22); }
+
+      /* download glyph: a dashed ring with the Lucide download icon at its centre */
+      .glyph { position:absolute; width:150px; height:150px; }
+      .glyph svg.ring { position:absolute; left:0; top:0; width:150px; height:150px; overflow:visible; }
+      .glyph .ico { position:absolute; left:40px; top:40px; width:70px; height:70px; }
+
+      /* radial overlay: rays from the centre, fading out at the rim, drawn above the page and under the marks */
+      .radial { position:absolute; left:40px; top:300px; width:1000px; height:1000px; border-radius:50%;
+                background:repeating-conic-gradient(from 0deg, rgba(217,118,86,0.22) 0deg 6deg, rgba(217,118,86,0) 6deg 18deg);
+                -webkit-mask-image:radial-gradient(circle, #000 30%, transparent 70%);
+                        mask-image:radial-gradient(circle, #000 30%, transparent 70%); }
+
+      /* leader line: a dashed path with round ends, drawn through a mask that the timeline animates */
+      .leader { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; pointer-events:none; }
+
+      /* teal mascot and orange starburst: art files in assets/cleanui, the burst is a transform on the same file */
       .mascot { position:absolute; width:240px; height:240px; }
       .burst { position:absolute; width:180px; height:180px; }
 
-      /* captions: top band, y 300 to 460, below the 240 px top safe area; unread grey, read ink, no halo */
+      /* captions: top band, y 300 to 460, below the 240 px top safe area; unread grey, read ink, no halo.
+         A scene may move the band to y 980 (cues.json "band": "mid"); timeline.js sets it per scene. */
       #kara { position:absolute; z-index:21; inset:0; pointer-events:none; }
       .kc { position:absolute; left:72px; right:72px; top:300px; height:160px; line-height:1.25; text-align:center; }
-      .kin { display:block; color:var(--ink); font-size:56px; font-weight:700; line-height:1.25; white-space:nowrap; opacity:0; }
+      .kin { display:block; color:var(--ink); font-size:54px; font-weight:700; line-height:1.25; white-space:nowrap; opacity:0; }
       .kw { position:relative; display:inline-block; padding:0 6px; margin:0; }
       .kb { position:relative; color:var(--unread); }
 

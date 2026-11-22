@@ -200,7 +200,7 @@ Rules live in three tiers. The more specific tier wins.
 - **Toon3d cuts hard between vignettes, uses whip sweeps inside a vignette, and has no sound on cuts.** Its sound is the house bed plus `pop`, `click`, or `laser` beats named in `vignettes.json`. Emphasis words come from the `# Từ khóa phụ đề` list in `SCRIPT.md`. Read [references/themes/toon3d.md](references/themes/toon3d.md) before writing a vignette or choosing a sound.
 - **Terra3d has hard cuts only and no sound on cuts.** Its ambience is per project: CC0 sounds from the freesound skill, approved by the author, named in `vignettes.json`, attribution kept. Read [references/themes/terra3d.md](references/themes/terra3d.md) before writing a vignette or choosing a sound.
 - **Atlas3d vignettes use shared map pans and backdrop scenes in `vignettes.json`.** Read [references/themes/atlas3d.md](references/themes/atlas3d.md) before writing an atlas3d vignette.
-- **Cleanui has a swoosh only on hard cuts and chapter openers.** Its seams are set per row in `cues.json` and the theme guide overrides the every-cut rule. Read [references/themes/cleanui.md](references/themes/cleanui.md) before writing a cleanui scene or choosing a sound.
+- **Cleanui has a swoosh only on hard cuts.** Its seams are set per row in `cues.json` and the theme guide overrides the every-cut rule. Read [references/themes/cleanui.md](references/themes/cleanui.md) before writing a cleanui scene or choosing a sound.
 
 ## Reading author feedback
 
