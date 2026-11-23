@@ -80,7 +80,7 @@ Then choose the structure the story needs. Do not force one formula:
 - One coherent journey. Every sentence opens a new development or answers the last one; cut repetition and loose facts.
 - At most 20 syllables per sentence. Pace with `.` and `,`. Avoid `...` and `—`, which make VieNeu-TTS stretch a breath.
 - Spell everything as it is spoken, so ElevenLabs, VieNeu-TTS, and ASR all hear the same words: `01:30 AM` becomes "1 giờ 30 sáng", `1/3` becomes "một phần ba", `90%` becomes "chín mươi phần trăm", `7/2026` becomes "tháng 7 năm 2026".
-- Keep English names and terms in standard English spelling; ElevenLabs reads them best that way. List the hard ones in the fallback dictionary below.
+- Keep English names and terms in standard English spelling; ElevenLabs reads them best that way.
 - Plain language. Explain a term in everyday words the first time it appears.
 - Natural spoken Vietnamese, not translated English. Do not lean on stock phrases such as "điều thú vị là" or "không chỉ... mà còn...", or on inflated words such as "cực kỳ khủng khiếp".
 - Humor only when it fits the subject. Never make light of victims or serious events.
@@ -97,16 +97,7 @@ Then choose the structure the story needs. Do not force one formula:
   - `[calm]` for low, slow, weighty delivery.
   On `eleven_v3`, `tts.py` sends `[tense]` and `[calm]` as audio tags and drops `[normal]`; VieNeu-TTS ignores all three. Alignment and captions never see them.
 - For a dramatic silence, put `[pause:0.6s]` alone on the line after the sentence. It replaces the normal gap between the two sentences for every voice source.
-- After the last sentence, add the fallback dictionary when the script has English terms that VieNeu-TTS would misread:
-
-  ```text
-  # Từ điển Fallback (VieNeu-TTS)
-  - Hugging Face -> Hắc-ging Phây-x
-  - The Swarm -> Dơ X-oam
-  ```
-
-  `tts.py` swaps each term for its spelling only when the voice is VieNeu-TTS, on Colab or local. The captions keep the English term.
-- Then record the structure for the storyboard, every line starting with `-`: the format, the core promise, and one line per beat. Mark the payoff sentence. Never write `->` in this section, because `scriptmd.py` reads a `-` line with `->` as a respelling.
+- After the last sentence, record the structure for the storyboard, every line starting with `-`: the format, the core promise, and one line per beat. Mark the payoff sentence. Never write `->` in this section, because `scriptmd.py` reads a `-` line with `->` as a respelling.
 
   ```text
   # Cấu trúc
