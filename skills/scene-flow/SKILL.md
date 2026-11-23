@@ -3,7 +3,7 @@ name: scene-flow
 description: >-
   Build a vertical narrated short (TikTok, Reels, Shorts; 1080x1920) in HyperFrames from a script
   and a voiceover, with picture and voice in sync to the syllable. The voice can be the author's
-  recording, a TTS API, or VieNeu-TTS on a local GPU or a Colab server. Themes: neon3d, cleanui;
+  recording, a TTS API, or VieNeu-TTS on a local GPU or a Colab server. Themes: neon3d, cleanui, stickman, clips;
   the author picks one for every project. Ships the project template, pipeline, house sound set, and assets. Use it for ANY
   narrated short: when the author sends a script to make into a video, says "làm video",
   "tạo video tiktok", "đây là file audio nói", "đây là voice", "giọng đọc", "tôi sẽ thu âm",
@@ -42,12 +42,16 @@ Read the reference before the step. In Claude Code, delegate to the listed sub-a
 | Build or reuse a 3D character or object for neon3d | theme guide, "Models" section: [neon3d.md](references/themes/neon3d.md) | sub-agent `model-builder`, which uses skill `3dviz-pro-max` |
 | Compose 3D vignettes for neon3d | theme guide, [traps.md](references/traps.md) | sub-agent `scene-composer` |
 | Build cleanui cards, tiles, and the mascot | [cleanui.md](references/themes/cleanui.md) | none |
+| Build stickman scenes from the kit drawings | [stickman.md](references/themes/stickman.md) | none |
+| Place generated or filmed clips on the voice | [clips.md](references/themes/clips.md) | none |
+| Write prompts for stickman clips from a video model | [stickman-styles/](references/stickman-styles/) | none |
 | Snapshot, preview, render | [verification.md](references/verification.md) | skill `hyperframes-cli` |
 | Mix audio | [audio-mix.md](references/audio-mix.md) | none |
 | Write post caption and hashtags | none | sub-agent `caption-writer` |
 | Clone a reference video into a new theme | all theme guides | sub-agent `theme-designer` |
+| Make a stickman video | [Stickman videos](#stickman-videos) | none |
 
-Theme guides: [neon3d.md](references/themes/neon3d.md), [cleanui.md](references/themes/cleanui.md).
+Theme guides: [neon3d.md](references/themes/neon3d.md), [cleanui.md](references/themes/cleanui.md), [stickman.md](references/themes/stickman.md), [clips.md](references/themes/clips.md).
 
 ## Setup
 
@@ -73,7 +77,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
 
 ## Order of work
 
-1. **Read the author style, then ask for the theme.** Read `AGENTS.md` in the folder that holds the author's projects, or the nearest `AGENTS.md` above the project, such as a channel folder from the `scene-flow-channel` skill. If it is missing, ask the author whether to create it from [author/AGENTS.template.md](author/AGENTS.template.md); see [Recording feedback](#recording-feedback). There is no default theme. Before creating any project, ask which of neon3d or cleanui to use, and mark the latest project's theme as the suggestion when there is one. Never pick a theme the author has not named. Carry the latest project's other style choices forward.
+1. **Read the author style, then ask for the theme.** Read `AGENTS.md` in the folder that holds the author's projects, or the nearest `AGENTS.md` above the project, such as a channel folder from the `scene-flow-channel` skill. If it is missing, ask the author whether to create it from [author/AGENTS.template.md](author/AGENTS.template.md); see [Recording feedback](#recording-feedback). There is no default theme. Before creating any project, ask which of neon3d, cleanui, stickman, or clips to use, and mark the latest project's theme as the suggestion when there is one. Never pick a theme the author has not named. Carry the latest project's other style choices forward.
 2. **Get the script.** `SCRIPT.md` holds one sentence per plain line, exactly as spoken. `plan-beats.py` skips lines starting with `#`, `-`, `>`, or `|`, so a markdown table yields zero sentences. Three optional marks, read by `scripts/scriptmd.py`, never reach alignment or captions: a leading `[tense]`, `[normal]`, or `[calm]` sets the delivery, which `tts.py` sends to ElevenLabs and Vibi on `eleven_v3` as an audio tag; a `[pause:0.6s]` line sets the silence after the sentence above it; and `- term -> spelling` lines respell English terms for VieNeu-TTS only.
 
    The author may bring a script written anywhere, such as ChatGPT, in any shape: a scene table, labelled prose, or paragraphs. Normalize it into `SCRIPT.md` before step 3:
@@ -160,6 +164,12 @@ The standard mode is voice first: cues use recorded seconds directly. When the p
 
 Details in [scripts/README.md](scripts/README.md) and [audio-mix.md](references/audio-mix.md).
 
+## Stickman videos
+
+When the author asks for a stickman video, such as "video người que" or "stickman", suggest the `stickman` theme in step 1 and follow the order of work as for any theme. The theme draws a stick figure, a dog, and everyday props in code on a plain page, in 9:16 only. Read [stickman.md](references/themes/stickman.md) before composing scenes. If the author wants the scenes made by a video model instead, suggest the `clips` theme and write each prompt from a pack in [stickman-styles/](references/stickman-styles/). Read [clips.md](references/themes/clips.md) first. Ask the author before every call to a video generation tool, because it sends the prompt to an outside service.
+
+Stickman videos made from AI-generated video clips are not supported yet. Tell the author so; do not route them elsewhere.
+
 ## Publishing via Postiz
 
 Run `scripts/postiz.py` only when the author asks, and only after the author has reviewed the render. The default creates drafts. Use `--schedule <ISO 8601 with offset>` or `--now` only when the author asks for automatic publishing. This is not `npm run publish`, which uploads to HyperFrames hosting. Never add it to `make.sh` or to a render.
@@ -198,7 +208,7 @@ Rules live in three tiers. The more specific tier wins.
 - **Read [traps.md](references/traps.md) before composing.** It covers hidden scenes, `autoAlpha` on seek, timed `<video>` nesting, z-order, and shell escaping.
 - **Studio rewrites `index.html` on preview load.** Edit `parts/` and rebuild with `make.sh`. For a file the author edited in Studio, patch through `scripts/edit_helpers.py` (`replace_el`, `retop`, `sub`). Write patch scripts with the file-editing tool, never with shell heredocs or `python -c`.
 - **Keys and tokens never enter a project file, a video, or the chat output.**
-- **Cleanui has a swoosh only on hard cuts.** Its seams are set per row in `cues.json` and the theme guide overrides the every-cut rule. Read [references/themes/cleanui.md](references/themes/cleanui.md) before writing a cleanui scene or choosing a sound.
+- **Cleanui, stickman, and clips have a swoosh only on hard cuts.** Their seams are set per row in `cues.json` and the theme guides override the every-cut rule. Read [references/themes/cleanui.md](references/themes/cleanui.md) [references/themes/stickman.md](references/themes/stickman.md), or [references/themes/clips.md](references/themes/clips.md) before writing a scene or choosing a sound.
 
 ## Reading author feedback
 

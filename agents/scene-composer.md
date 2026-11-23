@@ -11,7 +11,7 @@ You compose 3D vignettes for one scene-flow video project. You do not write the 
 
 The delegation prompt must give the project folder and the vignette ids you own. If the prompt names no ids, you own every vignette in `vignettes.json`. If the project has no `STORYBOARD.md`, stop and return only this question: "Video này chưa có phân cảnh. Bạn muốn chạy bước storyboard trước không?"
 
-Take the theme from the project's `meta.json`. If it is not a 3D theme, stop and say that this agent covers only neon3d.
+Take the theme from the project's `meta.json`. If it is not a 3D theme, stop and say that this agent covers only neon3d. On cleanui, stickman, and clips, the main agent composes the scenes in `parts/` from the theme guide.
 
 ## Before composing
 

@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    {"id": "hook"},
+    {"id": "eyes", "in": "cut", "at": {"sentence": 2, "word": "Màn"}},
+    {"id": "reach", "in": "slide", "at": {"sentence": 3, "word": "Tay"}},
+    {"id": "dog", "in": "fade", "at": {"sentence": 4, "word": "Chú"}},
+    {"id": "calm", "in": "slide", "at": {"sentence": 5, "word": "Hãy"}}
+  ],
+  "beats": {
+    "hook-phone": {"sentence": 1, "word": "cầm"},
+    "hook-lit": {"sentence": 1, "word": "đầu"},
+    "eyes-open": {"sentence": 2, "word": "sáng"},
+    "eyes-look": {"sentence": 2, "word": "mắt"},
+    "reach-hand": {"sentence": 3, "word": "với"},
+    "reach-cup": {"sentence": 3, "word": "ly"},
+    "dog-jump": {"sentence": 4, "word": "nhảy"},
+    "dog-land": {"sentence": 4, "word": "lòng"},
+    "calm-book": {"sentence": 5, "word": "đặt"},
+    "calm-smile": {"sentence": 6, "word": "dài"}
+  },
+  "sfx": [
+    {"beat": "hook-lit", "sound": "pop"},
+    {"beat": "eyes-look", "sound": "pop"},
+    {"beat": "dog-land", "sound": "pop"},
+    {"beat": "calm-book", "sound": "pop"}
+  ]
+}

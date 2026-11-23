@@ -3,7 +3,7 @@
 # fonts, brand marks) — everything the series uses, in the places the scripts expect.
 #
 # usage:
-#   python "<skill>/scripts/new-project.py" <project-folder> [--name "Video title"] [--voice "<recording>"] --theme neon3d|cleanui
+#   python "<skill>/scripts/new-project.py" <project-folder> [--name "Video title"] [--voice "<recording>"] --theme neon3d|cleanui|stickman|clips
 #
 # Then, from inside the project folder, follow SKILL.md (voice first): put the script in SCRIPT.md,
 # one sentence per line, and run the alignment chain. Nothing here overwrites an existing file unless
@@ -40,6 +40,9 @@ NEON3D_ROOT = ("vignettes.json", "vignettes", "SCRIPT.md", "look.json")
 # cleanui only: the scene list, beats and sounds live at the project root, read by build.py
 CLEANUI_ROOT = ("cues.json", "SCRIPT.md", "look.json")
 CLEANUI_ASSETS = [("assets/cleanui", "assets/cleanui")]   # the mascot and starburst art the scenes reference
+# stickman: the same root files as cleanui; the kit draws every stick figure, dog and prop the scenes name
+STICKMAN_ASSETS = [("assets/stickman", "assets/stickman")]
+# clips: the same root files as cleanui and no theme assets; the author's clips go to assets/video/
 
 
 def slug(s):
@@ -65,7 +68,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("dest")
 ap.add_argument("--name", default=None)
 ap.add_argument("--voice", default=None)
-ap.add_argument("--theme", choices=["neon3d", "cleanui"], required=True)
+ap.add_argument("--theme", choices=["neon3d", "cleanui", "stickman", "clips"], required=True)
 ap.add_argument("--force", action="store_true")
 a = ap.parse_args()
 
@@ -83,7 +86,7 @@ for entry in os.listdir(os.path.join(SKILL, "template")):
     if entry != "themes":  # the chosen theme goes into parts/ below
         put(os.path.join(SKILL, "template", entry), os.path.join(dest, entry), a.force)
 for entry in os.listdir(THEME_DIR):
-    if (a.theme == "neon3d" and entry in NEON3D_ROOT) or (a.theme == "cleanui" and entry in CLEANUI_ROOT):
+    if (a.theme == "neon3d" and entry in NEON3D_ROOT) or (a.theme in ("cleanui", "stickman", "clips") and entry in CLEANUI_ROOT):
         target = os.path.join(dest, entry)
         # the theme's sample script replaces the shared one, never an author's script
         fresh = entry == "SCRIPT.md" and io.open(target, encoding="utf-8").read() == \
@@ -93,7 +96,8 @@ for entry in os.listdir(THEME_DIR):
     put(os.path.join(THEME_DIR, entry), os.path.join(dest, "parts", entry), a.force)
 for f in PIPELINE:
     put(os.path.join(SKILL, "scripts", f), os.path.join(dest, "scripts", f), a.force)
-for src, dst in ASSETS + (NEON3D_ASSETS if a.theme == "neon3d" else []) + (CLEANUI_ASSETS if a.theme == "cleanui" else []):
+for src, dst in ASSETS + (NEON3D_ASSETS if a.theme == "neon3d" else []) + (CLEANUI_ASSETS if a.theme == "cleanui" else []) \
+        + (STICKMAN_ASSETS if a.theme == "stickman" else []):
     put(os.path.join(SKILL, src), os.path.join(dest, dst), a.force)
 for d in ("assets/video/src", "assets/img", "research/shots", "snapshots"):
     os.makedirs(os.path.join(dest, d), exist_ok=True)

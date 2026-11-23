@@ -1,0 +1,27 @@
+      /* the look colours (canvas, ink, accent, ...) are written by build.py from look.json */
+      :root { --font:"Be Vietnam Pro","Segoe UI",sans-serif; }
+      html, body { width:1080px; height:1920px; margin:0; padding:0; overflow:hidden; background:var(--canvas); }
+      body { color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--canvas); }
+
+      /* the page behind the clips (plain by default), written by build.py from look.json "background" */
+      #bg { position:absolute; inset:0; }
+
+      .scene { position:absolute; inset:0; z-index:1; }
+      .wrap { position:absolute; inset:0; will-change:transform, opacity; }
+
+      /* a clip fills the 9:16 frame; a 720x1280 clip is scaled up, any other aspect is cropped to the centre */
+      .shot { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+
+      /* captions over footage: white words with a dark halo (karaoke.py), the word being read turns accent.
+         Top band y 300 to 460, below the 240 px top safe area; a scene may set "band": "mid" (y 980). */
+      #kara { position:absolute; z-index:21; inset:0; pointer-events:none; }
+      .kc { position:absolute; left:72px; right:72px; top:300px; height:160px; line-height:1.25; text-align:center; }
+      .kin { display:block; color:var(--caption-unlit); font-size:50px; font-weight:800; line-height:1.25; white-space:nowrap; opacity:0; }
+      .kw { position:relative; display:inline-block; padding:0 6px; margin:0; }
+      .kb { position:relative; color:var(--caption-unlit); }
+
+      /* end card on the plain canvas: the house mark, brand and slogan */
+      #ec-logo { position:absolute; top:548px; left:420px; display:block; width:240px; height:240px; object-fit:contain; }
+      #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--ink); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }
+      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--ink); font-size:44px; font-weight:600; line-height:1.4; text-align:center; }

@@ -36,8 +36,8 @@ Chọn một bài nhạc nền và mức hiệu ứng âm thanh riêng cho kênh
 
 Chưa có thì scene-flow dùng bộ âm thanh có sẵn:
 
-- **Nhạc nền:** "Little Things Immaterial" cho `neon3d` và `cleanui`.
-- **Hiệu ứng:** tiếng "whoosh" ở mỗi lần chuyển cảnh, một tiếng "thud" mở đầu video, tiếng "pop" khi biểu tượng quan trọng hiện ra, tiếng click cho con số quan trọng. `cleanui` chỉ có "whoosh" ở cắt cảnh dứt khoát và ở đầu mỗi chương.
+- **Nhạc nền:** "Little Things Immaterial" cho mọi phong cách.
+- **Hiệu ứng:** tiếng "whoosh" ở mỗi lần chuyển cảnh, một tiếng "thud" mở đầu video, tiếng "pop" khi biểu tượng quan trọng hiện ra, tiếng click cho con số quan trọng. `cleanui`, `stickman` và `clips` chỉ có "whoosh" ở cắt cảnh dứt khoát và ở đầu mỗi chương.
 
 ### 4. Phong cách hình ảnh
 
@@ -47,6 +47,8 @@ Claude hỏi bạn chọn phong cách cho mỗi video. Một kênh nên giữ m�
 |---|---|---|
 | `neon3d` | Các cảnh 3D ngắn trên sân khấu neon tối, ánh sáng phát quang | Công nghệ, công cụ AI, phần mềm, sản phẩm số |
 | `cleanui` | Nền sáng 2D, thẻ và ô biểu tượng bo góc, chữ phụ đề tô sáng từng từ, nhân vật mascot gốc. Hiển thị các bước dùng công cụ AI và phần mềm | Công cụ AI, ứng dụng, phần mềm, hướng dẫn từng bước |
+| `stickman` | Người que, chú chó và đồ vật quen thuộc vẽ tay trên nền giấy trơn, tất cả vẽ bằng code | Câu chuyện, bài học cuộc sống, giải thích nhẹ nhàng |
+| `clips` | Mỗi cảnh là một clip video do AI tạo, phụ đề và âm thanh do scene-flow lo. Có sẵn bộ prompt cho phong cách người que | Câu chuyện cần chuyển động thật hoặc nét hoạt hình |
 
 ### 5. Hình ảnh và video thật
 
@@ -148,13 +150,13 @@ Nếu bạn chưa có ý tưởng, Claude hỏi bạn thích chủ đề gì, mu
 Tạo video mới cho kênh:
 
 ```bash
-./new-video.sh <slug> "Tên video" <neon3d|cleanui> [file giọng đọc]
+./new-video.sh <slug> "Tên video" <neon3d|cleanui|stickman|clips> [file giọng đọc]
 ```
 
 Trên Windows:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|cleanui> [file giọng đọc]
+powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|cleanui|stickman|clips> [file giọng đọc]
 ```
 
 Ghi vào `AGENTS.md` những điều áp dụng cho mọi video của kênh, ví dụ màu thương hiệu, cách xưng hô, câu kết cố định, hoặc "tối đa 5 hashtag, luôn có #xuhuong". Mỗi lần làm video, mở Claude Code trong thư mục của video đó, không mở ở thư mục kênh. Nếu dùng Git, bỏ qua `publish/` và các thư mục `renders/`, `snapshots/`, `assets/audio/src/` của từng video vì chúng nặng.
@@ -220,7 +222,7 @@ Tự thêm `VIBI_API_KEY=<key>` hoặc `ELEVENLABS_API_KEY=<key>` vào `~/.confi
 Tạo video từ kịch bản này. Phải có logo của các công cụ được nhắc tới. Hạn chế chữ trên hình.
 ```
 
-Claude hỏi bạn chọn `neon3d` hay `cleanui`, căn hình theo giọng đọc, rồi gửi link xem thử. Nhắc tên phong cách ngay trong prompt nếu bạn đã biết mình muốn gì.
+Claude hỏi bạn chọn `neon3d`, `cleanui`, `stickman` hay `clips`, căn hình theo giọng đọc, rồi gửi link xem thử. Nhắc tên phong cách ngay trong prompt nếu bạn đã biết mình muốn gì.
 
 Phong cách chỉ quyết định màu, ánh sáng, góc máy và chuyển động. Nhân vật và vật thể 3D đến từ kịch bản: Claude dựng mới theo đúng phong cách, rồi hỏi "Lưu vào thư viện kênh?". Nếu bạn đồng ý, model được lưu vào `library/<phong cách>/` của kênh, và các video sau của kênh dùng lại thay vì dựng lại.
 

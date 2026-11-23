@@ -29,6 +29,8 @@ python3 tests/postiz-test.py
 python3 tests/neon3d-build-test.py
 node tests/glb-test.mjs
 python3 tests/cleanui-build-test.py
+python3 tests/stickman-build-test.py
+python3 tests/clips-build-test.py
 claude plugin validate --strict .
 bash tests/theme-fixture.sh /tmp/sf-check | tail -1
 ```

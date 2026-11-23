@@ -1,0 +1,30 @@
+      /* the look colours (paper, ink, accent, ...) are written by build.py from look.json. The drawings carry the
+         kit's own ink and paper colours (assets/stickman/kit.js). */
+      :root { --font:"Be Vietnam Pro","Segoe UI",sans-serif; }
+      html, body { width:1080px; height:1920px; margin:0; padding:0; overflow:hidden; background:var(--paper); }
+      body { color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--paper); }
+
+      /* the page pattern (dots, grid, gradient or plain) is written by build.py from look.json "background" */
+      #bg { position:absolute; inset:0; }
+
+      .scene { position:absolute; inset:0; z-index:1; }
+      .wrap { position:absolute; inset:0; will-change:transform, opacity; }
+
+      /* a drawing slot: the kit fills it and sets its viewBox from the drawing's bounds. Size it to that aspect ratio. */
+      .art { position:absolute; overflow:visible; }
+      /* a desk edge: one ink line across the page */
+      .desk { position:absolute; left:0; width:1080px; height:0; border-top:10px solid var(--ink); }
+
+      /* captions: top band, y 300 to 460, below the 240 px top safe area; unread grey, read ink, no halo.
+         A scene may move the band to y 980 (cues.json "band": "mid"); timeline.js sets it per scene. */
+      #kara { position:absolute; z-index:21; inset:0; pointer-events:none; }
+      .kc { position:absolute; left:72px; right:72px; top:300px; height:160px; line-height:1.25; text-align:center; }
+      .kin { display:block; color:var(--ink); font-size:54px; font-weight:700; line-height:1.25; white-space:nowrap; opacity:0; }
+      .kw { position:relative; display:inline-block; padding:0 6px; margin:0; }
+      .kb { position:relative; color:var(--caption-unlit); }
+
+      /* end card: the house mark, brand and slogan */
+      #ec-logo { position:absolute; top:548px; left:420px; display:block; width:240px; height:240px; object-fit:contain; }
+      #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--ink); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }
+      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--ink); font-size:44px; font-weight:600; line-height:1.4; text-align:center; }

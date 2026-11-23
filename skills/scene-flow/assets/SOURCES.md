@@ -54,3 +54,12 @@ Original art drawn for the cleanui theme with plain SVG geometry. No third-party
 |---|---|---|---|
 | `assets/cleanui/mascot.svg` | Original work, scene-flow project | Teal squircle with two dot eyes and a smile. Not derived from any reference character. | `4e253f5bc6f130a0f67e980a5b95babb0b62dc7fcaeeb29ebbdd43e6bb9ff011` |
 | `assets/cleanui/starburst.svg` | Original work, scene-flow project | Six-ray orange accent drawn as a stroked asterisk. | `d9eb550a43f89624895e8865669576456f71fae3181351453e7448e5d0f1d414` |
+
+## Stickman assets: `assets/stickman/`
+
+Code-drawn SVG art for the stickman theme. No image file, character likeness, or third-party artwork is used.
+
+| File | Source | Notes | SHA-256 |
+|---|---|---|---|
+| `assets/stickman/kit.js` | Ported from [`skills/directing-stickman-videos/scripts/b5-art-kit.cjs`](https://github.com/kaomei/stickman-video-director/blob/7e6dd4241a73abc1e97341136c36cbff73c22458/skills/directing-stickman-videos/scripts/b5-art-kit.cjs), kaomei/stickman-video-director commit `7e6dd4241a73abc1e97341136c36cbff73c22458` | MIT License. The drawing functions are unchanged; the CommonJS export became `window.SK`, and `SK.fill` was added to draw `[data-art]` slots. | `7d79436c3deceb0d6eb4888c9b194ed56548aba8c4b3c1d6b0e84237d9356e11` |
+| `assets/stickman/LICENSE` | Upstream root `LICENSE` at the same commit | The MIT notice that must travel with `kit.js` | `39db520f9483ddb84418c21d59547f39da00083bf2dae1039166299d64f715c3` |

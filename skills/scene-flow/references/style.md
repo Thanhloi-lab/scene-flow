@@ -38,7 +38,7 @@ options with their real cost and let the author choose. Offer; don't decide.
 type, bookends, sound set and scripts.
 
 **Always ask the author which theme to use before creating a project.** There is no default
-theme. List neon3d and cleanui, and mark the latest project's theme as the
+theme. List neon3d, cleanui, stickman, and clips, and mark the latest project's theme as the
 suggestion when there is one. Never pick a theme the author has not named. Then read the
 selected guide in [themes/](themes/).
 
@@ -184,7 +184,8 @@ picture of its meaning (§4). Take the first source that fits:
 | 3 | HeyGen asset search through `media-use`, licence checked per file | a concrete object, place or person the voice names |
 | 4 | text-to-image through an OpenAI-compatible API, optional | an abstract idea that no search returns |
 
-Text-to-video is not part of this pipeline. Motion comes from the composition.
+Text-to-video is not part of this pipeline, except in the clips theme, where each scene plays a supplied
+clip. In every other theme, motion comes from the composition.
 
 Search stock with the bundled `media-use` skill. It needs a free HyperFrames sign-in. Check
 sign-in with `npx --yes hyperframes@0.9.84 auth status` first. If the author is signed out, ask

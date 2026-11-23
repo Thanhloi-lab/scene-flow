@@ -1,0 +1,18 @@
+{
+  "palette": {
+    "canvas": "#000000",
+    "ink": "#FFFFFF",
+    "unread": "#C8C8C8",
+    "accent": "#FFD23F"
+  },
+  "background": {
+    "kind": "plain",
+    "color": "canvas",
+    "to": "canvas",
+    "pitch": 60
+  },
+  "caption": {
+    "lit": "accent",
+    "unlit": "ink"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "palette": {
+    "paper": "#EBE7E1",
+    "surface": "#FBFAF8",
+    "ink": "#1E1C1A",
+    "on-ink": "surface",
+    "unread": "#A39E96",
+    "accent": "#D7372C"
+  },
+  "background": {
+    "kind": "plain",
+    "color": "paper",
+    "to": "paper",
+    "pitch": 60
+  },
+  "caption": {
+    "lit": "ink",
+    "unlit": "unread"
+  }
+}

@@ -1,9 +1,9 @@
 # Create videos\<yyyy-mm>-<slug>\ with scene-flow, then apply the branding from brand\brand.json.
-# usage: powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|cleanui> [voice-recording]
+# usage: powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|cleanui|stickman|clips> [voice-recording]
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^[a-z0-9]+(-[a-z0-9]+)*$')][string]$Slug,
   [Parameter(Mandatory = $true)][string]$Name,
-  [Parameter(Mandatory = $true)][ValidateSet('neon3d', 'cleanui')][string]$Theme,
+  [Parameter(Mandatory = $true)][ValidateSet('neon3d', 'cleanui', 'stickman', 'clips')][string]$Theme,
   [string]$Voice
 )
 $ErrorActionPreference = 'Stop'

@@ -1,0 +1,14 @@
+{
+  "scenes": [
+    {"id": "fold", "clip": {"file": "assets/video/fold.mp4"}},
+    {"id": "fix", "in": "cut", "at": {"sentence": 2, "word": "Bạn"}, "clip": {"file": "assets/video/fix.mp4"}},
+    {"id": "toss", "in": "slide", "at": {"sentence": 3, "word": "Người"}, "clip": {"file": "assets/video/toss.mp4"}},
+    {"id": "throw", "in": "fade", "at": {"sentence": 4, "word": "Hãy"}, "clip": {"file": "assets/video/throw.mp4"}}
+  ],
+  "beats": {
+    "fix-crease": {"sentence": 2, "word": "nếp"}
+  },
+  "sfx": [
+    {"beat": "fix-crease", "sound": "click"}
+  ]
+}

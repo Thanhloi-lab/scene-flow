@@ -34,6 +34,8 @@ Do one step at a time and wait for the author's answer.
    |---|---|
    | `neon3d` | technology, AI tools, software, digital products |
    | `cleanui` | AI tools, apps, and software explained step by step on a light 2D UI |
+   | `stickman` | everyday habits, life lessons, and simple explainers acted out by a stick figure on a plain page |
+   | `clips` | stories told with video clips from a video model or a camera, such as stickman clips |
 
 2. **Collect the channel values.** Ask for any that are missing:
    - channel name and folder name: suggest a lowercase ASCII slug, such as `tiktok-goc-nhin-mo`;
@@ -57,8 +59,8 @@ Do one step at a time and wait for the author's answer.
      usage line, or the parse error.
 
 6. **Hand over.** Tell the author how to make the first video and offer to run it now:
-   - macOS or Linux: `./new-video.sh <slug> "Tên video" <neon3d|cleanui> [voice file]`
-   - Windows: `powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|cleanui> [voice file]`
+   - macOS or Linux: `./new-video.sh <slug> "Tên video" <neon3d|cleanui|stickman|clips> [voice file]`
+   - Windows: `powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|cleanui|stickman|clips> [voice file]`
    Then open the agent in `videos/<yyyy-mm>-<slug>/` and continue with the `scene-flow` skill,
    starting from a topic or a script.
 

@@ -1,0 +1,37 @@
+      <!-- each scene is an untimed wrapper around one timed, muted clip; seam-stamp shows and hides #w-<id>.
+           build.py fills each clip's file and start second from the scene's clip in cues.json. -->
+      <div class="scene" id="sc-fold">
+        <div class="wrap" id="w-fold">
+          <video id="v-fold" class="clip shot" data-start="@@start:fold@@" data-duration="@@dur:fold@@" data-media-start="@@from:fold@@" data-track-index="1" src="@@clip:fold@@" muted playsinline></video>
+        </div>
+      </div>
+
+      <div class="scene" id="sc-fix">
+        <div class="wrap" id="w-fix">
+          <video id="v-fix" class="clip shot" data-start="@@start:fix@@" data-duration="@@dur:fix@@" data-media-start="@@from:fix@@" data-track-index="2" src="@@clip:fix@@" muted playsinline></video>
+        </div>
+      </div>
+
+      <div class="scene" id="sc-toss">
+        <div class="wrap" id="w-toss">
+          <video id="v-toss" class="clip shot" data-start="@@start:toss@@" data-duration="@@dur:toss@@" data-media-start="@@from:toss@@" data-track-index="1" src="@@clip:toss@@" muted playsinline></video>
+        </div>
+      </div>
+
+      <div class="scene" id="sc-throw">
+        <div class="wrap" id="w-throw">
+          <video id="v-throw" class="clip shot" data-start="@@start:throw@@" data-duration="@@dur:throw@@" data-media-start="@@from:throw@@" data-track-index="2" src="@@clip:throw@@" muted playsinline></video>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-ec" data-start="@@start:ec@@" data-duration="@@dur:ec@@" data-track-index="3">
+        <div class="wrap" id="w-ec">
+          <img id="ec-logo" src="@@logo@@" alt="">
+          <div id="ec-brand">@@brand@@</div>
+          <div id="ec-slogan">@@slogan@@</div>
+        </div>
+      </div>
+
+      <div id="kara" data-layout-allow-overlap="true"></div>
+      <audio id="vo" class="clip" data-start="0" data-duration="@@vo@@" data-track-index="8" src="assets/audio/voiceover.mp3" data-volume="1" data-audio-group="voiceover"></audio>
+      <!-- sfx cues are written by scripts/add-sfx.py -->

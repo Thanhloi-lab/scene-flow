@@ -39,7 +39,7 @@ COMPOUNDS = [
 ]
 THEME = json.load(io.open("meta.json", encoding="utf-8")).get("theme", "neon3d")
 if THEME in ("dark", "paper", "world3d", "terra3d", "toon3d", "atlas3d"):
-    raise SystemExit("theme %s was removed; only neon3d and cleanui are supported" % THEME)
+    raise SystemExit("theme %s was removed; only neon3d, cleanui, stickman and clips are supported" % THEME)
 THEME_SETTINGS = {
     "neon3d": {
         "maxu": 5, "maxc": 30, "maxc_side": 30,
@@ -51,6 +51,18 @@ THEME_SETTINGS = {
         "maxu": 6, "maxc": 40, "maxc_side": 40,
         "lit_shadow": "LIT", "unlit_shadow": "LIT",
         "minu": 1, "sticky": True,
+    },
+    # same light page and caption band as cleanui
+    "stickman": {
+        "maxu": 6, "maxc": 40, "maxc_side": 40,
+        "lit_shadow": "LIT", "unlit_shadow": "LIT",
+        "minu": 1, "sticky": True,
+    },
+    # captions over footage: white words with neon3d's dark halo, the word being read lit in the accent colour
+    "clips": {
+        "maxu": 5, "maxc": 24, "maxc_side": 24,
+        "lit_shadow": "DHALO", "unlit_shadow": "DHALO",
+        "minu": 3,
     },
 }
 if THEME not in THEME_SETTINGS:

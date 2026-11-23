@@ -9,6 +9,7 @@
 # swoosh) and the end-card clock derive from it. Times are RECORDED seconds (syl-times.json); every cut
 # sits in a silence of the recording (scripts/silences.py: 20 ms RMS < -45 dB).
 import io
+import hashlib
 import json
 import math
 import os
@@ -21,9 +22,10 @@ import look
 
 THEME = json.load(io.open("meta.json", encoding="utf-8")).get("theme", "neon3d")
 if THEME in ("dark", "paper", "world3d", "terra3d", "toon3d", "atlas3d"):
-    raise SystemExit("theme %s was removed; only neon3d and cleanui are supported" % THEME)
-if THEME not in ("neon3d", "cleanui"):
+    raise SystemExit("theme %s was removed; only neon3d, cleanui, stickman and clips are supported" % THEME)
+if THEME not in ("neon3d", "cleanui", "stickman", "clips"):
     raise SystemExit("unknown theme: " + THEME)
+CUED = THEME in ("cleanui", "stickman", "clips")   # 2D themes whose scenes, beats and sounds come from cues.json
 LOOK = look.load(THEME)   # colours and background from look.json (scripts/look.py)
 
 # ── PER-PROJECT ──────────────────────────────────────────────────────────────────────────
@@ -272,7 +274,7 @@ if THEME == "neon3d":
     DUR = {sid: round(NEXT[sid] - START[sid], 2) for sid in START}
     check_vignettes(VIGNETTES, ec)
 
-# cleanui: a 2D flow with no vignettes. cues.json lists the scenes in order; each scene after the first opens on the
+# cleanui and stickman: a 2D flow with no vignettes. cues.json lists the scenes in order; each scene after the first opens on the
 # recorded time of its anchor word, with its `in` kind. A beat is a named anchor word the timeline reads as @@t:name@@;
 # it is named <scene>-<what> and must sit inside its scene. Beat sounds go to the ledger as cues (add-sfx.py).
 # in kind -> seam: a slide goes left (blurred), a fade dissolves (blur-free opacity), a cut is hard (type "hard": visibility only).
@@ -344,8 +346,8 @@ def resolve_cleanui():
             "sfx": sorted(sfx, key=lambda c: (c["t"], c["sound"]))}
 
 
-CLEANUI = resolve_cleanui() if THEME == "cleanui" else {}
-if THEME == "cleanui":
+CLEANUI = resolve_cleanui() if CUED else {}
+if CUED:
     SC = CLEANUI["scenes"]
     START = dict(SC)
     END = round(SC[-1][1] + EC_DUR, 2)
@@ -375,17 +377,55 @@ def cleanui_seams():
     return seams, slides
 
 
-if THEME == "cleanui":
+if CUED:
     CLEANUI_SEAMS, CLEANUI_SLIDES = cleanui_seams()
+
+
+
+def resolve_clips():
+    """clips: each scene plays one muted clip from its `from` second for the scene's whole slot. The clip file is a
+    pinned input: its sha256 must match, and it must last at least from + the scene's duration."""
+    clips = {}
+    for row in json.load(io.open("cues.json", encoding="utf-8"))["scenes"]:
+        sid, clip = row["id"], row.get("clip")
+        if not isinstance(clip, dict) or not isinstance(clip.get("file"), str) or not clip["file"].startswith("assets/"):
+            cues_error("invalid clip", "%r needs clip = {file, sha256}, with file under assets/" % sid)
+        if not os.path.isfile(clip["file"]):
+            cues_error("missing clip", "%r: %s" % (sid, clip["file"]))
+        digest = hashlib.sha256(open(clip["file"], "rb").read()).hexdigest()
+        if clip.get("sha256") != digest:
+            cues_error("clip hash mismatch", "%r: %s hashes to %s; set clip.sha256 to it after checking the clip is "
+                       "the one the scene needs" % (sid, clip["file"], digest))
+        start = clip.get("from", 0)
+        if isinstance(start, bool) or not isinstance(start, (int, float)) or start < 0:
+            cues_error("invalid clip", "%r clip.from must be a second count of 0 or more" % sid)
+        length = probe(clip["file"])
+        if length is None or length - start < DUR[sid] - 1 / 30:
+            cues_error("clip too short", "%r needs %.2fs from %.2fs, but %s lasts %ss; use a longer clip, an earlier from, "
+                       "or a shorter scene" % (sid, DUR[sid], start, clip["file"], length))
+        clips[sid] = (clip["file"], float(start))
+    return clips
+
+
+CLIPS = resolve_clips() if THEME == "clips" else {}
+
+if THEME in ("stickman", "clips"):   # the kit and the timeline must draw from seek time only, as neon3d's vignettes do
+    for f in ("assets/stickman/kit.js", "parts/timeline.js") if THEME == "stickman" else ("parts/timeline.js",):
+        text = io.open(f, encoding="utf-8").read()
+        for pat in NEON_BANNED:
+            m = re.search(pat, text)
+            if m:
+                cues_error("banned API", "%s:%d uses %r; frames must depend on seek time only"
+                           % (f, text.count("\n", 0, m.start()) + 1, m.group(0)))
 
 def look_css():
     """The look as CSS: --<role> per palette colour, --bg-<key> per background colour, --caption-<key> per caption colour.
-    cleanui also gets its page pattern (#bg) from background.kind; neon3d draws its background from --bg-* in theme.css."""
+    cleanui and stickman also get their page pattern (#bg) from background.kind; neon3d draws its background from --bg-* in theme.css."""
     def vars_of(section, prefix=""):
         return " ".join("--%s%s:%s;" % (prefix, k, v) for k, v in LOOK[section].items() if isinstance(v, str) and look.HEX.fullmatch(v))
     rules = ["      :root {", "        " + vars_of("palette"), "        " + vars_of("background", "bg-"),
              "        " + vars_of("caption", "caption-"), "      }"]
-    if THEME == "cleanui":
+    if CUED:
         bg, pitch = LOOK["background"], LOOK["background"]["pitch"]
         if bg["kind"] == "dots":
             body = ("background-image:radial-gradient(circle, var(--bg-color) 3px, transparent 3.5px); "
@@ -428,8 +468,10 @@ if THEME == "neon3d":
 for sid in START:
     html = html.replace("@@start:%s@@" % sid, "%.2f" % START[sid])
     html = html.replace("@@dur:%s@@" % sid, "%.2f" % DUR[sid])
+for sid, (f, start) in CLIPS.items():
+    html = html.replace("@@clip:%s@@" % sid, esc(f)).replace("@@from:%s@@" % sid, "%.2f" % start)
 html = html.replace("@@vo@@", "%.2f" % min(VO, START["ec"])).replace("@@end@@", "%.2f" % END)   # trailing silence stops at the end card
-if THEME == "cleanui":
+if CUED:
     for name, t in CLEANUI["beats"].items():
         html = html.replace("@@t:%s@@" % name, "%.3f" % t)
     assert html.count("@@slides@@") == 1
@@ -443,7 +485,7 @@ io.open("index.html", "w", encoding="utf-8").write(html)
 
 # the seam ledger: every cut is a Z blur push, except cleanui's slides and hard cuts (cleanui_seams)
 seams = []
-if THEME == "cleanui":
+if CUED:
     seams = CLEANUI_SEAMS
 else:
     for k in range(1, len(SC)):
@@ -452,7 +494,7 @@ else:
                       "exit": {"selector": "#w-" + a, "axis": "z", "dir": 1},
                       "entry": {"selector": "#w-" + b, "axis": "z", "dir": 1}})
 ledger = {"fps": 30, "seams": seams}
-if THEME == "cleanui":  # add-sfx.py reads these: each beat sound, at its recorded time
+if CUED:  # add-sfx.py reads these: each beat sound, at its recorded time
     ledger["cues"] = CLEANUI["sfx"]
 if THEME == "neon3d":  # vignette transitions live inside the theme's 3D scene: not HyperFrames seams, no sound cue
     ledger["vignettes"] = [{k: v[k] for k in ("id", "t", "end", "in")} for v in VIGNETTES]

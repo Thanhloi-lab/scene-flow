@@ -1,0 +1,3 @@
+      <div id="bg" aria-hidden="true"></div>
+      <!-- the stickman kit (window.SK): whole SVG drawings and placement helpers; timeline.js draws every [data-art] slot -->
+      <script src="assets/stickman/kit.js"></script>
