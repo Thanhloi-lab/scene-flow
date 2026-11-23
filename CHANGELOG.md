@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/sitien173/scene-flow/compare/v0.7.1...v0.7.2) (2026-11-23)
+
+
+### Documentation
+
+* **agents:** drop the VieNeu-TTS fallback dictionary from script-writer ([#31](https://github.com/sitien173/scene-flow/issues/31)) ([437e2fc](https://github.com/sitien173/scene-flow/commit/437e2fc1b85463482eba7455de549b40ab7904ea))
+
 ## [0.7.1](https://github.com/sitien173/scene-flow/compare/v0.7.0...v0.7.1) (2026-11-23)
 
 
