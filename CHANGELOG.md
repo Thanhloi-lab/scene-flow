@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.3](https://github.com/sitien173/scene-flow/compare/v0.7.2...v0.7.3) (2026-11-23)
+
+
+### Features
+
+* **themes:** add stickman and clips themes from stickman-video-director ([#34](https://github.com/sitien173/scene-flow/issues/34)) ([b729d07](https://github.com/sitien173/scene-flow/commit/b729d07e2fa4ae5f77aa173821e1b703a7a2ab97))
+
 ## [0.7.2](https://github.com/sitien173/scene-flow/compare/v0.7.1...v0.7.2) (2026-11-23)
 
 
