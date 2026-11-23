@@ -16,7 +16,7 @@ import tempfile
 import time
 
 
-HYPERFRAMES = "hyperframes@0.8.140"
+HYPERFRAMES = "hyperframes@0.9.84"
 CHROME_HEADLESS_BUILD = "152.0.7977.30"
 PLAYER_READY_TIMEOUT = "180000"
 EXCLUDED_DIRS = {".git", ".hyperframes", "node_modules", "renders", "snapshots", "__pycache__"}
@@ -175,7 +175,7 @@ if SECONDS is not None:
     changed_tag = tag[:duration_match.start(2)] + replacement + tag[duration_match.end(2):]
     index.write_text(html[:root.start()] + changed_tag + html[root.end():], encoding="utf-8")
 
-base = ["npx", "--yes", "hyperframes@0.8.140", "render", str(PROJECT)]
+base = ["npx", "--yes", "hyperframes@0.9.84", "render", str(PROJECT)]
 common = ["--player-ready-timeout", "180000", "-o", OUTPUT]
 gpu = base + ["--browser-gpu", "--gpu"] + common
 fallback = base + common

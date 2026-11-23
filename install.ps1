@@ -5,7 +5,7 @@
 $ErrorActionPreference = 'Stop'
 $Repo = 'sitien173/scene-flow'
 $Raw = "https://raw.githubusercontent.com/$Repo/main"
-$Hyperframes = 'hyperframes@0.8.140'
+$Hyperframes = 'hyperframes@0.9.84'
 $MinPython = [version]'3.10'
 $MinNode = [version]'22.0'
 $MinBlender = [version]'4.2'

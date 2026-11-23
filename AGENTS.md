@@ -48,9 +48,9 @@ tests/                          CI checks; see "Checks"
   author.
 - Renders must be deterministic: frames depend only on time. No network calls or unseeded
   randomness during render.
-- The HyperFrames version `0.8.140` is pinned in several files, including `template/package.json`,
+- The HyperFrames version `0.9.84` is pinned in several files, including `template/package.json`,
   `SKILL.md`, references, `scripts/render-colab.py`, `commands/render.md`, and both installers.
-  Change every match of `grep -rl 0.8.140 .` together. Minimum tool versions in `SKILL.md` and the
+  Change every match of `grep -rl 0.9.84 .` together. Minimum tool versions in `SKILL.md` and the
   installers must also agree.
 - `commands/` work only in Claude Code. `agents/*.md` stays in Claude format; `convert-agents.py`
   makes the agy and Codex copies. Skill text must still work on hosts without agents.

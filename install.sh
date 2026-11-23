@@ -6,7 +6,7 @@ set -euo pipefail
 
 REPO=sitien173/scene-flow
 RAW=https://raw.githubusercontent.com/$REPO/main
-HYPERFRAMES=hyperframes@0.8.140
+HYPERFRAMES=hyperframes@0.9.84
 MIN_PYTHON=3.10
 MIN_NODE=22.0
 MIN_BLENDER=4.2

@@ -286,7 +286,7 @@ python3 tests/cleanui-build-test.py
 
 The fixture's voice is 36.50 s for the 89-word sample script. Its hash is set in `.github/workflows/ci.yml`
 (the cleanui fixture hash step). The current value is `39bc782741276be81af58063b5740fba5bf178eb72e3195b48cbe611825b9a71`.
-Snapshot the sample project before any render, with `npx --yes hyperframes@0.8.140 snapshot --at <times>
+Snapshot the sample project before any render, with `npx --yes hyperframes@0.9.84 snapshot --at <times>
 --no-end -o snapshots/<name>`. Check the chapter opener frames, the hard cut frames, the fade frames, the
 pick leader frames, and the end card.
 

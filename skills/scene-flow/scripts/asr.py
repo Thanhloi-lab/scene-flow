@@ -47,7 +47,7 @@ if LOCAL:
     env = {k: v for k, v in os.environ.items() if k != "HYPERFRAMES_WHISPER_PATH"}
     if settings.get("HYPERFRAMES_WHISPER_PATH"):
         env["HYPERFRAMES_WHISPER_PATH"] = settings.get("HYPERFRAMES_WHISPER_PATH")
-    done = subprocess.run([shutil.which("npx") or "npx", "--yes", "hyperframes@0.8.140", "transcribe",
+    done = subprocess.run([shutil.which("npx") or "npx", "--yes", "hyperframes@0.9.84", "transcribe",
                            os.path.abspath(AUDIO), "--engine", "whisper", "--model", MODEL, "--language", "vi",
                            "--json", "--dir", tmp], stdout=subprocess.PIPE, text=True, encoding="utf-8", env=env)
     if done.returncode:

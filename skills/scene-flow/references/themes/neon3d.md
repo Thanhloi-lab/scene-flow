@@ -200,13 +200,13 @@ console errors. It prints a budget table and ends with `NEON3D CHECK: PASSED` or
 minutes. Image quality and timing against the voice still need a contact sheet and a human viewer:
 
 ```bash
-npx --yes hyperframes@0.8.140 snapshot --at "<t1>,<t2>" --no-end --timeout 170000 -o snapshots/neon3d
+npx --yes hyperframes@0.9.84 snapshot --at "<t1>,<t2>" --no-end --timeout 170000 -o snapshots/neon3d
 ```
 
 Render with the hardware GPU and check that the second line of the render summary says `hardware gpu`:
 
 ```bash
-npx --yes hyperframes@0.8.140 render "<project>" --browser-gpu --player-ready-timeout 180000 -o out.mp4
+npx --yes hyperframes@0.9.84 render "<project>" --browser-gpu --player-ready-timeout 180000 -o out.mp4
 ```
 
 On Intel Iris Xe, a 52.9-second sample took 129 seconds at `--quality draft` with 3 workers. SwiftShader

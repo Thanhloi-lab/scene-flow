@@ -187,17 +187,17 @@ picture of its meaning (§4). Take the first source that fits:
 Text-to-video is not part of this pipeline. Motion comes from the composition.
 
 Search stock with the bundled `media-use` skill. It needs a free HyperFrames sign-in. Check
-sign-in with `npx --yes hyperframes@0.8.140 auth status` first. If the author is signed out, ask
-them to run `npx --yes hyperframes@0.8.140 auth login` themselves, because it is interactive.
+sign-in with `npx --yes hyperframes@0.9.84 auth status` first. If the author is signed out, ask
+them to run `npx --yes hyperframes@0.9.84 auth login` themselves, because it is interactive.
 `--provider heygen` pins resolution to HeyGen asset search. Use it on every `--type image`
 request; without it, a catalog miss can fall through to a local generator.
 ```bash
-npx --yes hyperframes@0.8.140 media-use resolve --type icon --intent "person digging with a spade" --project .
-npx --yes hyperframes@0.8.140 media-use resolve --type image --intent "empty piggy bank" --provider heygen --project .
+npx --yes hyperframes@0.9.84 media-use resolve --type icon --intent "person digging with a spade" --project .
+npx --yes hyperframes@0.9.84 media-use resolve --type image --intent "empty piggy bank" --provider heygen --project .
 ```
 A picture found on a site that states its licence, such as Openverse, Wikimedia Commons, Pexels
 or Unsplash, comes in by direct URL:
-`npx --yes hyperframes@0.8.140 media-use resolve --type image --from "<image url>" --intent "<what it shows>" --project .`.
+`npx --yes hyperframes@0.9.84 media-use resolve --type image --from "<image url>" --intent "<what it shows>" --project .`.
 Never take a picture from a search-engine results page or a site with no stated licence.
 
 Generate only when the author has set `IMAGE_API_URL` (base URL ending in `/v1`),
@@ -220,7 +220,7 @@ Never add `-v`, `--trace` or `--trace-ascii`; they print the key. Delete
 
 Start the prompt with the selected theme's image prefix. Decode `data[0].b64_json` to a PNG, or
 download `data[0].url` when the provider returns a link. Then ingest the file with
-`npx --yes hyperframes@0.8.140 media-use resolve --type image --from <file>` so it lands in the
+`npx --yes hyperframes@0.9.84 media-use resolve --type image --from <file>` so it lands in the
 ledger.
 
 - A generated picture illustrates; it never proves. Never generate a product interface, a logo,

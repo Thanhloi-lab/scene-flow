@@ -51,7 +51,7 @@ Theme guides: [neon3d.md](references/themes/neon3d.md), [cleanui.md](references/
 
 ## Setup
 
-Install `pip install -r requirements.txt` (numpy, Pillow). Run `npx --yes hyperframes@0.8.140 doctor` once per machine; HyperFrames runs through `npx`, pinned in each project's `package.json`, and the first run downloads headless Chrome. Stop if Node, ffmpeg, ffprobe, or Chrome fails. Ignore the upgrade notice and the optional engines Kokoro and MusicGen.
+Install `pip install -r requirements.txt` (numpy, Pillow). Run `npx --yes hyperframes@0.9.84 doctor` once per machine; HyperFrames runs through `npx`, pinned in each project's `package.json`, and the first run downloads headless Chrome. Stop if Node, ffmpeg, ffprobe, or Chrome fails. Ignore the upgrade notice and the optional engines Kokoro and MusicGen.
 
 Credentials and machine config live only in `~/.config/scene-flow/.env` (mode 600, one `NAME=value` per line), read through `scripts/settings.py`; scripts never read them from environment variables. The author adds each key to that file. Never ask for a key in chat, never print the file or a key, and never copy a key into a project. If the author pastes a key into chat, do not use it: ask them to add it to the file and tell them once to rotate it.
 
@@ -122,7 +122,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
 9. **Hand over the preview.** Run `npx hyperframes preview --background` and give the author the URL.
 10. **Render only when the author asks.**
     ```bash
-    npx --yes hyperframes@0.8.140 render --browser-gpu -o renders/<name>.mp4
+    npx --yes hyperframes@0.9.84 render --browser-gpu -o renders/<name>.mp4
     ```
     Add `--player-ready-timeout 180000`. The summary's second line must say `hardware gpu`; `software gpu` means the capture ran on the CPU.
 11. **Publish only when the author asks.** See [Publishing via Postiz](#publishing-via-postiz).
