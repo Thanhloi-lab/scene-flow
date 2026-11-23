@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/sitien173/scene-flow/compare/v0.7.0...v0.7.1) (2026-11-23)
+
+
+### Features
+
+* **plugin:** upgrade HyperFrames to 0.9.84 and bundle all its skills ([#29](https://github.com/sitien173/scene-flow/issues/29)) ([9111a89](https://github.com/sitien173/scene-flow/commit/9111a89286e038ea24e52cf5be50d781610786da))
+
 ## [0.7.0](https://github.com/sitien173/scene-flow/compare/v0.6.0...v0.7.0) (2026-11-22)
 
 
