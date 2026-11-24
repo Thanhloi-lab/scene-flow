@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/sitien173/scene-flow/compare/v0.7.3...v0.7.4) (2026-11-24)
+
+
+### Features
+
+* **clips:** callouts, on-canvas end-card color, prompt packs and render trap ([#36](https://github.com/sitien173/scene-flow/issues/36)) ([f76a92c](https://github.com/sitien173/scene-flow/commit/f76a92c8b3f3b1bff5fe119e2149796694a9eb54))
+
 ## [0.7.3](https://github.com/sitien173/scene-flow/compare/v0.7.2...v0.7.3) (2026-11-23)
 
 
