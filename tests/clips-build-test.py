@@ -99,6 +99,67 @@ class ClipsBuild(unittest.TestCase):
         open(p, "w", encoding="utf-8").write(text)
         self.rejects(d, "banned API")
 
+    def test_callouts_render_on_their_beat(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c.update({"callouts": [
+            {"beat": "fix-crease", "text": "Nếp & gấp", "x": 540, "y": 1100, "arrow": "down", "hold": 1.5},
+            {"beat": "fix-crease", "text": "Hai", "x": 300, "y": 900}]}))
+        r = self.run_in(d, "build.py")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn('<div class="co" id="co0" style="left:540px;top:1100px;"><div class="co-pill co-down">Nếp &amp; gấp</div></div>', page)
+        self.assertIn('<div class="co" id="co1" style="left:300px;top:900px;"><div class="co-pill">Hai</div></div>', page)
+        # the fix-crease beat is at 5.5 s; without hold the second callout lasts until toss starts
+        toss = dict((s["id"].split("->")[1], s["cut"]) for s in json.load(open(os.path.join(d, "ledger.json")))["seams"])["toss"]
+        self.assertIn('var CALLOUTS = [["#co0",5.5,7.0],["#co1",5.5,%s]];' % toss, page)
+        self.assertNotIn("@@", page)
+
+    def test_no_callouts_leaves_an_empty_layer(self):
+        d = self.project()
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn('<div id="callouts" data-layout-allow-overlap="true"></div>', page)
+        self.assertIn("var CALLOUTS = [];", page)
+
+    def test_rejects_callout_unknown_beat(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c.update({"callouts": [{"beat": "fix-nope", "text": "x", "x": 540, "y": 900}]}))
+        self.rejects(d, "unknown beat")
+
+    def test_rejects_callout_past_its_scene(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c.update({"callouts": [{"beat": "fix-crease", "text": "x", "x": 540, "y": 900, "hold": 30}]}))
+        self.rejects(d, "callout outside its scene")
+
+    def test_rejects_callout_bad_arrow(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c.update({"callouts": [{"beat": "fix-crease", "text": "x", "x": 540, "y": 900, "arrow": "in"}]}))
+        self.rejects(d, "invalid callout")
+
+    def test_end_card_text_on_canvas_falls_back_to_ink(self):
+        d = self.project()
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn("--on-canvas:#FFFFFF;", page)
+        self.assertIn("width:936px; color:var(--on-canvas);", page)   # the brand
+        self.assertIn("width:912px; color:var(--on-canvas);", page)   # the slogan
+        p = os.path.join(d, "look.json")
+        data = json.load(open(p, encoding="utf-8"))
+        data["palette"].update({"canvas": "#F4EFE6", "on-canvas": "#1A2B4C"})
+        json.dump(data, open(p, "w", encoding="utf-8"))
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        self.assertIn("--on-canvas:#1A2B4C;", open(os.path.join(d, "index.html"), encoding="utf-8").read())
+
+    def test_audit_sync_says_nothing_to_audit(self):
+        d = self.project()
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        align = {"sentences": [{"oldA": 0.3, "oldB": 4.0, "newA": 0.3, "newB": 4.0, "text": "x"}]}
+        json.dump(align, open(os.path.join(d, "vo-alignment.json"), "w", encoding="utf-8"))
+        r = self.run_in(d, "audit-sync.py")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 1, r.stdout)
+        self.assertIn("nothing to audit", r.stdout)
+
     def test_page_has_one_tail_pin_and_muted_clips(self):
         d = self.project()
         self.edit_cues(d, lambda c: self.clip(c, "toss").update({"from": 1.25}))

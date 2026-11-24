@@ -21,7 +21,20 @@
       .kw { position:relative; display:inline-block; padding:0 6px; margin:0; }
       .kb { position:relative; color:var(--caption-unlit); }
 
+      /* callouts (cues.json): a label centred on its x, y over the clip, on-canvas text on a canvas pill with an accent
+         border; an arrow class adds an accent pointer on that side. Below the captions. */
+      #callouts { position:absolute; z-index:20; inset:0; pointer-events:none; }
+      .co { position:absolute; width:0; height:0; opacity:0; visibility:hidden; }
+      .co-pill { position:absolute; left:0; top:0; transform:translate(-50%, -50%); padding:12px 28px; border:6px solid var(--accent);
+                 border-radius:24px; background:var(--canvas); color:var(--on-canvas); font-size:46px; font-weight:800;
+                 line-height:1.25; white-space:nowrap; }
+      .co-up::after, .co-down::after, .co-left::after, .co-right::after { content:""; position:absolute; border:20px solid transparent; }
+      .co-up::after { bottom:calc(100% + 6px); left:50%; margin-left:-20px; border-bottom-color:var(--accent); }
+      .co-down::after { top:calc(100% + 6px); left:50%; margin-left:-20px; border-top-color:var(--accent); }
+      .co-left::after { right:calc(100% + 6px); top:50%; margin-top:-20px; border-right-color:var(--accent); }
+      .co-right::after { left:calc(100% + 6px); top:50%; margin-top:-20px; border-left-color:var(--accent); }
+
       /* end card on the plain canvas: the house mark, brand and slogan */
       #ec-logo { position:absolute; top:548px; left:420px; display:block; width:240px; height:240px; object-fit:contain; }
-      #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--ink); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }
-      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--ink); font-size:44px; font-weight:600; line-height:1.4; text-align:center; }
+      #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--on-canvas); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }
+      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--on-canvas); font-size:44px; font-weight:600; line-height:1.4; text-align:center; }

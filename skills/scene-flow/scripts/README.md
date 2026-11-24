@@ -62,7 +62,7 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 | `make-media.py` | engine yes | the `CLIPS` and `CROPS` lists (segments, crops, blur boxes) |
 | `cdp.mjs` | **yes** | — `shot <url> <out.png> [--w --h --dpr --wait --js --clip --pad]`, `eval <url> <out.txt> --expr`, `page <url> <out.webp> --targets "name=selector,..." [--json --max-h --wait]` |
 | `look.py` | **yes** | — loads and checks `look.json` for `build.py` and `karaoke.py`; colors are `#RRGGBB` or another role name |
-| `build.py` | mostly | `SC` (cuts), `STEPS`, `BRAND_NAME`, `BRAND_LOGO`, `SLOGAN`, `PARTS`; for clips it checks each scene's clip file, sha256, and length |
+| `build.py` | mostly | `SC` (cuts), `STEPS`, `BRAND_NAME`, `BRAND_LOGO`, `SLOGAN`, `PARTS`; for clips it checks each scene's clip file, sha256, and length, and renders the `callouts` in `cues.json` |
 | `karaoke.py` | mostly | `SIDES`, `DARK`, `SKIP`; add `COMPOUNDS` for new two-syllable words |
 | `add-sfx.py` | mostly | `RISER`, `LASER`, `CLICK`, `POP`, `EXTRA`, `BED`. Duration, voice end and swooshes are read from the files |
 | `sfx-gain.py` | **yes** | — gain for a new sound file from its measured mean: `--cue thud|swoosh|pop|pop-soft|click|bed` or `--target <dB>`; `--seconds <n>` measures only the first n seconds |

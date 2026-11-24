@@ -32,6 +32,8 @@
         </div>
       </div>
 
+      <!-- callouts from cues.json, written by build.py -->
+      <div id="callouts" data-layout-allow-overlap="true">@@callout-divs@@</div>
       <div id="kara" data-layout-allow-overlap="true"></div>
       <audio id="vo" class="clip" data-start="0" data-duration="@@vo@@" data-track-index="8" src="assets/audio/voiceover.mp3" data-volume="1" data-audio-group="voiceover"></audio>
       <!-- sfx cues are written by scripts/add-sfx.py -->

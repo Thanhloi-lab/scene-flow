@@ -3,6 +3,7 @@
 # A colour is #RRGGBB, or the name of a palette role. A palette role may name another role only when that
 # role holds #RRGGBB itself (one step, no chains). build.py writes the roles as CSS variables, karaoke.py reads
 # the caption colours, and the neon3d kit reads the same values in the page through window.SF_LOOK.
+# An optional palette role (OPTIONAL) may be left out of look.json; it then takes the colour of the role it names.
 import io
 import json
 import re
@@ -30,11 +31,12 @@ SPEC = {
         "caption": {"lit": "color", "unlit": "color"},
     },
     "clips": {
-        "palette": dict.fromkeys(("canvas", "ink", "unread", "accent"), "color"),
+        "palette": dict.fromkeys(("canvas", "ink", "unread", "accent", "on-canvas"), "color"),
         "background": {"kind": "kind", "color": "color", "to": "color", "pitch": "pitch"},
         "caption": {"lit": "color", "unlit": "color"},
     },
 }
+OPTIONAL = {"clips": {"on-canvas": "ink"}}   # theme -> optional palette role -> the role it falls back to
 
 
 def fail(detail):
@@ -68,7 +70,7 @@ def load(theme):
         if not isinstance(data[name], dict):
             fail("%s must be an object" % name)
         for key in list(data[name]) + list(spec[name]):
-            if key not in data[name]:
+            if key not in data[name] and not (name == "palette" and key in OPTIONAL.get(theme, {})):
                 fail("is missing %s.%s" % (name, key))
             if key not in spec[name]:
                 fail("has an unknown key %s.%s" % (name, key))
@@ -79,6 +81,8 @@ def load(theme):
     for k, v in raw.items():
         if k not in hexes:
             palette[k] = color("palette.%s" % k, v, hexes)
+    for k, fallback in OPTIONAL.get(theme, {}).items():
+        palette.setdefault(k, palette[fallback])
     out = {"palette": palette}
     for name in ("background", "caption"):
         out[name] = {}

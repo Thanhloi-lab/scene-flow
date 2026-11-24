@@ -13,4 +13,6 @@ Render the project in the working directory to `renders/$ARGUMENTS.mp4`. When no
    ```
    Add `--player-ready-timeout 180000`.
 3. The summary's second line must say `hardware gpu`. If it says `software gpu`, report that the capture ran on the CPU.
+   If render stops with "Chrome not found" while snapshot works, `~/.cache` is group-writable. Rerun with
+   `HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome`, or run `chmod go-w ~/.cache` if the user owns it.
 4. Report the file path and duration. Do not publish.

@@ -20,4 +20,14 @@
       var BANDS = @@bands@@;
       BANDS.forEach(function (b) { tl.set(".kc", { top: b[1] }, b[0]); });
 
+      /* callouts from cues.json: [selector, start, end]. A label rises in on its beat and fades out as its hold ends;
+         the set at the end keeps it hidden after the exit. */
+      var CALLOUTS = @@callouts@@;
+      CALLOUTS.forEach(function (c) {
+        var d = Math.min(0.25, (c[2] - c[1]) / 3);
+        tl.fromTo(c[0], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: d, ease: "power2.out", immediateRender: false }, c[1]);
+        tl.fromTo(c[0], { autoAlpha: 1 }, { autoAlpha: 0, duration: d, ease: "power1.in", immediateRender: false }, c[2] - d);
+        tl.set(c[0], { autoAlpha: 0 }, c[2]);
+      });
+
       tl.set({}, {}, @@end@@);

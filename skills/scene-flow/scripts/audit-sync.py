@@ -60,6 +60,10 @@ for m in re.finditer(r'\bcam\((\d+),\s*([\d.]+)', src):
         rows.append((rt, at, "CAMERA -> scene %s" % k))
 
 rows.sort()
+if not rows:   # clips, cleanui and stickman cues are anchored to words in cues.json, so they carry no authored times
+    print("audit-sync: nothing to audit; index.html has no authored cue times (TL.to/fromTo/set, show, hide, cam)%s"
+          % (" in the range given" if len(sys.argv) > 1 else ""))
+    sys.exit(0)
 seen = set()
 print("  real   authored  in-sentence            cue")
 for rt, at, sel in rows:

@@ -408,6 +408,43 @@ def resolve_clips():
 
 
 CLIPS = resolve_clips() if THEME == "clips" else {}
+CALLOUT_ARROWS = ("up", "down", "left", "right")
+
+
+def resolve_callouts():
+    """clips: a callout is a label over the active clip from its beat's time for `hold` seconds, by default until its
+    scene ends. x and y are the label's centre in frame pixels; arrow adds a pointer on that side of the label."""
+    rows = json.load(io.open("cues.json", encoding="utf-8")).get("callouts", [])
+    if not isinstance(rows, list):
+        cues_error("invalid callouts", "callouts must be a list")
+    callouts = []
+    for k, row in enumerate(rows):
+        if not isinstance(row, dict):
+            cues_error("invalid callout", "entry %d must be {beat, text, x, y}" % k)
+        beat = row.get("beat")
+        if beat not in CLEANUI["beats"]:
+            cues_error("unknown beat", "callout %d names beat %r; use a name from beats: %s"
+                       % (k, beat, ", ".join(sorted(CLEANUI["beats"])) or "none defined"))
+        text, x, y, arrow = row.get("text"), row.get("x"), row.get("y"), row.get("arrow")
+        if not isinstance(text, str) or not text.strip():
+            cues_error("invalid callout", "callout %d needs a non-empty text" % k)
+        for name, value, top in (("x", x, 1080), ("y", y, 1920)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= top:
+                cues_error("invalid callout", "callout %d %s must be a pixel position from 0 to %d" % (k, name, top))
+        if arrow is not None and arrow not in CALLOUT_ARROWS:
+            cues_error("invalid callout", "callout %d arrow must be one of %s" % (k, ", ".join(CALLOUT_ARROWS)))
+        t, end = CLEANUI["beats"][beat], NEXT[beat.split("-")[0]]
+        hold = row.get("hold", end - t)
+        if isinstance(hold, bool) or not isinstance(hold, (int, float)) or hold <= 0:
+            cues_error("invalid callout", "callout %d hold must be a second count above 0" % k)
+        if t + hold > end + 1e-6:
+            cues_error("callout outside its scene", "callout %d on %r ends at %.2f, after its scene ends at %.2f; "
+                       "shorten hold" % (k, beat, t + hold, end))
+        callouts.append({"text": text, "x": x, "y": y, "arrow": arrow, "t": round(t, 3), "end": round(t + hold, 3)})
+    return callouts
+
+
+CALLOUTS = resolve_callouts() if THEME == "clips" else []
 
 if THEME in ("stickman", "clips"):   # the kit and the timeline must draw from seek time only, as neon3d's vignettes do
     for f in ("assets/stickman/kit.js", "parts/timeline.js") if THEME == "stickman" else ("parts/timeline.js",):
@@ -470,6 +507,15 @@ for sid in START:
     html = html.replace("@@dur:%s@@" % sid, "%.2f" % DUR[sid])
 for sid, (f, start) in CLIPS.items():
     html = html.replace("@@clip:%s@@" % sid, esc(f)).replace("@@from:%s@@" % sid, "%.2f" % start)
+if "@@callouts@@" in html:
+    divs = "".join('\n        <div class="co" id="co%d" style="left:%gpx;top:%gpx;"><div class="co-pill%s">%s</div></div>'
+                   % (k, c["x"], c["y"], " co-" + c["arrow"] if c["arrow"] else "", esc(c["text"]))
+                   for k, c in enumerate(CALLOUTS))
+    html = html.replace("@@callout-divs@@", divs + ("\n      " if divs else ""), 1)
+    html = html.replace("@@callouts@@", json.dumps([["#co%d" % k, c["t"], c["end"]] for k, c in enumerate(CALLOUTS)],
+                                                   separators=(",", ":")), 1)
+elif CALLOUTS:
+    cues_error("invalid callouts", "parts/ has no @@callouts@@ token; copy scenes.part and timeline.js from the clips template")
 html = html.replace("@@vo@@", "%.2f" % min(VO, START["ec"])).replace("@@end@@", "%.2f" % END)   # trailing silence stops at the end card
 if CUED:
     for name, t in CLEANUI["beats"].items():

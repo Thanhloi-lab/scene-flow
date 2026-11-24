@@ -101,7 +101,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-clips" --theme clips | tail -1)"
           echo "$got"
-          test "$got" = d5e6a5d7b82eedb8fd2819e0fbc049ffe96e091be196db2f2ed24aef0de53fbb
+          test "$got" = 3df918488302ef54ea2920747eff0dd3676b3197207f711787868f9cd4317f21
 
   actionlint:
     runs-on: ubuntu-24.04

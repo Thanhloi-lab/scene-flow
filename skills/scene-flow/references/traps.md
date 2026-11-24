@@ -77,6 +77,10 @@ It leaves CSS and the `<script>` block alone. So:
   path on purpose.
 - **Colab T4 is a fallback, not a speed-up.** Chrome's probe can report ANGLE Mesa llvmpipe software
   even when the final summary says `hardware gpu`. Trust the probe line.
+- **A group-writable `~/.cache` breaks render.** HyperFrames refuses a cache directory that is group- or
+  world-writable. `render` then stops with "Chrome not found", while `snapshot` still works through the system
+  Chrome. Run `chmod go-w ~/.cache` if you own it, or run the render with
+  `HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome` or the path of another installed Chrome.
 
 ## Long films: the 10-second navigation limit
 
