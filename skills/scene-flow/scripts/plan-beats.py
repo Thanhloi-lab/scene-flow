@@ -20,7 +20,7 @@ PACE = 3.62          # syllables per second — only seeds the aligner
 GAP = 0.35
 GAP_Q = 0.55
 
-LINES = scriptmd.read()[0]
+LINES = scriptmd.read()
 SENT = [s["text"] for s in LINES]
 
 # ── PER-PROJECT ──────────────────────────────────────────────────────────────────

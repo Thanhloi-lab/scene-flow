@@ -19,8 +19,8 @@
 #
 # SCRIPT.md marks (scriptmd.py): a [pause:0.6s] line sets the silence after the sentence above it,
 # for every provider. With vibi or elevenlabs on eleven_v3 or eleven_v4, a leading [tense] or [calm]
-# is sent as an audio tag; [normal] and every tag on VieNeu are dropped. VieNeu (colab, local) reads
-# the "- term -> spelling" lines in place of each term.
+# is sent as an audio tag; [normal] and every tag on VieNeu are dropped. VieNeu (colab, local) also gets the
+# [cười], [thở dài], [hắng giọng] cues; vibi and elevenlabs get the sentence without them.
 #
 # Needs a server from colab-session.py up, or COLAB_URL and COLAB_TOKEN in ~/.config/scene-flow/.env.
 # --provider local needs vieneu installed here and runs on CUDA when torch sees a GPU, else on CPU.
@@ -184,7 +184,7 @@ if a.list:
         print("%-24s %s" % (v.get("label", ""), v.get("id", "")))
     sys.exit(0)
 
-LINES, RESPELL = scriptmd.read(a.script)
+LINES = scriptmd.read(a.script)
 if not LINES:
     sys.exit("%s has no sentences — one sentence per plain line" % a.script)
 SENT = [s["text"] for s in LINES]
@@ -193,7 +193,7 @@ if a.provider in ("vibi", "elevenlabs"):
     SPOKEN = ["[%s] %s" % (s["tone"], s["text"]) if tagged and s["tone"] in ("tense", "calm") else s["text"]
               for s in LINES]
 else:
-    SPOKEN = [scriptmd.respelled(s, RESPELL) for s in SENT]
+    SPOKEN = [s["voice"] for s in LINES]
 
 SR = 48000
 tmp = tempfile.mkdtemp(prefix="tts-")

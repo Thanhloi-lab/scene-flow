@@ -345,8 +345,7 @@ question. It never asks for a comment keyword or a follow; the template has no C
 
 **Record the structure in SCRIPT.md.** After the sentences, add a `# Cấu trúc` heading. Under it, on
 `-` lines, give the format, the core promise, and one `- Câu a-b: <beat>, <purpose>` line per
-beat, with the payoff sentence marked. `scriptmd.py` skips these lines. Never put `->` in them, because a `-` line with
-`->` is a respelling. The storyboard reads this section; tone marks set delivery only.
+beat, with the payoff sentence marked. `scriptmd.py` skips these lines. The storyboard reads this section; tone marks set delivery only.
 
 ---
 

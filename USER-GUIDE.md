@@ -54,7 +54,7 @@ Select one of four audio sources:
      1. Open Google Colab and select **Edit > Notebook settings**. Choose **T4 GPU**, check **"Omit code cell output when saving this notebook"**, and click **Save**.
      2. Connect the Colab runtime and run the installation cell:
         ```python
-        !pip install -q vieneu==3.8.4 openai-whisper fastapi uvicorn
+        !pip install -q vieneu==3.8.5 openai-whisper fastapi uvicorn
         ```
      3. Upload `skills/scene-flow/colab/server.py` into `/content` using the Colab **Files** panel on the left.
      4. Run the server cell:

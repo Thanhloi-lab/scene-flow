@@ -56,9 +56,9 @@ if not whisper:
         print("    then add HYPERFRAMES_WHISPER_PATH=<full path of build/bin/whisper-cli> to %s" % settings.PATH)
 if not vieneu:
     if apple:
-        print('  VieNeu-TTS (ONNX, faster than MPS on Apple Silicon):  pip install "vieneu==3.8.4"')
+        print('  VieNeu-TTS (ONNX, faster than MPS on Apple Silicon):  pip install "vieneu==3.8.5"')
     else:
-        print('  VieNeu-TTS on CUDA 12.8+:  pip install "vieneu[cuda]==3.8.4"')
+        print('  VieNeu-TTS on CUDA 12.8+:  pip install "vieneu[cuda]==3.8.5"')
         print("    on Windows, install the CUDA build of torch first (VieNeu-TTS README)")
 print("  ASR:  python scripts/asr.py small --local")
 print("  TTS:  python scripts/tts.py --provider local [--voice \"<name>\" | --ref \"<clip.wav>\"]")

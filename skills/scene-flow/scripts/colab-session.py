@@ -22,7 +22,7 @@ from pathlib import Path
 from colab import STATE_PATH
 
 SERVER = Path(__file__).resolve().parent.parent / "colab" / "server.py"
-PACKAGES = ["vieneu==3.8.4", "openai-whisper", "fastapi", "uvicorn"]
+PACKAGES = ["vieneu==3.8.5", "openai-whisper", "fastapi", "uvicorn"]
 REMOTE_DIR = "/content"
 REMOTE_STATE = REMOTE_DIR + "/.scene-flow-colab.json"
 INSTALL_TIMEOUT = 1200
