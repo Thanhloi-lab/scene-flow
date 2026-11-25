@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.10](https://github.com/sitien173/scene-flow/compare/v0.7.9...v0.7.10) (2026-11-25)
+
+
+### Features
+
+* **scene-flow:** add 16:9 YouTube format ([#49](https://github.com/sitien173/scene-flow/issues/49)) ([64ca889](https://github.com/sitien173/scene-flow/commit/64ca88949ea4a0fd859a12199c2ba04d7e38501f))
+
 ## [0.7.9](https://github.com/sitien173/scene-flow/compare/v0.7.8...v0.7.9) (2026-11-25)
 
 
