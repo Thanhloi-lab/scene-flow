@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.6](https://github.com/sitien173/scene-flow/compare/v0.7.5...v0.7.6) (2026-11-25)
+
+
+### Features
+
+* **cleanui:** larger main content band, higher captions, full-frame screenshots ([#40](https://github.com/sitien173/scene-flow/issues/40)) ([41f828c](https://github.com/sitien173/scene-flow/commit/41f828cebade5f796414023fe3b30f7dc4572940))
+
 ## [0.7.5](https://github.com/sitien173/scene-flow/compare/v0.7.4...v0.7.5) (2026-11-25)
 
 
