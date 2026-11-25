@@ -83,7 +83,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-cleanui" --theme cleanui | tail -1)"
           echo "$got"
-          test "$got" = 1bd676a7b3ecb6877712c965fd315ffd9273dd86c72bfea7f461dcec1ba2d036
+          test "$got" = 51b7b650183c295b29fd3387086d6a37988276331052508b99e88033d96b8a40
 
       - name: Stickman build checks
         run: python3 tests/stickman-build-test.py
@@ -92,7 +92,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-stickman" --theme stickman | tail -1)"
           echo "$got"
-          test "$got" = 8cb35d00f7387cf1b89eb99654259106c2db18003761e8855afe55a75a3aa4af
+          test "$got" = 687f90e0d7568f1d4c0b2d6439865ba1fa12d4576f78387252a07d4ea3eee193
 
       - name: Clips build checks
         run: python3 tests/clips-build-test.py
@@ -101,7 +101,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-clips" --theme clips | tail -1)"
           echo "$got"
-          test "$got" = 3df918488302ef54ea2920747eff0dd3676b3197207f711787868f9cd4317f21
+          test "$got" = 859f52fc37b4ece58d5cb641db76d8b95647219f03c87c0447fb7c5a421b9564
 
   actionlint:
     runs-on: ubuntu-24.04

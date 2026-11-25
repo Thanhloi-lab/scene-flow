@@ -48,7 +48,7 @@ Scene `band` (optional, default `top`):
 
 | `band` | Caption top edge | Use |
 |---|---|---|
-| `top` | y 300 | default |
+| `top` | y 170 | default |
 | `mid` | y 980 | scenes whose top area holds a large marks or a tile, such as the done scene, and every media scene |
 
 Rules that `build.py` enforces with an error:
@@ -197,13 +197,20 @@ below the 40 px floor.
 
 ## Captions
 
-- Top band, top edge at `y = 300`, below the 240 px top safe area. Mid band, top edge at `y = 980`, set per
+- Top band, top edge at `y = 170`, just under the platform top bar, so the main content gets the most room. Mid band, top edge at `y = 980`, set per
   scene with `band`. The caption box is 160 px high in both bands.
 - `maxu` 6 units and `maxc` 40 characters per line, from the cleanui settings in `scripts/karaoke.py`. Per-word
   timing comes from `syl-times.json`.
 - Unread words use `caption.unlit` (default `#A3A3A3`). A word that is being read takes `caption.lit` (default
   `#1F1F1F`) at its start and keeps it, because the theme is `sticky`. Read words never fade back.
 - No text halo. The lit and unlit shadows are both `LIT`, a transparent value.
+
+## Frame layout
+
+- Center every visual on x = 540, the caption axis. Leave no extra right margin.
+- The main content gets the largest area: fill the band from the caption bottom, y 330, to y 1560, and center it in that band. Scale cards and tiles up until the widest one leaves about 40 px at each frame edge.
+- Put a footer row, such as a step dock, at y 1580 to 1730, below the main content.
+- A scene or moment built on a real screenshot or photo fills the whole 1080 x 1920 frame, with no card border, radius, or shadow. The caption sits on a frosted pill: `.capbg`, left 21, top 150, 1038 x 110, radius 55, white at 0.82 opacity, backdrop blur 14 px. Pan and zoom the image so each focus point sits near y 945 and below the pill. Fade the pill in and out with the image when the scene has other parts. If the scene carries a scale transform, size the image box to the inverse of that transform so it still covers the frame.
 
 ## Cards, tiles, and components
 
@@ -342,6 +349,6 @@ Facts from the build are above. These items are open or differ from the SPEC:
 - Tempo and genre of the reference bed. The 87 BPM value is estimated with low confidence.
 - Voice-under-music level in LUFS. The reference level is not measured, so the 12 dB setting is a proposal.
 - Fade curve. The dissolve is an opacity tween with the eases listed above. It is not a measured curve.
-- Safe areas: top 240 px and bottom 440 px. Platform guidance has not been checked.
+- Safe areas: captions from y 170, main content from y 350 to 1560, a footer row from y 1580 to 1730. Platform guidance has not been checked.
 - Text review: the sample no longer repeats captions as headlines. The author should confirm this in the
   preview before the first real video.

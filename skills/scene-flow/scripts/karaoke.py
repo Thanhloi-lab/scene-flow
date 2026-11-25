@@ -175,10 +175,9 @@ for i in sorted(by_sent):
                     g.append(unit)
     else:
         # an orphan single word joins the cue before it when the pair still fits
-        slack = 4 if lim == MAXC_SIDE else 8
         merged = []
         for g in group:
-            if merged and len(g) == 1 and len(text_of(merged[-1] + g)) <= lim + slack \
+            if merged and len(g) == 1 and len(text_of(merged[-1] + g)) <= lim \
                     and not re.search(r"[,.:;?!]$", merged[-1][-1]["text"]):
                 merged[-1] = merged[-1] + g
             else:

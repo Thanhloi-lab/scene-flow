@@ -278,13 +278,13 @@ if THEME == "neon3d":
 # recorded time of its anchor word, with its `in` kind. A beat is a named anchor word the timeline reads as @@t:name@@;
 # it is named <scene>-<what> and must sit inside its scene. Beat sounds go to the ledger as cues (add-sfx.py).
 # in kind -> seam: a slide goes left (blurred), a fade dissolves (blur-free opacity), a cut is hard (type "hard": visibility only).
-# A band is where the caption sits: "top" is y 300, "mid" is y 980 (between a tile above and a panel below).
+# A band is where the caption sits: "top" is y 170, "mid" is y 980 (between a tile above and a panel below).
 CLEANUI_IN = {
     "slide": {"kind": "slide", "axis": "x", "dir": -1, "exit": 0.20, "dur": 0.47, "swoosh": False, "blur": 8, "technique": "slide left, blur"},
     "fade": {"kind": "fade", "axis": "x", "dir": -1, "exit": 0.23, "dur": 0.27, "swoosh": False, "blur": 0, "technique": "dissolve"},
     "cut": {"kind": "cut", "axis": "x", "dir": -1, "swoosh": True, "blur": 0, "technique": "hard cut"},
 }
-CLEANUI_BANDS = {"top": 300, "mid": 980}
+CLEANUI_BANDS = {"top": 170, "mid": 980}
 CLEANUI_SOUNDS = ("pop", "laser", "click")
 
 
