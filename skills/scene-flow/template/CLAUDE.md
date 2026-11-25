@@ -18,7 +18,7 @@ video goes to `../AGENTS.md` instead.
 
 **Doing anything with HyperFrames?** Start at `/hyperframes`. Its "What to read" table routes each request to the right reference. Motion, eases, titles, cuts, and holds are in its `references/motion.md`.
 
-The bundled HyperFrames skills are `/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`, `/figma`, `/slideshow`, and `/remotion-to-hyperframes`.
+The bundled HyperFrames skills are `/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, and `/media-use`.
 
 **Changing how real footage or images look or reveal?** Load `/media-use` and read its `references/media-treatments.md` before editing, even when the request only says dark, flat, boring, retro, private, or “make the reveal cooler.” It governs how footage is treated, never whether media may be used. Use canonical media treatments and seek-safe motion; do not improvise equivalent CSS/SVG filters or overlays.
 
