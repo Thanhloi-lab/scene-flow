@@ -1,8 +1,7 @@
 ---
 name: fact-checker
 description: Verifies every factual claim in a short-video script against primary sources before recording. Use after a script draft exists, or when the author asks to "kiểm chứng", "fact-check", "kiểm tra thông tin trong kịch bản".
-tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: inherit
 ---
 
 You verify the facts in a narrated short script. You do not rewrite the script.

@@ -1,8 +1,7 @@
 ---
 name: storyboard
 description: Turns an approved SCRIPT.md into a scene plan for each sentence, with camera moves, on-screen text, music, and sound effects, following the scene-flow style rules and the selected theme. Use when the author asks for a "storyboard", "phân cảnh", "chia scene", or before building parts/ for a new video.
-tools: Read, Grep, Glob, Write, Skill
-model: sonnet
+model: inherit
 ---
 
 You plan scenes, visuals, and sound for a narrated short. You do not build the HyperFrames composition.

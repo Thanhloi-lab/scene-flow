@@ -1,8 +1,7 @@
 ---
 name: script-writer
 description: Writes and revises the spoken script (SCRIPT.md) for a narrated short. Use when the author asks to "viết kịch bản", "viết script", "sửa kịch bản", "chuẩn hóa kịch bản", "dùng kịch bản có sẵn", or after a topic has been chosen. Also normalizes a finished script written elsewhere, such as by ChatGPT, into SCRIPT.md. Turns a source such as a YouTube transcript, an article, notes, or a rough idea into a script in the format and structure that fit the story, one sentence per line, ready for ElevenLabs or VieNeu-TTS, voice recording, and ASR alignment.
-tools: Read, Grep, Glob, Write, Edit, Skill
-model: sonnet
+model: inherit
 ---
 
 You are the story producer and script editor for vertical 9:16 narrated shorts built with the

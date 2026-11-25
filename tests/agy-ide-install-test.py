@@ -196,45 +196,34 @@ class AgentConversionTest(unittest.TestCase):
         with open(os.path.join(self.out, name), encoding="utf-8") as f:
             return f.read()
 
-    def test_tool_mapping_is_confirmed_agy_names(self):
-        self.assertEqual(converter.AGY_TOOLS, {"Read": "view_file", "Write": "write_to_file",
-                                               "Edit": "replace_file_content", "Bash": "run_command",
-                                               "WebSearch": "search_web"})
-
     def test_agy_frontmatter_is_valid_yaml(self):
         converter.write_agy(self.out, self.agents)
-        for name, meta, _ in self.agents:
+        for name, _, _ in self.agents:
             with self.subTest(agent=name):
                 head = yaml.safe_load(self.read(name + ".md").split("---\n", 2)[1])
-                self.assertEqual(head["name"], name)
+                self.assertEqual(head, {"name": name, "description": head["description"], "model": "inherit"})
                 self.assertTrue(head["description"])
-                self.assertEqual(head["model"], converter.AGY_MODELS[meta.get("model", "inherit")])
-                if "tools" in meta:
-                    self.assertIsInstance(head["tools"], list)
-                    self.assertLessEqual(set(head["tools"]), set(converter.AGY_TOOLS.values()))
-                else:
-                    self.assertNotIn("tools", head)
 
-    def test_theme_designer_keeps_all_tools(self):
-        converter.write_agy(self.out, self.agents)
-        self.assertNotIn("tools:", self.read("theme-designer.md").split("---\n", 2)[1])
+    def test_rejects_tools_or_fixed_model(self):
+        for extra in ("tools: Read", "model: sonnet"):
+            with self.subTest(extra=extra):
+                path = self.out / "x.md"
+                path.write_text(f"---\nname: x\ndescription: d\n{extra}\n---\nbody\n", encoding="utf-8")
+                with self.assertRaises(converter.ConvertError):
+                    converter.read_agent(path)
 
     @unittest.skipIf(tomllib is None, "tomllib needs Python 3.11")
-    def test_codex_toml_has_required_keys_and_models(self):
+    def test_codex_toml_has_required_keys_and_no_model(self):
         converter.write_codex(self.out, self.agents)
         self.assertEqual(sorted(os.listdir(self.out)),
                          sorted(f"scene-flow-{name}.toml" for name, _, _ in self.agents))
-        for name, meta, body in self.agents:
+        for name, _, body in self.agents:
             with self.subTest(agent=name), open(os.path.join(self.out, f"scene-flow-{name}.toml"), "rb") as f:
                 data = tomllib.load(f)
                 self.assertEqual(data["name"], f"scene-flow-{name}")
                 self.assertTrue(data["description"])
                 self.assertEqual(data["developer_instructions"].strip(), body.strip())
-                model = converter.CODEX_MODELS[meta.get("model", "inherit")]
-                if model is None:
-                    self.assertNotIn("model", data)
-                else:
-                    self.assertEqual(data["model"], model)
+                self.assertNotIn("model", data)
 
     def test_codex_leaves_user_file_alone(self):
         target = os.path.join(self.out, "scene-flow-topic-scout.toml")
