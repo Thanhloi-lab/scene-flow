@@ -25,6 +25,10 @@ SIDES = []           # e.g. [(0.0, 4.77, "side hk"), (85.85, 90.90, "side")]
 # Windows over dark footage: white capitals with a dark halo (head.part .kc.dk).
 DARK = []            # e.g. [(4.77, 9.70)]
 
+# toon3d only: keywords drawn in the caption's key colour (red) once spoken, until the line is replaced.
+# A multi-word keyword is also lit as one unit, like COMPOUNDS. Replace the list for each video.
+KEYS = ["tủ lạnh", "hơi nóng", "dàn lạnh", "ga lạnh", "máy nén", "dàn nóng", "giảm áp", "lưng tủ"]
+
 # Sentences shown on their own card (a prompt read aloud, lit word by word) get no caption.
 SKIP = set()         # e.g. {11, 19}
 
@@ -38,8 +42,8 @@ COMPOUNDS = [
     "video AI", "prompt mẫu", "quan trọng", "thư giãn", "bây giờ", "Ví dụ", "ở đây", "file PDF", "xem nguồn",
 ]
 THEME = json.load(io.open("meta.json", encoding="utf-8")).get("theme", "neon3d")
-if THEME in ("dark", "paper", "world3d", "terra3d", "toon3d", "atlas3d"):
-    raise SystemExit("theme %s was removed; only neon3d, cleanui, stickman and clips are supported" % THEME)
+if THEME in ("dark", "paper", "world3d", "terra3d", "atlas3d"):
+    raise SystemExit("theme %s was removed; only neon3d, toon3d, cleanui, stickman and clips are supported" % THEME)
 THEME_SETTINGS = {
     "neon3d": {
         "maxu": 5, "maxc": 30, "maxc_side": 30,
@@ -57,6 +61,13 @@ THEME_SETTINGS = {
         "maxu": 6, "maxc": 40, "maxc_side": 40,
         "lit_shadow": "LIT", "unlit_shadow": "LIT",
         "minu": 1, "sticky": True,
+    },
+    # top band, measured on the reference: one line of 3-5 words; each word is a grey ghost until spoken, then ink
+    # (keys red) and stays so; the line cuts in and out with no fade and a 3-frame gap before the next group
+    "toon3d": {
+        "maxu": 5, "maxc": 22, "maxc_side": 22,
+        "lit_shadow": '"0 0 2px #FFFFFF, 0 0 13px #FFFFFF"', "unlit_shadow": '"0 0 2px #FFFFFF, 0 0 13px #FFFFFF"',
+        "minu": 3, "sticky": True, "hard": True, "gap": 0.10,
     },
     # captions over footage: white words with neon3d's dark halo, the word being read lit in the accent colour
     "clips": {
@@ -79,7 +90,7 @@ def key(t):
     return re.sub(r"[^\w]", "", t).lower()
 
 
-COMP = sorted(([key(w) for w in c.split()] for c in COMPOUNDS), key=len, reverse=True)
+COMP = sorted(([key(w) for w in c.split()] for c in COMPOUNDS + (KEYS if THEME == "toon3d" else [])), key=len, reverse=True)
 syl = json.load(io.open("syl-times.json", encoding="utf-8"))
 
 by_sent = {}
@@ -193,7 +204,7 @@ for n, c in enumerate(cues):
     nxt = cues[n + 1]["s"] if n + 1 < len(cues) else None
     last = c["units"][-1]["e"]
     if nxt is not None and cues[n + 1]["sent"] == c["sent"]:
-        e = nxt - 0.02
+        e = nxt - SETTINGS.get("gap", 0.02)
     else:
         e = last + 0.45 if nxt is None else min(last + 0.45, nxt - 0.02)
     c["side"] = side_cls(c["s"])
@@ -204,12 +215,29 @@ for n, c in enumerate(cues):
     c["e"] = round(max(e, c["s"] + 0.3), 3)
 # the 0.3s minimum must never run a cue into the next one (two cues on screen at once)
 for n in range(len(cues) - 1):
-    cues[n]["e"] = round(min(cues[n]["e"], cues[n + 1]["s"] - 0.02), 3)
+    cues[n]["e"] = round(min(cues[n]["e"], cues[n + 1]["s"] - SETTINGS.get("gap", 0.02)), 3)
 
 
 def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+
+def plain(text):
+    return re.sub(r"[^\w\s]", "", text.lower()).split()
+
+
+keys = KEYS if THEME == "toon3d" else []
+keyed = set()
+for c in cues:
+    words = [plain(u["text"]) for u in c["units"]]
+    for k in [plain(k) for k in keys]:
+        for a in range(len(words)):
+            got, b = [], a
+            while b < len(words) and len(got) < len(k):
+                got += words[b]
+                b += 1
+            if got == k:
+                keyed.update(id(u) for u in c["units"][a:b])
 
 html, anim = [], []
 w = 0
@@ -225,14 +253,17 @@ for n, c in enumerate(cues):
                 '<span class="kin" id="ki%03d">%s</span></div>'
                 % (" " + c["side"] if c["side"] else "", " dk" if c["dark"] else "",
                    n, c["s"], c["e"] - c["s"], n, " ".join(spans)))
-    anim.append('      tl.fromTo("#ki%03d", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.12,'
-                ' ease: "power2.out" }, %.3f);' % (n, c["s"]))
+    if SETTINGS.get("hard"):
+        anim.append('      tl.set("#ki%03d", { autoAlpha: 1 }, %.3f);' % (n, c["s"]))
+    else:
+        anim.append('      tl.fromTo("#ki%03d", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.12,'
+                    ' ease: "power2.out" }, %.3f);' % (n, c["s"]))
     us = c["units"]
     for k, u in enumerate(us):
         on = max(c["s"], u["s"] - LEAD)
         off = (max(c["s"], us[k + 1]["s"] - LEAD) if k + 1 < len(us) else c["e"]) - 0.01
         anim.append('      tl.set("#kb%03d", { color: "%s", textShadow: %s }, %.3f);'
-                    % (u["id"], CAPTION["lit"], SETTINGS["lit_shadow"], on))
+                    % (u["id"], CAPTION["key"] if id(u) in keyed else CAPTION["lit"], SETTINGS["lit_shadow"], on))
         if not SETTINGS.get("sticky"):
             anim.append('      tl.set("#kb%03d", { color: "%s", textShadow: %s }, %.3f);'
                         % (u["id"], CAPTION["unlit"], SETTINGS["unlit_shadow"], off))

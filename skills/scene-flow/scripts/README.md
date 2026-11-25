@@ -6,10 +6,10 @@ and write project files in the working directory (`SCRIPT.md`, `beats.json`, `as
 
 ## Themes and project branding
 
-`new-project.py` requires `--theme neon3d|cleanui|stickman|clips`; there is no default theme. It copies the selected theme into
+`new-project.py` requires `--theme neon3d|toon3d|cleanui|stickman|clips`; there is no default theme. It copies the selected theme into
 the project's `parts/`, records the theme in `meta.json`, and copies that theme's assets. An older project without a
 `theme` value builds as neon3d. A project that names a removed theme stops with
-`theme <name> was removed; only neon3d, cleanui, stickman and clips are supported`. In `build.py`, `BRAND_NAME` defaults to `Soi Repo`
+`theme <name> was removed; only neon3d, toon3d, cleanui, stickman and clips are supported`. In `build.py`, `BRAND_NAME` defaults to `Soi Repo`
 and `BRAND_LOGO` to `soi-repo-mark.svg`.
 `SLOGAN` starts as `Slogan của bạn`.
 
@@ -44,7 +44,7 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 
 | script | generic? | edit per project |
 |---|---|---|
-| `new-project.py` | **yes** | — run from the skill: shared template + selected theme + scripts + assets into a new folder; `--theme neon3d|cleanui|stickman|clips` (required) |
+| `new-project.py` | **yes** | — run from the skill: shared template + selected theme + scripts + assets into a new folder; `--theme neon3d|toon3d|cleanui|stickman|clips` (required) |
 | `prep-voice.py` | **yes** | `--tempo` only when the author chooses a faster read |
 | `tts.py` | **yes** | — Vietnamese voice from SCRIPT.md via VieNeu-TTS on Colab, or on this machine with `--provider local`: default voice Hải Đăng, `--voice <preset>`, `--ref <clip.wav>`, `--list`; or via Vibi with `--provider vibi` (`VIBI_API_KEY` from `.env`, `--voice <ElevenLabs id>`, `--lang`, `--model`); or via the ElevenLabs API with `--provider elevenlabs` (`ELEVENLABS_API_KEY` from `.env`, same options plus `--list`); applies the `scriptmd.py` marks; levels it with prep-voice.py |
 | `asr.py` | mostly | `language="vi"`; model as argv (`small`, `medium`) via OpenAI Whisper on Colab, or whisper.cpp on this machine with `--local` through `hyperframes transcribe` |
@@ -90,6 +90,11 @@ without `portal()`, a cut outside silence, and more than 3 flashes in 1 s. See t
 [neon3d theme guide](../references/themes/neon3d.md).
 [`tests/neon3d-check.mjs`](https://github.com/sitien173/scene-flow/blob/main/tests/neon3d-check.mjs) checks determinism, blank frames, and
 layout in a built project. Set `CHROME_PATH` to `chrome-headless-shell` and pass the built project directory.
+
+Toon3d projects receive the same root files plus `look.json` and the toon kit. `build.py` also rejects a
+transition kind other than `cut`, `move`, or `light`, out-of-range durations, a first vignette that does not
+open with the crane, and bad `sfx` rows. It writes a swoosh per hard cut and the rationed pops as ledger cues
+for `add-sfx.py`. See the [toon3d theme guide](../references/themes/toon3d.md).
 
 ## Patching an index.html the author has previewed
 

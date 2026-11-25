@@ -13,7 +13,10 @@ ffmpeg -i in.wav -filter:a "volume=+2.4dB" -ar 48000 -ac 1 -c:a pcm_s16le voiceo
 ```
 
 A finished video then measures about −20 LUFS integrated with a true peak under
-−1.5 dBTP, matching the channel. The CLI's `hyperframes normalize-audio --reference vo
+−1.5 dBTP, matching the channel. Measure the voice as the render plays it: the render puts a mono
+voice at full level in both stereo channels, which reads 3 dB louder than the mono file alone, so
+measure through `pan=stereo|c0=c0|c1=c0,ebur128` as `prep-voice.py` does. A mono file leveled to
+−21.0 on its own lands the video near −18 LUFS. The CLI's `hyperframes normalize-audio --reference vo
 --target music-bed --write` does the bed-to-voice match by LUFS if you prefer it.
 
 ## Compute every gain — this model is validated

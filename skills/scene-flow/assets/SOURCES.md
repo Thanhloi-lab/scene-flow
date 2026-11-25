@@ -1,7 +1,7 @@
 # Bundled Asset Sources
 
 Assets in `assets/` are shared across projects. `scripts/new-project.py` copies them into each new project.
-The neon3d theme uses Be Vietnam Pro and the Soi Repo mark.
+The neon3d theme uses Be Vietnam Pro and the Soi Repo mark. The toon3d theme uses Be Vietnam Pro.
 Each project records its own source material (snapshots, clips, logos) in `assets/logos/SOURCES.md`.
 
 ## Audio: `assets/audio/`
@@ -39,6 +39,10 @@ External product logos are trademarks of their respective owners, used solely fo
 ## Icons
 
 Icons in `template/parts/head.part` come from [Lucide](https://lucide.dev) (ISC license). Custom icons for PDF, laptop, teacup were drawn specifically for this project.
+
+## Vendored GSAP
+
+`vendor/gsap/gsap.min.js` was copied byte-identically from `dist/gsap.min.js` in the GSAP `3.14.2` npm tarball (`https://registry.npmjs.org/gsap/-/gsap-3.14.2.tgz`), so renders load it from the project instead of a CDN. GSAP ships under the Standard "No Charge" GSAP License (`https://gsap.com/standard-license`), which allows use and reproduction on websites and web apps and forbids use in no-code visual animation builders that compete with Webflow. The file keeps its licence header unaltered, as the licence requires.
 
 ## Vendored Three.js loader addons
 

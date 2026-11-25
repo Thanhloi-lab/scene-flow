@@ -109,9 +109,11 @@ Kịch bản:
 ```
 *(English gloss: Create a TikTok video about topic. Voice file: "recordings/voice.wav". 1. Include product logos. 2. Use visuals/recordings instead of text. 3. Use intro.mp4 for the opening. Script: one sentence per line.)*
 
-There is no default theme. Before creating each project, Claude asks which theme to use and suggests the previous project's theme. To answer up front, include `--theme neon3d`, `--theme cleanui`, `--theme stickman`, or `--theme clips` in your prompt.
+There is no default theme. Before creating each project, Claude asks which theme to use and suggests the previous project's theme. To answer up front, include `--theme neon3d`, `--theme toon3d`, `--theme cleanui`, `--theme stickman`, or `--theme clips` in your prompt.
 
 The neon3d theme shows short neon 3D scenes with one idea each. Each scene starts on a spoken word you choose and moves to the next with a cut, a camera dive, or a short flash. The project has a `vignettes.json` file and one code file per scene in `vignettes/`. The starter project explains AI reward hacking. See [the neon3d theme guide](skills/scene-flow/references/themes/neon3d.md).
+
+The toon3d theme shows one cartoon 3D world with ink outlines on a light background. The camera flies between setups in that world, changes the time of day, or cuts. Callout labels point at objects, and the caption keywords turn red. The project has a `vignettes.json` file and one code file per scene in `vignettes/`. The starter project explains how a fridge moves heat. See [the toon3d theme guide](skills/scene-flow/references/themes/toon3d.md).
 
 The cleanui theme shows a light 2D stage for AI tools and apps. Rounded cards and icon tiles appear one by one, captions sit in the top band and light up word by word, and an original teal mascot appears in each chapter. The project has a `cues.json` file that sets the timing of each beat. See [the cleanui theme guide](skills/scene-flow/references/themes/cleanui.md).
 

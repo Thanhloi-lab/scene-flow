@@ -1,0 +1,14 @@
+{
+  "light": "day",
+  "vignettes": [
+    {"id":"open","in":{"kind":"move","open":true},"beats":{"not":{"sentence":1,"word":"không"},"push":{"sentence":1,"word":"đẩy"}},"sfx":[{"beat":"not","sound":"pop"}]},
+    {"id":"food","anchor":{"sentence":2,"word":"Thức"},"in":{"kind":"move"},"beats":{"store":{"sentence":2,"word":"cất"},"warm":{"sentence":2,"word":"ấm"}},"sfx":[{"beat":"warm","sound":"pop"}]},
+    {"id":"evap","anchor":{"sentence":3,"word":"Trong"},"in":{"kind":"move","dur":0.9,"ease":"stop"},"beats":{"coil":{"sentence":3,"word":"dàn lạnh"},"boil":{"sentence":3,"word":"bay"},"soak":{"sentence":3,"word":"hút"}}},
+    {"id":"pipe","anchor":{"sentence":4,"word":"Ga"},"in":{"kind":"move","dur":0.8,"occlude":true},"beats":{"run":{"sentence":4,"word":"chạy"},"comp":{"sentence":4,"word":"máy nén"}},"sfx":[{"beat":"comp","sound":"pop"}]},
+    {"id":"squeeze","anchor":{"sentence":5,"word":"Máy"},"in":{"kind":"cut"},"beats":{"squeeze":{"sentence":5,"word":"ép"},"hot":{"sentence":5,"word":"nóng"}},"sfx":[{"beat":"squeeze","sound":"pop"}]},
+    {"id":"condense","anchor":{"sentence":6,"word":"Dàn"},"in":{"kind":"move","dur":0.8,"occlude":"#F08A4B"},"beats":{"give":{"sentence":6,"word":"tỏa"},"liquid":{"sentence":6,"word":"hóa"}},"sfx":[{"beat":"give","sound":"pop"}]},
+    {"id":"capillary","anchor":{"sentence":7,"word":"Qua"},"in":{"kind":"move","dur":1,"ease":"stop"},"beats":{"drop":{"sentence":7,"word":"giảm áp"},"cold":{"sentence":7,"word":"lạnh"}},"sfx":[{"beat":"drop","sound":"pop"}]},
+    {"id":"loop","anchor":{"sentence":8,"word":"Ngày"},"in":{"kind":"light","to":"night","dur":0.9},"beats":{"again":{"sentence":8,"word":"lặp"},"warm":{"sentence":8,"word":"ấm"}},"sfx":[{"beat":"again","sound":"pop"}]},
+    {"id":"end","anchor":{"sentence":9,"word":"Vì"},"in":{"kind":"move","dur":0.9},"beats":{"back":{"sentence":9,"word":"lưng tủ"},"cool":{"sentence":9,"word":"mát"}},"sfx":[{"beat":"cool","sound":"pop"}]}
+  ]
+}

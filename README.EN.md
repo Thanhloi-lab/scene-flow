@@ -46,6 +46,7 @@ Claude asks which look to use for each video. Keep a channel to one or two looks
 | Look | What it looks like | Good for |
 |---|---|---|
 | `neon3d` | Short 3D scenes on a dark neon stage with bloom | Technology, AI tools, software, digital products |
+| `toon3d` | One outlined cartoon 3D world, the camera flying between setups, callout labels with leader lines | Science explainers, how things work |
 | `cleanui` | A light 2D stage with rounded cards and icon tiles, word-by-word captions in the top band, and an original mascot | AI tools, apps, software, and step-by-step how-tos |
 | `stickman` | Hand-drawn stick figures, a dog, and everyday objects on a plain page, all drawn in code | Stories, life lessons, light explainers |
 | `clips` | One AI-generated video clip per scene, with captions and sound from scene-flow. Prompt packs for stick-figure styles are included | Stories that need real motion or a cartoon look |
@@ -185,13 +186,13 @@ If you have no idea yet, Claude asks what you like, who you want to talk to, and
 Create a new video for the channel:
 
 ```bash
-./new-video.sh <slug> "Video name" <neon3d|cleanui|stickman|clips> [voice file]
+./new-video.sh <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice file]
 ```
 
 On Windows:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|cleanui|stickman|clips> [voice file]
+powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice file]
 ```
 
 Put what applies to every video of the channel in `AGENTS.md`, for example brand colors, address terms, a fixed closing line, or "at most 5 hashtags, always include #xuhuong". For each video, open Claude Code in that video's folder, not in the channel folder. If you use Git, ignore `publish/` and each video's `renders/`, `snapshots/`, and `assets/audio/src/` folders, since they are large.
@@ -257,7 +258,7 @@ Add `VIBI_API_KEY=<key>` or `ELEVENLABS_API_KEY=<key>` to `~/.config/scene-flow/
 Make a video from this script. Show the logos of the tools it mentions. Keep text on screen short.
 ```
 
-Claude asks you to pick `neon3d`, `cleanui`, `stickman`, or `clips`, lines up the pictures with the voice, and sends a preview link. Name the look in the prompt if you already know which one you want.
+Claude asks you to pick `neon3d`, `toon3d`, `cleanui`, `stickman`, or `clips`, lines up the pictures with the voice, and sends a preview link. Name the look in the prompt if you already know which one you want.
 
 A look sets only color, light, camera, and motion. 3D characters and objects come from your script: Claude builds them new in that look, then asks whether to save them to the channel library. If you agree, the model is saved under the channel's `library/<look>/`, and later videos on the channel reuse it instead of building it again.
 

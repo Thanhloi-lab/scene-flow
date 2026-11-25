@@ -1,5 +1,7 @@
 # Level the voiceover to the house loudness (-21.0 LUFS) with a PLAIN GAIN — never loudnorm,
-# whose dynamic mode reshapes a delivery — and write the three files the pipeline reads:
+# whose dynamic mode reshapes a delivery — and write the three files the pipeline reads.
+# The level is measured as the film plays it: the render puts the mono voice at full level in both
+# stereo channels, which measures 3 dB louder than the mono file alone.
 #
 #   assets/audio/src/voiceover-orig.wav    the recording as received (decoded to WAV)
 #   assets/audio/src/voiceover-master.wav  levelled, 48 kHz mono — asr.py, fix-syl.py read this
@@ -22,7 +24,7 @@ a = ap.parse_args()
 
 
 def lufs(path):
-    out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=framelog=quiet",
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "pan=stereo|c0=c0|c1=c0,ebur128=framelog=quiet",
                           "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", out)
     return float(m[-1]) if m else None

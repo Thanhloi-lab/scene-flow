@@ -1,0 +1,59 @@
+      :root {
+        --font:"Be Vietnam Pro","Segoe UI",sans-serif;
+      }
+      html, body { width:1080px; height:1920px; margin:0; padding:0; overflow:hidden; background:var(--bg-sky); }
+      body { color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--bg-sky); }
+
+      .scene { position:absolute; inset:0; z-index:1; }
+      .wrap { position:absolute; inset:0; will-change:transform, opacity; }
+      #toon3d-canvas { position:absolute; inset:0; display:block; width:1080px; height:1920px; }
+
+      /* overlays drawn by the kit (assets/toon3d/kit/overlay.js); sizes measured at 1080 x 1920, pill scaled by 62/45 */
+      #toon3d-overlay { position:absolute; inset:0; z-index:9; pointer-events:none; }
+      .tv-layer { position:absolute; inset:0; display:none; }
+      .tv-pill { position:absolute; box-sizing:border-box; width:max-content; height:120px; padding:0 59px 0 55px; border:7px solid var(--outline);
+                 border-radius:60px; background:var(--pill); color:#17181C; font-size:62px; font-weight:800; line-height:106px;
+                 letter-spacing:0.01em; white-space:nowrap; text-align:center; overflow:hidden; text-overflow:ellipsis;
+                 box-shadow:0 12px 14px rgba(24,22,28,0.28); z-index:2; visibility:hidden; }
+      .tv-line { position:absolute; height:9px; margin-top:-4.5px; background:#18161C; transform-origin:0 50%; z-index:1;
+                 border-radius:4.5px; visibility:hidden; }
+      .tv-dot { position:absolute; box-sizing:border-box; width:36px; height:36px; border-radius:50%; background:#18161C;
+                border:8px solid var(--pill); box-shadow:0 0 0 2px #18161C; z-index:3; visibility:hidden; }
+      .tv-card { position:absolute; background:var(--card); box-shadow:0 10px 18px rgba(24,22,28,0.25); visibility:hidden; }
+      .tv-card-h { display:flex; align-items:center; justify-content:center; height:140px; padding:0 32px; background:var(--good);
+                   color:#FFFFFF; font-size:62px; font-weight:800; line-height:1.1; text-align:center; }
+      .tv-card-b { padding:28px 32px 36px; color:var(--ink); font-size:56px; font-weight:800; line-height:1.2; text-align:center;
+                   white-space:pre-line; }
+      .tv-big { position:absolute; color:var(--highlight); font-weight:800; line-height:1.05; white-space:pre; text-align:center;
+                -webkit-text-stroke:18px var(--outline); paint-order:stroke fill; visibility:hidden; }
+      .tv-label { position:absolute; color:var(--ink); font-weight:800; line-height:1.1; white-space:pre; text-align:center;
+                  -webkit-text-stroke:6px #FFFFFF; paint-order:stroke fill; visibility:hidden; }
+      .tv-mark { position:absolute; visibility:hidden; }
+      .tv-mark svg { display:block; width:100%; height:100%; overflow:visible; }
+      .tv-mark path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .tv-mark .tv-mark-ink { stroke:var(--outline); stroke-width:26; }
+      .tv-mark .tv-mark-fill { stroke-width:14; }
+      .tv-x .tv-mark-fill { stroke:var(--accent); }
+      .tv-check .tv-mark-fill { stroke:var(--good); }
+      .tv-sweep { position:absolute; left:0; top:0; width:520px; height:3200px; mix-blend-mode:screen; visibility:hidden;
+                  background:linear-gradient(90deg, rgba(252,213,62,0) 0%, rgba(252,213,62,0.45) 50%, rgba(252,213,62,0) 100%); }
+
+      .watermark { position:absolute; z-index:12; display:flex; align-items:center; gap:12px; color:var(--ink);
+                   font-size:24px; font-weight:700; letter-spacing:0.01em; opacity:0.6; }
+      .watermark img { display:block; width:44px; height:44px; object-fit:contain; }
+      #watermark-top { top:312px; left:42px; }
+      #watermark-bottom { right:42px; bottom:48px; }
+
+      /* captions: top band, cap centre y 232, baseline y 261; Be Vietnam Pro 800 80 px; 3 px white outline and a soft
+         white glow (karaoke.py sets the glow); unread words grey, read words ink, keys red; one line, hard cuts */
+      #kara { position:absolute; z-index:21; inset:0; pointer-events:none; }
+      .kc { position:absolute; left:24px; right:24px; top:179px; height:108px; text-align:center; }
+      .kin { display:block; color:var(--caption-unlit); font-size:80px; font-weight:800; line-height:108px; text-transform:none; white-space:nowrap; opacity:0; }
+      .kw { position:relative; display:inline-block; padding:0 4px; margin:0 -2px; }
+      .kb { position:relative; color:var(--caption-unlit); -webkit-text-stroke:6px #FFFFFF; paint-order:stroke fill;
+            text-shadow:0 0 2px #FFFFFF,0 0 13px #FFFFFF; }
+
+      #ec-logo { position:absolute; top:548px; left:420px; display:block; width:240px; height:240px; object-fit:contain; }
+      #ec-brand { position:absolute; top:850px; left:72px; width:936px; color:var(--ink); font-size:72px; font-weight:800; line-height:1.15; text-align:center; }
+      #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--ink); opacity:0.75; font-size:44px; font-weight:600; line-height:1.4; text-align:center; }

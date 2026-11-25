@@ -2,7 +2,7 @@
 #
 # A colour is #RRGGBB, or the name of a palette role. A palette role may name another role only when that
 # role holds #RRGGBB itself (one step, no chains). build.py writes the roles as CSS variables, karaoke.py reads
-# the caption colours, and the neon3d kit reads the same values in the page through window.SF_LOOK.
+# the caption colours, and the neon3d and toon3d kits read the same values in the page through window.SF_LOOK.
 # An optional palette role (OPTIONAL) may be left out of look.json; it then takes the colour of the role it names.
 import io
 import json
@@ -18,6 +18,12 @@ SPEC = {
         "background": {"canvas": "color", "glow": "color", "edge": "color", "sky": "color?", "fog": "color",
                        "floor": "color?", "grid": "bool", "ground": "bool"},
         "caption": {"lit": "color", "unlit": "color"},
+    },
+    "toon3d": {
+        "palette": dict.fromkeys(("paper", "ground", "grass", "wall", "shade", "ink", "outline", "accent", "highlight", "good",
+                                  "card", "pill"), "color"),
+        "background": {"sky": "color", "sky-dusk": "color", "sky-night": "color", "window": "color"},
+        "caption": {"lit": "color", "unlit": "color", "key": "color"},
     },
     "cleanui": {
         "palette": dict.fromkeys(("paper", "surface", "ink", "on-ink", "on-accent", "unread", "accent", "mascot", "face",
