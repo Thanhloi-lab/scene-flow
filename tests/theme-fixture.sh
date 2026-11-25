@@ -7,6 +7,12 @@ SKILL="$(cd "$(dirname "$0")/../skills/scene-flow" && pwd)"
 OUT="$1"; shift
 ARGS=("$@")
 THEME=neon3d
+SIZE=360x640   # the clips theme's test-pattern size: 9:16, or 640x360 for --format 16x9
+for ((i = 0; i < ${#ARGS[@]}; i++)); do
+  if [[ "${ARGS[$i]}" == "--format" && "${ARGS[$((i + 1))]:-}" == "16x9" ]] || [[ "${ARGS[$i]}" == "--format=16x9" ]]; then
+    SIZE=640x360
+  fi
+done
 for ((i = 0; i < ${#ARGS[@]}; i++)); do
   if [[ "${ARGS[$i]}" == "--theme" ]]; then
     THEME="${ARGS[$((i + 1))]:-neon3d}"
@@ -43,12 +49,12 @@ PY
 if [[ "$THEME" == "clips" ]]; then
   # one 8 s test-pattern clip per scene, hashed into cues.json. index.html names the files, not their bytes,
   # so the printed hash does not depend on the ffmpeg build.
-  python3 - <<'PY'
-import hashlib, json, subprocess
+  SIZE="$SIZE" python3 - <<'PY'
+import hashlib, json, os, subprocess
 cues = json.load(open("cues.json", encoding="utf-8"))
 for scene in cues["scenes"]:
     f = scene["clip"]["file"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=360x640:r=30:d=8",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=%s:r=30:d=8" % os.environ["SIZE"],
                     "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", f], check=True)
     scene["clip"]["sha256"] = hashlib.sha256(open(f, "rb").read()).hexdigest()
 json.dump(cues, open("cues.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

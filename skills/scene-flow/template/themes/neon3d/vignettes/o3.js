@@ -16,7 +16,7 @@ export function build(kit) {
   const bot = agentBot(kit, { color: PALETTE.bad, eyeColor: PALETTE.highlight, size: 0.6, seed: 14 });
   bot.group.position.set(0, 0, 1.3);
   scene.add(bot.group);
-  const label = kit.type("MỌI LẦN CHẠY", { y: 300, start: kit.beat("every"), glowColor: PALETTE.bad });
+  const label = kit.type("MỌI LẦN CHẠY", { start: kit.beat("every"), glowColor: PALETTE.bad });
   const everyAt = kit.beat("every");
   function update(t) {
     kit.dolly(camera, t, { from: [0, 2.0, 11], to: [0, 2.4, 9.4], look: [0, 0.2, 0], dur: 6 });

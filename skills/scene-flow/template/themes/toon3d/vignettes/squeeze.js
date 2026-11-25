@@ -41,7 +41,7 @@ export async function build(kit) {
       gasOut.update(t);
       kit.popIn(meter, t, squeeze - 0.2);
       column.scale.y = 0.15 + 0.95 * heat;
-      kit.bigText({ text: "NÓNG HƠN BẾP", at: hot, hold: 1.4, y: 1720, size: 96 });
+      kit.bigText({ text: "NÓNG HƠN BẾP", at: hot, hold: 1.4, y: kit.H - 200, size: 96 });
     },
   };
 }

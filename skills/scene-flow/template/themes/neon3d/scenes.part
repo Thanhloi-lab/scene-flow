@@ -1,6 +1,6 @@
       <div class="scene clip" id="sc-neon" data-start="@@start:neon@@" data-duration="@@dur:neon@@" data-track-index="1">
         <div class="wrap" id="w-neon">
-          <canvas id="neon3d-canvas" width="1080" height="1920" aria-hidden="true"></canvas>
+          <canvas id="neon3d-canvas" width="@@width@@" height="@@height@@" aria-hidden="true"></canvas>
         </div>
       </div>
 

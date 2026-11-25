@@ -14,7 +14,7 @@ export function build(kit) {
   goal.group.position.set(1.5, 0, -0.2);
   const jump = kit.trail([[-0.9, 0.6, 0.4], [0.2, 2.2, 0.2], [1.5, 0.8, -0.2]], { color: PALETTE.highlight, length: 1, dim: 0 });
   scene.add(bot.group, line, goal.group, jump.object);
-  const label = kit.type("ĐƯỜNG TẮT", { y: 300, start: kit.beat("shortcut"), glowColor: PALETTE.highlight });
+  const label = kit.type("ĐƯỜNG TẮT", { start: kit.beat("shortcut"), glowColor: PALETTE.highlight });
   const lineAt = kit.beat("line");
   const cutAt = kit.beat("shortcut");
   function update(t) {

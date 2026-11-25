@@ -1,0 +1,49 @@
+      <div class="scene clip" id="sc-hook" data-start="@@start:hook@@" data-duration="@@dur:hook@@" data-track-index="1">
+        <div class="wrap" id="w-hook">
+          <svg class="art" id="hook-man" data-art="figure" data-opts='{"pose":"stand","look":1}' aria-hidden="true" style="left:600px; top:160px; width:460px; height:667px;"></svg>
+          <svg class="art" id="hook-phone" data-art="phone" data-opts='{"lit":false}' aria-hidden="true" style="left:1100px; top:300px; width:280px; height:452px;"></svg>
+          <svg class="art" id="hook-phone-lit" data-art="phone" data-opts='{"lit":true}' aria-hidden="true" style="left:1100px; top:300px; width:280px; height:452px;"></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-eyes" data-start="@@start:eyes@@" data-duration="@@dur:eyes@@" data-track-index="1">
+        <div class="wrap" id="w-eyes">
+          <svg class="art" id="eyes-phone" data-art="phone" data-opts='{"lit":true}' aria-hidden="true" style="left:840px; top:470px; width:240px; height:387px;"></svg>
+          <svg class="art" id="eyes-pair" data-art="eyes" data-opts='{"look":0}' aria-hidden="true" style="left:560px; top:120px; width:800px; height:256px;"></svg>
+          <svg class="art" id="eyes-down" data-art="eyes" data-opts='{"look":1}' aria-hidden="true" style="left:560px; top:120px; width:800px; height:256px;"></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-reach" data-start="@@start:reach@@" data-duration="@@dur:reach@@" data-track-index="1">
+        <div class="wrap" id="w-reach">
+          <div class="desk" style="top:820px;"></div>
+          <svg class="art" id="reach-cup" data-art="cup" data-opts='{"filled":true}' aria-hidden="true" style="left:864px; top:432px; width:462px; height:388px;"></svg>
+          <svg class="art" id="reach-hand" data-art="hand" data-opts='{"short":false}' aria-hidden="true" style="left:-60px; top:116px; width:1064px; height:438px;"></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-dog" data-start="@@start:dog@@" data-duration="@@dur:dog@@" data-track-index="1">
+        <div class="wrap" id="w-dog">
+          <svg class="art" id="dog-air" data-art="dog" data-opts='{"pose":"air","tail":0.6}' aria-hidden="true" style="left:690px; top:94px; width:540px; height:331px;"></svg>
+          <svg class="art" id="dog-lap" data-art="lapPose" data-opts='{"dogPose":"land","look":1}' aria-hidden="true" style="left:690px; top:220px; width:540px; height:652px;"></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-calm" data-start="@@start:calm@@" data-duration="@@dur:calm@@" data-track-index="1">
+        <div class="wrap" id="w-calm">
+          <svg class="art" id="calm-phone" data-art="phone" data-opts='{"lit":false}' aria-hidden="true" style="left:1100px; top:600px; width:180px; height:291px;"></svg>
+          <svg class="art" id="calm-read" data-art="figure" data-opts='{"pose":"read","expression":"smile"}' aria-hidden="true" style="left:620px; top:180px; width:500px; height:603px;"></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-ec" data-start="@@start:ec@@" data-duration="@@dur:ec@@" data-track-index="1">
+        <div class="wrap" id="w-ec">
+          <img id="ec-logo" src="@@logo@@" alt="">
+          <div id="ec-brand">@@brand@@</div>
+          <div id="ec-slogan">@@slogan@@</div>
+        </div>
+      </div>
+
+      <div id="kara" data-layout-allow-overlap="true"></div>
+      <audio id="vo" class="clip" data-start="0" data-duration="@@vo@@" data-track-index="8" src="assets/audio/voiceover.mp3" data-volume="1" data-audio-group="voiceover"></audio>
+      <!-- sfx cues are written by scripts/add-sfx.py -->

@@ -14,15 +14,19 @@ sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXTURE = None
+FIXTURE16 = None
 TMP = None
 
 
 def setUpModule():
-    global FIXTURE, TMP
+    global FIXTURE, FIXTURE16, TMP
     TMP = tempfile.mkdtemp(prefix="toon3d-build-test-")
     subprocess.run(["bash", os.path.join(ROOT, "tests", "theme-fixture.sh"), TMP, "--theme", "toon3d"],
                    check=True, stdout=subprocess.DEVNULL)
     FIXTURE = os.path.join(TMP, "demo")
+    subprocess.run(["bash", os.path.join(ROOT, "tests", "theme-fixture.sh"), os.path.join(TMP, "16x9"), "--theme", "toon3d",
+                    "--format", "16x9"], check=True, stdout=subprocess.DEVNULL)
+    FIXTURE16 = os.path.join(TMP, "16x9", "demo")
 
 
 def tearDownModule():
@@ -157,6 +161,22 @@ class Toon3dBuild(unittest.TestCase):
         r = self.build(d)
         self.assertNotEqual(r.returncode, 0, r.stdout)
         self.assertIn("look.json palette.accent", r.stderr)
+
+
+
+class Toon3dBuild16x9(unittest.TestCase):
+    def test_page_is_1920x1080_with_plain_subtitles(self):
+        with open(os.path.join(FIXTURE16, "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        with open(os.path.join(FIXTURE16, "parts", "layout.css"), encoding="utf-8") as f:
+            layout = f.read().strip()
+        self.assertIn('data-width="1920" data-height="1080"', page)
+        self.assertIn('<canvas id="toon3d-canvas" width="1920" height="1080"', page)
+        self.assertIn("const WIDTH = 1920;\n        const HEIGHT = 1080;", page)
+        self.assertIn(layout, page)
+        self.assertIn('class="kin"', page)
+        self.assertNotIn('class="kw"', page)
+        self.assertNotIn("@@", page)
 
 
 if __name__ == "__main__":

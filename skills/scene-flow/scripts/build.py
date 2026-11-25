@@ -20,7 +20,8 @@ import unicodedata
 
 import look
 
-THEME = json.load(io.open("meta.json", encoding="utf-8")).get("theme", "neon3d")
+META = json.load(io.open("meta.json", encoding="utf-8"))
+THEME = META.get("theme", "neon3d")
 if THEME in ("dark", "paper", "world3d", "terra3d", "atlas3d"):
     raise SystemExit("theme %s was removed; only neon3d, toon3d, cleanui, stickman and clips are supported" % THEME)
 if THEME not in ("neon3d", "toon3d", "cleanui", "stickman", "clips"):
@@ -28,6 +29,14 @@ if THEME not in ("neon3d", "toon3d", "cleanui", "stickman", "clips"):
 CUED = THEME in ("cleanui", "stickman", "clips")   # 2D themes whose scenes, beats and sounds come from cues.json
 VIGNETTED = THEME in ("neon3d", "toon3d")          # 3D themes whose vignettes come from vignettes.json
 LOOK = look.load(THEME)   # colours and background from look.json (scripts/look.py)
+FORMATS = {"9x16": (1080, 1920), "16x9": (1920, 1080)}   # meta.json "format" -> frame width, height in px
+FORMAT = META.get("format", "9x16")
+if FORMAT not in FORMATS:
+    raise SystemExit("meta.json format must be one of %s, not %r" % (", ".join(FORMATS), FORMAT))
+W, H = FORMATS[FORMAT]
+if FORMAT != "9x16" and not os.path.isfile("parts/layout.css"):
+    raise SystemExit("format %s needs parts/layout.css; rerun new-project.py with --format %s on a theme that has one"
+                     % (FORMAT, FORMAT))
 
 # ── PER-PROJECT ──────────────────────────────────────────────────────────────────────────
 SC = [("neon", 0.00), ("ec", 24.20)]   # scene id, cut (s)
@@ -70,7 +79,7 @@ def path_of(f):
 
 
 # the step tracker: 112 px tiles, 40 px apart, centred; top 92 -> centres (TK_X + 56, 148)
-TK_X = [round((1080 - (len(STEPS) * 112 + (len(STEPS) - 1) * 40)) / 2) + k * 152 for k in range(len(STEPS))]
+TK_X = [round((W - (len(STEPS) * 112 + (len(STEPS) - 1) * 40)) / 2) + k * 152 for k in range(len(STEPS))]
 syl = json.load(io.open("syl-times.json", encoding="utf-8")) if os.path.exists("syl-times.json") else []
 
 
@@ -366,6 +375,7 @@ if VIGNETTED:
 # it is named <scene>-<what> and must sit inside its scene. Beat sounds go to the ledger as cues (add-sfx.py).
 # in kind -> seam: a slide goes left (blurred), a fade dissolves (blur-free opacity), a cut is hard (type "hard": visibility only).
 # A band is where the caption sits: "top" is y 170, "mid" is y 980 (between a tile above and a panel below).
+# A 16:9 frame has no bands; its subtitles always sit at the bottom.
 CLEANUI_IN = {
     "slide": {"kind": "slide", "axis": "x", "dir": -1, "exit": 0.20, "dur": 0.47, "swoosh": False, "blur": 8, "technique": "slide left, blur"},
     "fade": {"kind": "fade", "axis": "x", "dir": -1, "exit": 0.23, "dur": 0.27, "swoosh": False, "blur": 0, "technique": "dissolve"},
@@ -389,11 +399,15 @@ def resolve_cleanui():
         if not isinstance(sid, str) or not re.fullmatch(r"[a-z][a-z0-9]*", sid) or sid == "ec" or sid in kinds:
             cues_error("invalid scene id", "entry %d: %r needs a unique id of lowercase letters or digits, not ec" % (k, sid))
         media = THEME == "cleanui" and "media" in row   # a footage card sits above the mid band
-        if row.get("band", "mid" if media else "top") not in CLEANUI_BANDS:
+        if FORMAT == "16x9":   # subtitles always sit at the bottom of a 16:9 frame
+            if "band" in row:
+                cues_error("invalid band", "%r has a band, but 16x9 subtitles always sit at the bottom; remove band" % sid)
+        elif row.get("band", "mid" if media else "top") not in CLEANUI_BANDS:
             cues_error("invalid band", "%r band must be one of %s" % (sid, ", ".join(CLEANUI_BANDS)))
-        bands[sid] = row.get("band", "mid" if media else "top")
-        if media and bands[sid] != "mid":
-            cues_error("invalid band", "%r shows a media card, which needs band mid" % sid)
+        else:
+            bands[sid] = row.get("band", "mid" if media else "top")
+            if media and bands[sid] != "mid":
+                cues_error("invalid band", "%r shows a media card, which needs band mid" % sid)
         if k == 0:
             if "in" in row or "at" in row:
                 cues_error("invalid first scene", "%r starts at 0; remove its in and at" % sid)
@@ -534,7 +548,7 @@ def resolve_callouts():
         text, x, y, arrow = row.get("text"), row.get("x"), row.get("y"), row.get("arrow")
         if not isinstance(text, str) or not text.strip():
             cues_error("invalid callout", "callout %d needs a non-empty text" % k)
-        for name, value, top in (("x", x, 1080), ("y", y, 1920)):
+        for name, value, top in (("x", x, W), ("y", y, H)):
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= top:
                 cues_error("invalid callout", "callout %d %s must be a pixel position from 0 to %d" % (k, name, top))
         if arrow is not None and arrow not in CALLOUT_ARROWS:
@@ -594,11 +608,13 @@ for ph, f in (("      /* @theme */", "parts/theme.css"), ("      <!-- @stage -->
     text = io.open(f, encoding="utf-8").read().rstrip("\n")
     if ph == "      /* @theme */":
         text = look_css() + "\n" + text
+        if os.path.isfile("parts/layout.css"):   # the theme's overrides for a frame other than 9:16
+            text += "\n" + io.open("parts/layout.css", encoding="utf-8").read().rstrip("\n")
     html = html.replace(ph, text, 1)
 for name, f in (("openai", "assets/logos/openai-path.txt"), ("claude", "assets/logos/claude.svg"),
                 ("github", "assets/logos/github-mark.svg")):
     html = html.replace("@@path:%s@@" % name, path_of(f))
-blocks = {"@@title@@": esc(TITLE), "@@brand@@": esc(BRAND_NAME), "@@slogan@@": esc(SLOGAN), "@@logo@@": BRAND_LOGO}
+blocks = {"@@width@@": str(W), "@@height@@": str(H), "@@title@@": esc(TITLE), "@@brand@@": esc(BRAND_NAME), "@@slogan@@": esc(SLOGAN), "@@logo@@": BRAND_LOGO}
 for tok, val in blocks.items():
     html = html.replace(tok, val)
 html = html.replace("/* @geo */", "var GEO = %s;" % json.dumps({"tk": TK_X}), 1)

@@ -78,8 +78,25 @@ comment: `random`, `Date`, `performance`, `requestAnimationFrame`, `setAnimation
 `setInterval`, `Clock`, `Timer`, `getDelta`, `GlitchPass`, `FilmPass`, `fetch`, `XMLHttpRequest`,
 `WebSocket`, and network URLs. Use `kit.rand(seed)` for seeded randomness.
 
-Keep heroes above the caption band, which sits about 640 px above the bottom of the 1080 x 1920 frame.
+Keep heroes above the caption band, which sits about 640 px above the bottom of the 1080 x 1920 frame. In 16:9, keep them above the subtitle line at y 960.
 Typed labels sit near y 300.
+
+## 16:9 layout
+
+`new-project.py ... --theme neon3d --format 16x9` copies `themes/neon3d/16x9/layout.css` into `parts/`. `build.py` adds
+it after the theme CSS and sets the canvas and the stage renderer to 1920 x 1080. Read
+[style.md §10](../style.md#10-formats) first.
+
+- The kit reads the frame from `#root` through `assets/neon3d/kit/frame.js` and exposes it as `kit.W` and `kit.H`.
+  Without a page, as in Node tests, it falls back to 1080 x 1920.
+- Cameras keep their vertical FOV and gain width, so a pose built for 9:16 shows more of the scene at the sides.
+  Move the camera closer or narrow the FOV when the subject looks small.
+- `kit.type()` centres on `kit.W / 2` and defaults to `y = kit.H * 5 / 32`: 300 in 9:16, about 169 in 16:9.
+- Keep subjects and overlays in x 160 to 1760 and y 80 to 900. Subtitles replace the captions: one plain white line
+  on a dark box at y 960 to 1024, with no word lighting.
+- Write overlay positions from `kit.W` and `kit.H`, such as `y: kit.H - 200`, when a vignette must work in both
+  formats.
+- Watermarks sit in the corners and the end card is centred.
 
 ## Look: colors and background
 

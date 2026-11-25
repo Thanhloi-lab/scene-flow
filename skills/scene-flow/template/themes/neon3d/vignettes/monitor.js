@@ -12,7 +12,7 @@ export function build(kit) {
   const bot = agentBot(kit, { color: PALETTE.good, eyeColor: PALETTE.accent, size: 0.55, seed: 18 });
   bot.group.position.set(0, 0, 0.8);
   scene.add(graph.group, pulse, bot.group);
-  const label = kit.type("CHUỖI LẬP LUẬN", { y: 300, start: 0.5, glowColor: PALETTE.accent });
+  const label = kit.type("CHUỖI LẬP LUẬN", { start: 0.5, glowColor: PALETTE.accent });
   const punishAt = kit.beat("punish");
   function update(t) {
     kit.orbit(camera, t, { center: [0, 1.5, 0], radius: 10, height: 1.2, angle: 0.4, speed: -0.12, look: [0, 0.55, 0] });

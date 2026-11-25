@@ -1,0 +1,108 @@
+      <div class="scene clip" id="sc-hook" data-start="@@start:hook@@" data-duration="@@dur:hook@@" data-track-index="1">
+        <div class="wrap" id="w-hook">
+          <div class="radial" id="hook-radial" style="opacity:0;"></div>
+          <div class="logo logo-claude" id="hook-claude" style="left:620px; top:320px;"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-claude"/></svg></div>
+          <div class="logo logo-openai" id="hook-gpt" style="left:1116px; top:320px;"><svg viewBox="0 0 256 260" aria-hidden="true"><use href="#mk-openai"/></svg></div>
+          <div class="name" id="hook-claude-name" style="left:562px; top:530px;">Claude</div>
+          <div class="name" id="hook-gpt-name" style="left:1058px; top:530px;">ChatGPT</div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-ch1" data-start="@@start:ch1@@" data-duration="@@dur:ch1@@" data-track-index="1">
+        <div class="wrap" id="w-ch1">
+          <div class="num" style="left:560px; top:250px;">01</div>
+          <div class="tile big" style="left:800px; top:200px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+          <div class="h1 chap" id="ch1-title" style="top:590px;"><span class="bot">Viết bản nháp</span></div>
+          <svg class="burst" id="ch1-burst" viewBox="0 0 200 200" aria-hidden="true" style="left:1180px; top:170px;"><use href="#art-burst"/></svg>
+          <svg class="mascot" id="ch1-mascot" viewBox="0 0 200 200" aria-hidden="true" style="left:1420px; top:560px;"><use href="#art-mascot"/></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-draft" data-start="@@start:draft@@" data-duration="@@dur:draft@@" data-track-index="1">
+        <div class="wrap" id="w-draft">
+          <div class="chat" style="top:200px;">
+            <div class="chat-head"><span class="chat-mini"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-claude"/></svg></span>Claude</div>
+            <div class="chat-body">Mở bài · Thân bài · Kết luận</div>
+            <div class="send" id="draft-send"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></div>
+          </div>
+          <div class="shot" style="left:1000px; top:200px; width:760px; height:520px;"></div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-ch2" data-start="@@start:ch2@@" data-duration="@@dur:ch2@@" data-track-index="1">
+        <div class="wrap" id="w-ch2">
+          <div class="num" style="left:560px; top:250px;">02</div>
+          <div class="tile big" style="left:800px; top:200px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <div class="h1 chap" id="ch2-title" style="top:590px;"><span class="bot">Kiểm tra lại</span></div>
+          <svg class="burst" id="ch2-burst" viewBox="0 0 200 200" aria-hidden="true" style="left:1150px; top:140px; width:240px; height:240px; transform:rotate(30deg);"><use href="#art-burst"/></svg>
+          <svg class="mascot" id="ch2-mascot" viewBox="0 0 200 200" aria-hidden="true" style="left:1420px; top:560px;"><use href="#art-mascot"/></svg>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-check" data-start="@@start:check@@" data-duration="@@dur:check@@" data-track-index="1">
+        <div class="wrap" id="w-check">
+          <div class="logo logo-openai" style="left:560px; top:300px;"><svg viewBox="0 0 256 260" aria-hidden="true"><use href="#mk-openai"/></svg></div>
+          <div class="name" style="left:502px; top:510px;">ChatGPT</div>
+          <div class="chip" style="left:1060px; top:330px;"><span class="box"></span>Số liệu</div>
+          <div class="chip" id="check-logic" style="left:1060px; top:420px;"><span class="box"></span>Lỗi logic</div>
+          <div class="chip" style="left:1060px; top:510px;"><span class="box"></span>Thiếu sót</div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-pick" data-start="@@start:pick@@" data-duration="@@dur:pick@@" data-track-index="1">
+        <div class="wrap" id="w-pick">
+          <div class="logo logo-claude" id="pick-claude" style="left:620px; top:180px;"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-claude"/></svg></div>
+          <div class="logo logo-openai" id="pick-gpt" style="left:1116px; top:180px;"><svg viewBox="0 0 256 260" aria-hidden="true"><use href="#mk-openai"/></svg></div>
+          <div class="name" style="left:562px; top:390px;">Claude</div>
+          <div class="name" style="left:1058px; top:390px;">ChatGPT</div>
+          <svg class="burst" id="pick-burst" viewBox="0 0 200 200" aria-hidden="true" style="left:810px; top:520px; width:300px; height:300px; transform:rotate(15deg);"><use href="#art-burst"/></svg>
+          <div class="callnum" id="pick-number" style="left:810px; top:610px;">2</div>
+          <svg class="leader" id="pick-leader" viewBox="0 0 1920 1080" aria-hidden="true" style="visibility:hidden;">
+            <defs>
+              <mask id="pick-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+                <path id="pick-draw" d="M590 670 Q700 670 780 610" fill="none" stroke="#FFFFFF" stroke-width="14"
+                      stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+              </mask>
+            </defs>
+            <path d="M590 670 Q700 670 780 610" fill="none" style="stroke:var(--ink)" stroke-width="5" stroke-dasharray="14 12"
+                  mask="url(#pick-mask)"/>
+            <circle cx="590" cy="670" r="9" style="fill:var(--ink)"/>
+            <circle cx="780" cy="610" r="9" style="fill:var(--ink)"/>
+          </svg>
+          <div class="label" id="pick-label" style="left:360px; top:631px; visibility:hidden;">Claude</div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-done" data-start="@@start:done@@" data-duration="@@dur:done@@" data-track-index="1">
+        <div class="wrap" id="w-done">
+          <div class="tile big" id="done-file" style="left:420px; top:220px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></div>
+          <div class="glyph" id="done-glyph" style="left:790px; top:305px;">
+            <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="70" fill="none" style="stroke:var(--ink)" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+          </div>
+          <div class="term" id="done-term" style="left:1000px; top:250px; width:760px;"><span class="dim">$</span> save --output<br>saved output.md</div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-ask" data-start="@@start:ask@@" data-duration="@@dur:ask@@" data-track-index="1">
+        <div class="wrap" id="w-ask">
+          <div class="logo logo-claude" style="left:620px; top:160px;"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-claude"/></svg></div>
+          <div class="logo logo-openai" style="left:1116px; top:160px;"><svg viewBox="0 0 256 260" aria-hidden="true"><use href="#mk-openai"/></svg></div>
+          <div class="name" style="left:562px; top:370px;">Claude</div>
+          <div class="name" style="left:1058px; top:370px;">ChatGPT</div>
+          <div class="send-big" id="ask-send" style="left:880px; top:500px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></div>
+          <div class="sphere" id="ask-sphere" style="left:1240px; top:560px;"></div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="sc-ec" data-start="@@start:ec@@" data-duration="@@dur:ec@@" data-track-index="1">
+        <div class="wrap" id="w-ec">
+          <img id="ec-logo" src="@@logo@@" alt="">
+          <div id="ec-brand">@@brand@@</div>
+          <div id="ec-slogan">@@slogan@@</div>
+        </div>
+      </div>
+
+      <div id="kara" data-layout-allow-overlap="true"></div>
+      <audio id="vo" class="clip" data-start="0" data-duration="@@vo@@" data-track-index="8" src="assets/audio/voiceover.mp3" data-volume="1" data-audio-group="voiceover"></audio>
+      <!-- sfx cues are written by scripts/add-sfx.py -->

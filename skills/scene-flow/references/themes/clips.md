@@ -3,7 +3,7 @@
 Clips plays one video clip per scene, full screen, on the voiceover's sentence times. The clips come from outside
 the composition: made by a video model, filmed, or screen-recorded. Captions sit on top with a dark halo. Spoken
 words turn the accent colour, unread words are white. Select it with `--theme clips` when creating a project.
-The theme is 9:16 only.
+It supports both formats; see [16:9 layout](#169-layout).
 
 Use it for videos whose scenes come from a video model. A prompt pack gives the fixed prompt text for one look;
 see [Prompt packs](#prompt-packs).
@@ -56,7 +56,7 @@ when the narrator says it. Keep text out of the clips themselves; models draw it
 |---|---|
 | `beat` | A name from `beats`. The label appears at that beat's time. |
 | `text` | The label, one line. |
-| `x`, `y` | The label's centre in frame pixels: `x` from 0 to 1080, `y` from 0 to 1920. |
+| `x`, `y` | The label's centre in frame pixels: `x` from 0 to 1080, `y` from 0 to 1920; in 16:9, `x` from 0 to 1920, `y` from 0 to 1080. |
 | `arrow` | Optional. `up`, `down`, `left`, or `right` adds a pointer on that side of the label. |
 | `hold` | Optional. Seconds on screen. Default: until the beat's scene ends. |
 
@@ -157,6 +157,18 @@ colour.
 
 `palette.on-canvas` is optional and defaults to `ink`. It colours text drawn on the canvas: the end-card brand and
 slogan, and callout labels. The default `ink` is white, so set `on-canvas` to a dark colour on a light canvas.
+
+## 16:9 layout
+
+`new-project.py ... --theme clips --format 16x9` copies `themes/clips/16x9/layout.css` into `parts/`. `build.py`
+adds it after the theme CSS. Read [style.md §10](../style.md#10-formats) first.
+
+- Each clip fills 1920 x 1080 with `object-fit: cover`. Use landscape clips, 1280x720 or 1920x1080. A vertical clip
+  loses most of its height. Ask the video model for 16:9.
+- Keep callout labels in x 160 to 1760 and y 80 to 900, clear of the subtitle line at y 960 to 1024.
+- Subtitles replace the captions below: one plain white line on a dark box at the bottom, with no word lighting
+  and no `band`.
+- The end card is centred in the landscape frame.
 
 ## Captions
 

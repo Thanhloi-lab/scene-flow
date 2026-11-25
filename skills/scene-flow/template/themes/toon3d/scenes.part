@@ -1,6 +1,6 @@
       <div class="scene clip" id="sc-toon" data-start="@@start:toon@@" data-duration="@@dur:toon@@" data-track-index="1">
         <div class="wrap" id="w-toon">
-          <canvas id="toon3d-canvas" width="1080" height="1920" aria-hidden="true"></canvas>
+          <canvas id="toon3d-canvas" width="@@width@@" height="@@height@@" aria-hidden="true"></canvas>
         </div>
       </div>
 

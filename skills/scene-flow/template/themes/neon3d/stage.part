@@ -21,8 +21,8 @@
 
         // Resolved by build.py from vignettes.json: [{ id, t, end, in: { kind, dur }, beats }], times in seconds.
         const VIGNETTES = @@vignettes@@;
-        const WIDTH = 1080;
-        const HEIGHT = 1920;
+        const WIDTH = @@width@@;
+        const HEIGHT = @@height@@;
         const PULLBACK = 0.7;
         const FLASH_CAP = 0.6;
         const canvas = document.getElementById("neon3d-canvas");

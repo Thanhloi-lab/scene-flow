@@ -16,8 +16,8 @@
 
         // Resolved by build.py from vignettes.json: [{ id, t, end, in: { kind, dur, ... }, beats, light: { from, to } }], seconds.
         const VIGNETTES = @@vignettes@@;
-        const WIDTH = 1080;
-        const HEIGHT = 1920;
+        const WIDTH = @@width@@;
+        const HEIGHT = @@height@@;
         const FILL = 1.5 / 30;      // a pass-through's near surface fills the frame for about 3 frames (measured 1-4) around mid-flight
         const PUSH = 3;             // world units the camera dives in and backs out on a pass-through between worlds
         const RISE = 6;             // the opening crane starts this many units above the first pose

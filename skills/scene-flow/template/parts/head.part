@@ -11,7 +11,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="@@end@@" data-width="1080" data-height="1920" data-fps="30">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@@end@@" data-width="@@width@@" data-height="@@height@@" data-fps="30">
 
       <!-- icons, drawn once: Lucide (ISC). Brand marks are read from the files in assets/logos
            (SOURCES.md) by build.py — never retyped. The PDF icon is drawn (house rule). -->

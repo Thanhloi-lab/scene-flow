@@ -46,7 +46,7 @@ Vignettes import the factory with `import { shipName } from "./ship-name/ship-na
 - `update(t)` depends on `t` only and keeps no state between calls, because the renderer seeks out of order. Use `kit.rand(seed)` for variation. No `Math.random`, `Date`, `performance.now`, network calls, or URLs. Pose GLB clips with `kit.clipPose`, never with a time delta.
 - Build geometry and materials once in the factory. `update` only changes transforms, morph weights, and uniforms.
 - The factory takes everything from `kit` and never imports a kit file.
-- Every pose and state the brief names must be readable at phone size in the 1080 x 1920 frame. Keep the model above the caption band and inside the safe zone from `style.md`.
+- Every pose and state the brief names must be readable at phone size in the 1080 x 1920 frame, and in the 1920 x 1080 frame when `format` in `meta.json` is `16x9`. Keep the model above the caption band and inside the safe zone from `style.md`.
 - Do not edit the plugin's theme kits. A kit change belongs to the theme, not to one video.
 
 ## Verify

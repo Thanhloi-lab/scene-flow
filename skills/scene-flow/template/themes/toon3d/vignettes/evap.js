@@ -23,7 +23,7 @@ export async function build(kit) {
       });
       kit.setPose(camera, pose);
       flow.update(t);
-      kit.card({ title: "Dàn lạnh", body: "Ga bay hơi, hút nhiệt", at: coil, hold: 2.6, y: 1380, width: 600 });
+      kit.card({ title: "Dàn lạnh", body: "Ga bay hơi, hút nhiệt", at: coil, hold: 2.6, y: kit.H - 540, width: 600 });
     },
   };
 }

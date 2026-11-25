@@ -32,7 +32,7 @@ Take the theme from the project's `meta.json`. If it is not a 3D theme, stop and
 - Follow the storyboard row for each vignette: subject, camera moves, text overlays, and the moments tied to beats. Read beat times with `kit.beat(name)`, never as hard-coded seconds. Storyboard seconds are absolute; convert only through beats.
 - Use models through their factories and anchors. Import with relative paths, such as `import { fridge } from "./fridge/fridge.js";`.
 - Use the kit's camera moves, overlays, and effects before writing your own. Keep pills and other overlays inside the safe zones of `style.md` and the theme guide.
-- Keep the subject inside the 1080 x 1920 frame with margins, above the caption band, and readable at phone size.
+- Keep the subject inside the frame with margins: 1080 x 1920, or 1920 x 1080 when `format` in `meta.json` is `16x9`; the kit gives it as `kit.W` and `kit.H`. Keep it above the caption band or the 16:9 subtitle line, and readable at phone size in 9:16.
 - Hold the facts of the approved script. A picture must not claim more than the sentence it shows, for example by showing one case as the only case.
 
 ## Rules

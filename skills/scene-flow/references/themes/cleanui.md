@@ -212,6 +212,21 @@ below the 40 px floor.
 - Put a footer row, such as a step dock, at y 1580 to 1730, below the main content.
 - A scene or moment built on a real screenshot or photo fills the whole 1080 x 1920 frame, with no card border, radius, or shadow. The caption sits on a frosted pill: `.capbg`, left 21, top 150, 1038 x 110, radius 55, white at 0.82 opacity, backdrop blur 14 px. Pan and zoom the image so each focus point sits near y 945 and below the pill. Fade the pill in and out with the image when the scene has other parts. If the scene carries a scale transform, size the image box to the inverse of that transform so it still covers the frame.
 
+## 16:9 layout
+
+`new-project.py ... --theme cleanui --format 16x9` copies `themes/cleanui/16x9/` over the theme: `layout.css`,
+which `build.py` adds after the theme CSS, and 16:9 versions of `scenes.part` and `cues.json`. Read
+[style.md §10](../style.md#10-formats) first. In 16:9, these rules replace Captions and Frame layout:
+
+- The frame is 1920 x 1080. Keep the main content in x 160 to 1760 and y 80 to 900, centred on x = 960.
+- Subtitles: one plain line of white text, 44 px, on a dark box with its bottom 56 px above the frame edge, so
+  about y 960 to 1024. There is no word lighting. Scenes take no `band`; `build.py` rejects one.
+- Titles `.h1` and `.num` start at x 160. Chat, shot, and terminal cards are 800 px wide, so two fit side by side.
+- A media card is 1344 x 756 at left 288, top 96. The frosted pill `.capbg` is hidden. A real screenshot or photo
+  fills the whole 1920 x 1080 frame.
+- A leader SVG uses `viewBox="0 0 1920 1080"`.
+- The end card is centred: logo at top 240, brand at top 530, slogan at top 640.
+
 ## Cards, tiles, and components
 
 - Icon tile: white, 184 px, radius 40 px, soft shadow `0 18px 40px rgba(0,0,0,0.14)`.

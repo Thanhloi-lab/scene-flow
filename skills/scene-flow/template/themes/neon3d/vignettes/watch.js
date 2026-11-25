@@ -17,7 +17,7 @@ export function build(kit) {
     return win;
   });
   scene.add(core.group, graph.group);
-  const label = kit.type("GIÁM SÁT", { y: 300, start: kit.beat("tool"), glowColor: PALETTE.accent });
+  const label = kit.type("GIÁM SÁT", { start: kit.beat("tool"), glowColor: PALETTE.accent });
   const readAt = kit.beat("read");
   function update(t) {
     kit.orbit(camera, t, { center: [0, 1.6, 0], radius: 10.5, height: 1.1, angle: -0.3, speed: 0.07, look: [0, 0.4, 0] });

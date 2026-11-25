@@ -12,7 +12,7 @@ export function build(kit) {
   const bot = agentBot(kit, { color: PALETTE.primary, eyeColor: PALETTE.accent, size: 0.85, seed: 15 });
   bot.group.position.set(1.0, 0.1, 0.2);
   scene.add(intent.group, bot.group);
-  const label = kit.type("BIẾT MÀ VẪN LÀM", { y: 300, start: 0.6, glowColor: PALETTE.primary });
+  const label = kit.type("BIẾT MÀ VẪN LÀM", { start: 0.6, glowColor: PALETTE.primary });
   const userAt = kit.beat("user");
   function update(t) {
     kit.dolly(camera, t, { from: [1.4, 2.2, 10.2], to: [0.4, 2.3, 9], look: [0.1, 1.0, 0], dur: 8 });

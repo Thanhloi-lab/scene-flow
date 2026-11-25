@@ -1,4 +1,5 @@
 # Karaoke captions: the whole cue is on screen, the word being spoken lights up.
+# A 16:9 project (meta.json "format") gets plain subtitles instead: one line at the bottom, no word lighting.
 #
 # The word being spoken changes colour, built from syl-times.json (the time of every
 # syllable in the recording), so each word lights exactly when it is said.
@@ -41,7 +42,9 @@ COMPOUNDS = [
     "đường link", "gửi cho", "chỉ cần", "AI Agent", "ChatGPT App", "Claude App", "Claude Code", "Google Vids",
     "video AI", "prompt mẫu", "quan trọng", "thư giãn", "bây giờ", "Ví dụ", "ở đây", "file PDF", "xem nguồn",
 ]
-THEME = json.load(io.open("meta.json", encoding="utf-8")).get("theme", "neon3d")
+META = json.load(io.open("meta.json", encoding="utf-8"))
+THEME = META.get("theme", "neon3d")
+SUBTITLES = META.get("format", "9x16") == "16x9"
 if THEME in ("dark", "paper", "world3d", "terra3d", "atlas3d"):
     raise SystemExit("theme %s was removed; only neon3d, toon3d, cleanui, stickman and clips are supported" % THEME)
 THEME_SETTINGS = {
@@ -79,6 +82,8 @@ THEME_SETTINGS = {
 if THEME not in THEME_SETTINGS:
     raise SystemExit("unknown theme: " + THEME)
 SETTINGS = THEME_SETTINGS[THEME]
+if SUBTITLES:   # one line of up to 56 characters, cut in and out, styled by the theme's parts/layout.css
+    SETTINGS = {"maxu": 99, "maxc": 56, "maxc_side": 56, "minu": 3, "hard": True}
 CAPTION = look.load(THEME)["caption"]   # lit and unlit colours, from look.json
 MAXU = SETTINGS["maxu"]
 MAXC = SETTINGS["maxc"]
@@ -245,7 +250,7 @@ for n, c in enumerate(cues):
     spans = []
     for u in c["units"]:
         u["id"] = w
-        spans.append('<span class="kw" id="kw%03d">'
+        spans.append(esc(u["text"]) if SUBTITLES else '<span class="kw" id="kw%03d">'
                      '<span class="kb" id="kb%03d">%s</span></span>' % (w, w, esc(u["text"])))
         w += 1
     html.append('        <div class="kc clip%s%s" id="kc%03d" data-start="%.3f" data-duration="%.3f"'
@@ -258,7 +263,7 @@ for n, c in enumerate(cues):
     else:
         anim.append('      tl.fromTo("#ki%03d", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.12,'
                     ' ease: "power2.out" }, %.3f);' % (n, c["s"]))
-    us = c["units"]
+    us = [] if SUBTITLES else c["units"]
     for k, u in enumerate(us):
         on = max(c["s"], u["s"] - LEAD)
         off = (max(c["s"], us[k + 1]["s"] - LEAD) if k + 1 < len(us) else c["e"]) - 0.01

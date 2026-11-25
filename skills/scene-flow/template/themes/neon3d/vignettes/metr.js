@@ -14,7 +14,7 @@ export function build(kit) {
   const bot = agentBot(kit, { color: PALETTE.accent, eyeColor: PALETTE.good, size: 0.85, seed: 3 });
   bot.group.position.set(-0.55, 0, 0.6);
   scene.add(task.group, score.group, bot.group);
-  const label = kit.type("METR · 2025", { y: 300, start: 0.2, glowColor: PALETTE.accent });
+  const label = kit.type("METR · 2025", { start: 0.2, glowColor: PALETTE.accent });
   const taskAt = kit.beat("task");
   const scoreAt = kit.beat("score");
   function update(t) {

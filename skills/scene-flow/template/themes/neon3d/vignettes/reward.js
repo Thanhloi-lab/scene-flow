@@ -11,7 +11,7 @@ export function build(kit) {
   const bot = agentBot(kit, { color: PALETTE.secondary, eyeColor: PALETTE.highlight, size: 0.85, seed: 9 });
   bot.group.position.set(1.0, 0, 1.0);
   scene.add(core.group, points.object, bot.group);
-  const label = kit.type("REWARD HACKING", { y: 300, start: kit.beat("name"), glowColor: PALETTE.highlight });
+  const label = kit.type("REWARD HACKING", { start: kit.beat("name"), glowColor: PALETTE.highlight });
   const cheatAt = kit.beat("cheat");
   function update(t) {
     kit.dolly(camera, t, { from: [-1.2, 2.5, 9.2], to: [-0.4, 2.3, 10.6], look: [0.2, 0.5, 0], dur: 5.6, curve: "out" });

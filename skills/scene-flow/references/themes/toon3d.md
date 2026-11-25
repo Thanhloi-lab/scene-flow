@@ -144,6 +144,23 @@ KEYS = ["tủ lạnh", "hơi nóng", "dàn lạnh", "ga lạnh", "máy nén", "d
 A multi-word keyword is lit as one unit, like `COMPOUNDS`, and is matched without case or punctuation.
 Replace the sample list for each video.
 
+## 16:9 layout
+
+`new-project.py ... --theme toon3d --format 16x9` copies `themes/toon3d/16x9/layout.css` into `parts/`. `build.py` adds
+it after the theme CSS and sets the canvas and the stage renderer to 1920 x 1080. Read
+[style.md §10](../style.md#10-formats) first.
+
+- The kit reads the frame from `#root` through `assets/toon3d/kit/frame.js` and exposes it as `kit.W` and `kit.H`.
+  Without a page, as in Node tests, it falls back to 1080 x 1920.
+- Cameras keep their vertical FOV and gain width, so a pose built for 9:16 shows more of the scene at the sides.
+  Move the camera closer or narrow the FOV when the subject looks small.
+- `bigText` and `label` centre on `kit.W / 2`. Callout pills sit between y 80 and 860 instead of 362 and 864.
+- Keep subjects and overlays in x 160 to 1760 and y 80 to 900. Subtitles replace the captions: one plain white line
+  on a dark box at y 960 to 1024, with no word lighting.
+- Write overlay positions from `kit.W` and `kit.H`, such as `y: kit.H - 200`, when a vignette must work in both
+  formats.
+- Watermarks sit in the corners and the end card is centred.
+
 ## Look: colors and background
 
 `look.json` in the project root sets every colour. Change the look there. Do not change `theme.css`,

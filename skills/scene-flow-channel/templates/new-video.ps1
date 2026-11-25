@@ -1,10 +1,11 @@
 # Create videos\<yyyy-mm>-<slug>\ with scene-flow, then apply the branding from brand\brand.json.
-# usage: powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice-recording]
+# usage: powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice-recording] [-Format 9x16|16x9]
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^[a-z0-9]+(-[a-z0-9]+)*$')][string]$Slug,
   [Parameter(Mandatory = $true)][string]$Name,
   [Parameter(Mandatory = $true)][ValidateSet('neon3d', 'toon3d', 'cleanui', 'stickman', 'clips')][string]$Theme,
-  [string]$Voice
+  [string]$Voice,
+  [ValidateSet('9x16', '16x9')][string]$Format = '9x16'
 )
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
@@ -29,7 +30,7 @@ try {
   if (-not $skill) { $skill = '__SCENE_FLOW_SKILL__' }
   if (-not (Test-Path (Join-Path $skill 'scripts/new-project.py'))) { throw 'scene-flow skill not found; set SCENE_FLOW_SKILL in ~/.config/scene-flow/.env' }
 
-  $projectArgs = @((Join-Path $skill 'scripts/new-project.py'), $dest, '--name', $Name, '--theme', $Theme)
+  $projectArgs = @((Join-Path $skill 'scripts/new-project.py'), $dest, '--name', $Name, '--theme', $Theme, '--format', $Format)
   if ($Voice) { $projectArgs += @('--voice', $Voice) }
   & python @projectArgs
   if ($LASTEXITCODE -ne 0) { throw "new-project.py failed with exit code $LASTEXITCODE" }

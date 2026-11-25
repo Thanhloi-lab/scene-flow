@@ -3,10 +3,10 @@
 // and the diagonal sun sweep. Styles are in theme.css (.tv-*); every element with text has class tv-text.
 import * as THREE from "three";
 import { clamp01, ease, overshoot, progress, frames } from "./motion.js";
+import { W, H } from "./frame.js";
 
-const W = 1080, H = 1920;
 const MARGIN = 43;               // pills keep 43 px from the frame edge
-const ZONE = [362, 864];         // pills sit between y 362 and 864, clear of the caption band above
+const ZONE = H > W ? [362, 864] : [80, 860];   // pills sit between these y, clear of the caption band above or the subtitles below
 const PILL_H = 120;              // outer height at 62 px text (measured 87 px at 45 px, scaled by 62/45)
 const MAX_W = 994;
 const p = new THREE.Vector3();
@@ -112,11 +112,11 @@ export function createOverlay(layer) {
 
   // Big yellow text (#FCD53E, dark outline 7-10 px), at least 104 px / 800; pops in over 6 frames, cuts out.
   // text may be a function of local time.
-  function bigText({ text, at = 0, hold = 1.5, x = 540, y = 640, size = 104 }) {
+  function bigText({ text, at = 0, hold = 1.5, x = W / 2, y = 640, size = 104 }) {
     return pushText("tv-big tv-text", { text, at, hold, x, y, size, popIn: true });
   }
   // Plain label (ink, 62 px / 800 by default), for numbers and short words; text may be a function of local time.
-  function label({ text, at = 0, hold = 1.5, x = 540, y = 640, size = 62, color = null }) {
+  function label({ text, at = 0, hold = 1.5, x = W / 2, y = 640, size = 62, color = null }) {
     return pushText("tv-label tv-text", { text, at, hold, x, y, size, color, popIn: false });
   }
   function pushText(cls, o) {

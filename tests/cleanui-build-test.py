@@ -15,15 +15,20 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXTURE = None
 FIXTURE_RUN = None
+FIXTURE16 = None
+FIXTURE16_RUN = None
 TMP = None
 
 
 def setUpModule():
-    global FIXTURE, FIXTURE_RUN, TMP
+    global FIXTURE, FIXTURE_RUN, FIXTURE16, FIXTURE16_RUN, TMP
     TMP = tempfile.mkdtemp(prefix="cleanui-build-test-")
     FIXTURE_RUN = subprocess.run(["bash", os.path.join(ROOT, "tests", "theme-fixture.sh"), TMP, "--theme", "cleanui"],
                                  capture_output=True, text=True)
     FIXTURE = os.path.join(TMP, "demo")
+    FIXTURE16_RUN = subprocess.run(["bash", os.path.join(ROOT, "tests", "theme-fixture.sh"), os.path.join(TMP, "16x9"),
+                                    "--theme", "cleanui", "--format", "16x9"], capture_output=True, text=True)
+    FIXTURE16 = os.path.join(TMP, "16x9", "demo")
 
 
 def tearDownModule():
@@ -245,6 +250,35 @@ class CleanuiBuild(unittest.TestCase):
         r = self.run_in(d, "build.py")
         self.assertNotEqual(r.returncode, 0, r.stdout)
         self.assertIn("look.json background.kind", r.stderr)
+
+
+class CleanuiBuild16x9(unittest.TestCase):
+    run_in = CleanuiBuild.run_in
+    edit_cues = CleanuiBuild.edit_cues
+    rejects = CleanuiBuild.rejects
+
+    def project(self):
+        self.assertEqual(FIXTURE16_RUN.returncode, 0,
+                         "theme-fixture.sh --theme cleanui --format 16x9 failed: " + FIXTURE16_RUN.stderr[-400:])
+        d = tempfile.mkdtemp(dir=TMP)
+        shutil.rmtree(d)
+        shutil.copytree(FIXTURE16, d, ignore=shutil.ignore_patterns("snapshots"))
+        return d
+
+    def test_page_is_1920x1080_with_plain_subtitles(self):
+        d = self.project()
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn('data-width="1920" data-height="1080"', page)
+        self.assertIn(open(os.path.join(d, "parts", "layout.css"), encoding="utf-8").read().strip(), page)
+        self.assertIn("var BANDS = [];", page)
+        self.assertIn('class="kin"', page)
+        self.assertNotIn('class="kw"', page)
+        self.assertNotIn("@@", page)
+
+    def test_rejects_band(self):
+        d = self.project()
+        self.edit_cues(d, lambda c: c["scenes"][6].update({"band": "mid"}))
+        self.rejects(d, "remove band")
 
 
 if __name__ == "__main__":

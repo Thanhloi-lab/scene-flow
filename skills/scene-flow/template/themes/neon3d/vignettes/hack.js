@@ -15,7 +15,7 @@ export function build(kit) {
   const curve = new THREE.CatmullRomCurve3(arc);
   const bot = agentBot(kit, { color: PALETTE.secondary, eyeColor: PALETTE.highlight, size: 0.26, seed: 8 });
   scene.add(board.group, solve.object, cheat.object, bot.group);
-  const label = kit.type("SỬA BỘ KIỂM TRA", { y: 300, start: kit.beat("fix"), glowColor: PALETTE.secondary });
+  const label = kit.type("SỬA BỘ KIỂM TRA", { start: kit.beat("fix"), glowColor: PALETTE.secondary });
   const fixAt = kit.beat("fix");
   const answerAt = kit.beat("answer");
   function update(t) {

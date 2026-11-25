@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { rand } from "./motion.js";
 import { surroundings } from "./setting.js";
+import { W, H } from "./frame.js";
 
 const SAVED = globalThis.SF_LOOK || {};
 const DEFAULT_PALETTE = {
@@ -83,7 +84,7 @@ function inkMaterial(width, color) {
   const material = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
   material.onBeforeCompile = shader => {
     shader.uniforms.inkWidth = { value: width };
-    shader.uniforms.inkRes = { value: new THREE.Vector2(1080, 1920) };
+    shader.uniforms.inkRes = { value: new THREE.Vector2(W, H) };
     shader.vertexShader = "uniform float inkWidth;\nuniform vec2 inkRes;\nattribute vec3 inkNormal;\n" + shader.vertexShader.replace(
       "#include <project_vertex>",
       `#include <project_vertex>

@@ -11,7 +11,7 @@ export function build(kit) {
   wall.position.set(0, 0.65, 0.6);
   const bot = agentBot(kit, { color: PALETTE.secondary, eyeColor: PALETTE.highlight, size: 0.7, seed: 20 });
   scene.add(graph.group, wall, bot.group);
-  const label = kit.type("GIẤU Ý ĐỊNH", { y: 300, start: kit.beat("hide"), glowColor: PALETTE.secondary });
+  const label = kit.type("GIẤU Ý ĐỊNH", { start: kit.beat("hide"), glowColor: PALETTE.secondary });
   const hideAt = kit.beat("hide");
   function update(t) {
     kit.dolly(camera, t, { from: [-1.6, 2.5, 11.2], to: [-0.6, 2.3, 10.0], look: [0, 0.4, 0], dur: 6.4 });

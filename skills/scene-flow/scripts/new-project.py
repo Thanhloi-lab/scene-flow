@@ -3,7 +3,10 @@
 # fonts, brand marks) — everything the series uses, in the places the scripts expect.
 #
 # usage:
-#   python "<skill>/scripts/new-project.py" <project-folder> [--name "Video title"] [--voice "<recording>"] --theme neon3d|toon3d|cleanui|stickman|clips
+#   python "<skill>/scripts/new-project.py" <project-folder> [--name "Video title"] [--voice "<recording>"] --theme neon3d|toon3d|cleanui|stickman|clips [--format 9x16|16x9]
+#
+# --format picks the frame: 9x16 (1080x1920, the default) or 16x9 (1920x1080). A 16x9 project also takes the files in
+# template/themes/<theme>/16x9/, which replace the theme's files of the same name; parts/layout.css holds the 16:9 layout.
 #
 # Then, from inside the project folder, follow SKILL.md (voice first): put the script in SCRIPT.md,
 # one sentence per line, and run the alignment chain. Nothing here overwrites an existing file unless
@@ -71,11 +74,19 @@ ap.add_argument("dest")
 ap.add_argument("--name", default=None)
 ap.add_argument("--voice", default=None)
 ap.add_argument("--theme", choices=["neon3d", "toon3d", "cleanui", "stickman", "clips"], required=True)
+ap.add_argument("--format", choices=["9x16", "16x9"], default="9x16")
 ap.add_argument("--force", action="store_true")
 a = ap.parse_args()
 
 THEME_DIR = os.path.join(SKILL, "template", "themes", a.theme)
-clash = sorted(set(os.listdir(THEME_DIR)) & set(os.listdir(os.path.join(SKILL, "template", "parts"))))
+# theme file name -> source; a 16x9 project takes the files in the theme's 16x9/ folder over the same names
+SOURCES = {e: os.path.join(THEME_DIR, e) for e in os.listdir(THEME_DIR) if e != "16x9"}
+if a.format != "9x16":
+    FORMAT_DIR = os.path.join(THEME_DIR, a.format)
+    if not os.path.isdir(FORMAT_DIR):
+        sys.exit("theme %s has no %s layout yet; use --format 9x16 or another theme" % (a.theme, a.format))
+    SOURCES.update({e: os.path.join(FORMAT_DIR, e) for e in os.listdir(FORMAT_DIR)})
+clash = sorted(set(SOURCES) & set(os.listdir(os.path.join(SKILL, "template", "parts"))))
 if clash:
     sys.exit("theme %s collides with template/parts/: %s" % (a.theme, ", ".join(clash)))
 
@@ -83,19 +94,24 @@ dest = os.path.abspath(a.dest)
 os.makedirs(dest, exist_ok=True)
 pid = slug(os.path.basename(dest))
 name = a.name or os.path.basename(dest)
+meta = os.path.join(dest, "meta.json")
+if os.path.exists(meta) and not a.force:
+    old = json.load(io.open(meta, encoding="utf-8"))
+    if old.get("id") != "my-video" and old.get("format", "9x16") != a.format:
+        sys.exit("%s is a %s project; a new format needs a new folder" % (dest, old.get("format", "9x16")))
 
 for entry in os.listdir(os.path.join(SKILL, "template")):
     if entry != "themes":  # the chosen theme goes into parts/ below
         put(os.path.join(SKILL, "template", entry), os.path.join(dest, entry), a.force)
-for entry in os.listdir(THEME_DIR):
+for entry, src in sorted(SOURCES.items()):
     if (a.theme in ("neon3d", "toon3d") and entry in NEON3D_ROOT) or (a.theme in ("cleanui", "stickman", "clips") and entry in CLEANUI_ROOT):
         target = os.path.join(dest, entry)
         # the theme's sample script replaces the shared one, never an author's script
         fresh = entry == "SCRIPT.md" and io.open(target, encoding="utf-8").read() == \
             io.open(os.path.join(SKILL, "template", "SCRIPT.md"), encoding="utf-8").read()
-        put(os.path.join(THEME_DIR, entry), target, a.force or fresh)
+        put(src, target, a.force or fresh)
         continue
-    put(os.path.join(THEME_DIR, entry), os.path.join(dest, "parts", entry), a.force)
+    put(src, os.path.join(dest, "parts", entry), a.force)
 for f in PIPELINE:
     put(os.path.join(SKILL, "scripts", f), os.path.join(dest, "scripts", f), a.force)
 for src, dst in ASSETS + (NEON3D_ASSETS if a.theme == "neon3d" else []) + (CLEANUI_ASSETS if a.theme == "cleanui" else []) \
@@ -106,9 +122,8 @@ for d in ("assets/video/src", "assets/img", "research/shots", "snapshots"):
 pointer = os.path.join(dest, ".skills-dir")
 io.open(pointer, "w", encoding="utf-8", newline="\n").write(os.path.dirname(SKILL) + "\n")
 
-meta = os.path.join(dest, "meta.json")
 if a.force or not os.path.exists(meta) or json.load(io.open(meta, encoding="utf-8")).get("id") == "my-video":
-    json.dump({"id": pid, "name": name, "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "theme": a.theme},
+    json.dump({"id": pid, "name": name, "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "theme": a.theme, "format": a.format},
               io.open(meta, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 pkg = os.path.join(dest, "package.json")
 p = json.load(io.open(pkg, encoding="utf-8"))
@@ -117,7 +132,7 @@ if p.get("name") in (None, "my-video"):
     json.dump(p, io.open(pkg, "w", encoding="utf-8"), indent=2)
     io.open(pkg, "a", encoding="utf-8").write("\n")
 
-print("project: %s  (id %s)" % (dest, pid))
+print("project: %s  (id %s, %s)" % (dest, pid, a.format))
 if a.voice:
     subprocess.run([sys.executable, os.path.join("scripts", "prep-voice.py"), os.path.abspath(a.voice)], cwd=dest, check=True)
 print('''

@@ -2,9 +2,10 @@
 import * as THREE from "three";
 import { PRESETS, canvasTexture } from "./look.js";
 import { clamp01, lerp, pop, progress, viNumber, frames } from "./motion.js";
+import { H } from "./frame.js";
 
-// World units per screen pixel for a point distance units from a camera of vertical fov degrees, at 1920 px tall.
-export const pxToWorld = (px, distance = 8, fov = 40) => px * 2 * distance * Math.tan(fov * Math.PI / 360) / 1920;
+// World units per screen pixel for a point distance units from a camera of vertical fov degrees, at the frame height H.
+export const pxToWorld = (px, distance = 8, fov = 40) => px * 2 * distance * Math.tan(fov * Math.PI / 360) / H;
 
 let haloTexture = null;
 function haloMap() {

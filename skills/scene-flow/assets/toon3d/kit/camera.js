@@ -2,13 +2,14 @@
 // Every function sets the camera from the time passed in only.
 import * as THREE from "three";
 import { clamp01, lerp, flight, FLIGHT_PEAK, progress } from "./motion.js";
+import { W, H } from "./frame.js";
 
 const DEFAULT_FOV = 40;   // the reference's vertical FOV is 35-45 degrees
 const v = new THREE.Vector3();
 
-// A portrait camera (1080 x 1920) set to pose.
+// A camera for the frame, 1080 x 1920 or 1920 x 1080, set to pose.
 export function makeCamera(pose = {}) {
-  const camera = new THREE.PerspectiveCamera(pose.fov || DEFAULT_FOV, 1080 / 1920, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(pose.fov || DEFAULT_FOV, W / H, 0.1, 200);
   if (pose.pos) setPose(camera, pose);
   return camera;
 }

@@ -1,0 +1,20 @@
+      /* 16:9 layout, 1920 x 1080: overrides theme.css. The kit reads the frame from #root (assets/toon3d/kit/frame.js),
+         so cameras have a 16:9 aspect, bigText and label centre on x 960, and callout pills sit in y 80 to 860. Keep
+         overlays and subjects in x 160 to 1760, y 80 to 900, clear of the subtitle line at y 960 to 1024. */
+      html, body { width:1920px; height:1080px; }
+      #root { width:1920px; height:1080px; }
+      #toon3d-canvas { width:1920px; height:1080px; }
+
+      /* subtitles (karaoke.py, format 16x9): one line of white text on a dark box at the bottom, no word lighting */
+      .kc { left:160px; right:160px; top:auto; bottom:56px; height:auto; line-height:1.3; }
+      .kin { display:inline-block; padding:6px 20px; border-radius:10px; background:rgba(0,0,0,0.72); color:#FFFFFF;
+             font-size:44px; font-weight:600; line-height:1.3; -webkit-text-stroke:0; }
+
+      /* watermarks in the corners; the landscape frame has no platform buttons to clear */
+      #watermark-top { top:40px; left:48px; }
+      #watermark-bottom { right:48px; bottom:40px; }
+
+      /* end card */
+      #ec-logo { top:240px; left:840px; }
+      #ec-brand { top:530px; left:160px; width:1600px; }
+      #ec-slogan { top:640px; left:160px; width:1600px; }

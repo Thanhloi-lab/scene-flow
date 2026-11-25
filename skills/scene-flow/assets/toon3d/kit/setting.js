@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { PALETTE, toon, ink, paperTexture, windowMaterial, skyMaterial, lightRig } from "./look.js";
 import { rand } from "./motion.js";
+import { W, H } from "./frame.js";
 
 // Colours sampled from the reference frames (median of a small patch, 1080 x 1920): road and pavement t=27 s and
 // t=0.6 s, parapet cap and door t=0.6 s, yellow house wall t=0.6 s, trunk t=0.6 s, sky top t=27 s and t=123.5 s.
@@ -227,9 +228,9 @@ export function passSurface() {
   const rig = lightRig({ shadow: 1.2, direction: [5, 8, 6] });
   scene.add(rig.group);
   scene.userData.toonRig = rig;
-  const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.05, 20);
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 20);
   camera.position.z = 1;
-  const half = Math.tan(20 * Math.PI / 180) * 1080 / 1920;   // half width of the frame at distance 1
+  const half = Math.tan(20 * Math.PI / 180) * W / H;   // half width of the frame at distance 1
   const speed = 0.26;                                          // slab travel per unit of s, at distance 1
   const width = 2 * half + 2 * speed;
   const depth = 0.35;

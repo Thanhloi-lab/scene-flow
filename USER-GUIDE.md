@@ -111,6 +111,8 @@ Kịch bản:
 
 There is no default theme. Before creating each project, Claude asks which theme to use and suggests the previous project's theme. To answer up front, include `--theme neon3d`, `--theme toon3d`, `--theme cleanui`, `--theme stickman`, or `--theme clips` in your prompt.
 
+Claude also asks for the format: 9:16 for TikTok, Reels, and YouTube Shorts, or 16:9 for a regular YouTube video of 5 to 15 minutes or longer. 16:9 works with every theme. A 16:9 video gets plain subtitles at the bottom instead of word-by-word captions. Each project keeps one format.
+
 The neon3d theme shows short neon 3D scenes with one idea each. Each scene starts on a spoken word you choose and moves to the next with a cut, a camera dive, or a short flash. The project has a `vignettes.json` file and one code file per scene in `vignettes/`. The starter project explains AI reward hacking. See [the neon3d theme guide](skills/scene-flow/references/themes/neon3d.md).
 
 The toon3d theme shows one cartoon 3D world with ink outlines on a light background. The camera flies between setups in that world, changes the time of day, or cuts. Callout labels point at objects, and the caption keywords turn red. The project has a `vignettes.json` file and one code file per scene in `vignettes/`. The starter project explains how a fridge moves heat. See [the toon3d theme guide](skills/scene-flow/references/themes/toon3d.md).
@@ -168,7 +170,7 @@ A 3D look such as `neon3d` sets color, light, camera, and motion. It has no buil
 
 ## 5. Exporting Video
 
-When the preview looks right, enter **"render video"**. Claude renders a 1080x1920 MP4 file to the project's `renders/` directory.
+When the preview looks right, enter **"render video"**. Claude renders a 1080x1920 MP4 file, or 1920x1080 for a 16:9 project, to the project's `renders/` directory.
 
 ## 6. Publishing with Postiz
 

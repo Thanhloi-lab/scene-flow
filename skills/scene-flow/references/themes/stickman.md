@@ -4,7 +4,8 @@ Stickman is a flat 2D look for everyday explainers. A plain warm page carries on
 a few props: a phone, a cup, a hand, a pair of eyes, and a book. Every drawing is SVG made in code by the kit,
 so there is no image file and no WebGL. Text on screen is the caption only.
 Captions sit in the top band, or in the mid band on the scenes that set it. Spoken words turn ink and stay ink,
-unread words are grey. Select it with `--theme stickman` when creating a project. The theme is 9:16 only.
+unread words are grey. Select it with `--theme stickman` when creating a project. Add `--format 16x9` for a
+16:9 video; see "16:9 layout".
 
 The drawings are ported from the B5 character explainer of kaomei/stickman-video-director, under the MIT License.
 The license travels with the kit as `assets/stickman/LICENSE`.
@@ -27,6 +28,20 @@ Stickman reads `cues.json` with the same code and rules as cleanui: scenes with 
 `sfx` rows naming a beat and one of `pop`, `laser`, `click`. Read the `cues.json` structure section of
 [cleanui.md](cleanui.md) for the full table and the errors `build.py` raises. Like cleanui, stickman plays a
 swoosh only on hard cuts.
+
+## 16:9 layout
+
+`new-project.py ... --theme stickman --format 16x9` copies `themes/stickman/16x9/` over the theme: `layout.css`,
+which `build.py` adds after the theme CSS, and a 16:9 `scenes.part` with the sample drawings placed for the
+wide frame. Read [style.md §10](../style.md#10-formats) first. In 16:9, these rules replace the caption bands:
+
+- The frame is 1920 x 1080. Keep drawings in x 160 to 1760 and y 80 to 900, centred on x = 960. A hand or arm
+  may enter from the frame edge.
+- Subtitles: one plain line of white text, 44 px, on a dark box with its bottom 56 px above the frame edge, so
+  about y 960 to 1024. There is no word lighting. Scenes take no `band`; `build.py` rejects one.
+- A desk line spans the full 1920 px width.
+- Keep each slot at its drawing's aspect ratio, as in 9:16. Scale a drawing so it fits the 820 px of height.
+- The end card is centred: logo at top 240, brand at top 530, slogan at top 640.
 
 ## Drawings and scene markup
 

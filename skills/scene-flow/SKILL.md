@@ -1,8 +1,8 @@
 ---
 name: scene-flow
 description: >-
-  Build a vertical narrated short (TikTok, Reels, Shorts; 1080x1920) in HyperFrames from a script
-  and a voiceover, with picture and voice in sync to the syllable. The voice can be the author's
+  Build a narrated video in HyperFrames, a vertical short (TikTok, Reels, Shorts; 1080x1920) or a
+  YouTube long-form video (16:9; 1920x1080), from a script and a voiceover, with picture and voice in sync to the syllable. The voice can be the author's
   recording, a TTS API, or VieNeu-TTS on a local GPU or a Colab server. Themes: neon3d, toon3d, cleanui, stickman, clips;
   the author picks one for every project. Ships the project template, pipeline, house sound set, and assets. Use it for ANY
   narrated short: when the author sends a script to make into a video, says "làm video",
@@ -77,7 +77,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
 
 ## Order of work
 
-1. **Read the author style, then ask for the theme.** Read `AGENTS.md` in the folder that holds the author's projects, or the nearest `AGENTS.md` above the project, such as a channel folder from the `scene-flow-channel` skill. If it is missing, ask the author whether to create it from [author/AGENTS.template.md](author/AGENTS.template.md); see [Recording feedback](#recording-feedback). There is no default theme. Before creating any project, ask which of neon3d, toon3d, cleanui, stickman, or clips to use, and mark the latest project's theme as the suggestion when there is one. Never pick a theme the author has not named. Carry the latest project's other style choices forward.
+1. **Read the author style, then ask for the theme.** Read `AGENTS.md` in the folder that holds the author's projects, or the nearest `AGENTS.md` above the project, such as a channel folder from the `scene-flow-channel` skill. If it is missing, ask the author whether to create it from [author/AGENTS.template.md](author/AGENTS.template.md); see [Recording feedback](#recording-feedback). There is no default theme. Before creating any project, ask which of neon3d, toon3d, cleanui, stickman, or clips to use, and mark the latest project's theme as the suggestion when there is one. Never pick a theme the author has not named. Ask for the format in the same message: `9x16` for TikTok, Reels, and Shorts, or `16x9` for YouTube long-form; mark the latest project's `format` in `meta.json` as the suggestion. `16x9` exists for every theme; read [style.md §10](references/style.md#10-formats). Carry the latest project's other style choices forward.
 2. **Get the script.** `SCRIPT.md` holds one sentence per plain line, exactly as spoken. `plan-beats.py` skips lines starting with `#`, `-`, `>`, or `|`, so a markdown table yields zero sentences. Three optional marks, read by `scripts/scriptmd.py`, never reach alignment or captions: a leading `[tense]`, `[normal]`, or `[calm]` sets the delivery, which `tts.py` sends to ElevenLabs and Vibi on `eleven_v3` as an audio tag; a `[pause:0.6s]` line sets the silence after the sentence above it; and `- term -> spelling` lines respell English terms for VieNeu-TTS only.
 
    The author may bring a script written anywhere, such as ChatGPT, in any shape: a scene table, labelled prose, or paragraphs. Normalize it into `SCRIPT.md` before step 3:
@@ -90,9 +90,9 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
 3. **Get the voice.** If there is no recording yet, see [Voice sources](#voice-sources).
 4. **Start the project.**
    ```bash
-   python "<skill>/scripts/new-project.py" "<folder>" --name "Tên video" --voice "<recording>" --theme <theme>
+   python "<skill>/scripts/new-project.py" "<folder>" --name "Tên video" --voice "<recording>" --theme <theme> --format <format>
    ```
-   `--theme` is required and takes the author's answer from step 1. Each theme gets only its own assets, plus `vignettes.json` and `vignettes/`. The voice is leveled to -21.0 LUFS by plain gain (`prep-voice.py`).
+   `--theme` is required and takes the author's answer from step 1. `--format` is `9x16` by default; `16x9` copies the theme's `16x9/` layout over the theme files and is written to `meta.json`. Each project keeps one format. Each theme gets only its own assets, plus `vignettes.json` and `vignettes/`. The voice is leveled to -21.0 LUFS by plain gain (`prep-voice.py`).
 5. **Align.**
    ```bash
    python scripts/asr.py small          # -> asr-words.json; add --local for local speech
@@ -166,7 +166,7 @@ Details in [scripts/README.md](scripts/README.md) and [audio-mix.md](references/
 
 ## Stickman videos
 
-When the author asks for a stickman video, such as "video người que" or "stickman", suggest the `stickman` theme in step 1 and follow the order of work as for any theme. The theme draws a stick figure, a dog, and everyday props in code on a plain page, in 9:16 only. Read [stickman.md](references/themes/stickman.md) before composing scenes. If the author wants the scenes made by a video model instead, suggest the `clips` theme and write each prompt from a pack in [stickman-styles/](references/stickman-styles/). Read [clips.md](references/themes/clips.md) first. Ask the author before every call to a video generation tool, because it sends the prompt to an outside service.
+When the author asks for a stickman video, such as "video người que" or "stickman", suggest the `stickman` theme in step 1 and follow the order of work as for any theme. The theme draws a stick figure, a dog, and everyday props in code on a plain page, in 9:16 or 16:9. Read [stickman.md](references/themes/stickman.md) before composing scenes. If the author wants the scenes made by a video model instead, suggest the `clips` theme and write each prompt from a pack in [stickman-styles/](references/stickman-styles/). Read [clips.md](references/themes/clips.md) first. Ask the author before every call to a video generation tool, because it sends the prompt to an outside service.
 
 Stickman videos made from AI-generated video clips are not supported yet. Tell the author so; do not route them elsewhere.
 

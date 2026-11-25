@@ -39,8 +39,8 @@ type, bookends, sound set and scripts.
 
 **Always ask the author which theme to use before creating a project.** There is no default
 theme. List neon3d, toon3d, cleanui, stickman, and clips, and mark the latest project's theme as the
-suggestion when there is one. Never pick a theme the author has not named. Then read the
-selected guide in [themes/](themes/).
+suggestion when there is one. Never pick a theme the author has not named. Ask for the format at
+the same time; see [§10](#10-formats). Then read the selected guide in [themes/](themes/).
 
 ---
 
@@ -347,3 +347,39 @@ question. It never asks for a comment keyword or a follow; the template has no C
 `-` lines, give the format, the core promise, and one `- Câu a-b: <beat>, <purpose>` line per
 beat, with the payoff sentence marked. `scriptmd.py` skips these lines. Never put `->` in them, because a `-` line with
 `->` is a respelling. The storyboard reads this section; tone marks set delivery only.
+
+---
+
+## 10. Formats
+
+Each project has one format. `new-project.py --format` sets it once and writes it to `meta.json` as
+`"format"`. To change the format, start a new project.
+
+| Format | Frame | For | Themes |
+|---|---|---|---|
+| `9x16` | 1080 x 1920 | TikTok, Reels, YouTube Shorts | all |
+| `16x9` | 1920 x 1080 | YouTube long-form, 5 to 15 minutes or longer | every theme |
+
+The rest of this file was written for 9:16. The rules below override it for 16:9.
+
+**Safe zone.** Keep the subject and all text in x 160 to 1760 and y 80 to 900. The subtitle line
+sits at y 960 to 1024.
+
+**Subtitles, not karaoke.** `karaoke.py` reads the format from `meta.json`. In 16:9 it writes one
+plain line of white text on a dark box at the bottom, at most 56 characters, with no word lighting.
+Scenes take no caption `band`; `build.py` rejects one.
+
+**Chapters.** Split a long script into chapters. Start each chapter with a `#` heading line in
+`SCRIPT.md`; `scriptmd.py` and `plan-beats.py` skip it, so it never reaches the voice. Open each
+chapter on screen with a chapter card, as in the cleanui sample scenes `ch1` and `ch2`.
+
+**Pacing.** The hook rule in §9 still holds. A 16:9 scene may hold for up to about 10 seconds when a
+screen, chart, or clip carries the explanation, but something on screen still changes at least every
+5 seconds.
+
+**Music bed.** `bgm-little-things.mp3` lasts 124 seconds. For a longer film, set `LOOP_BED = True` in
+the project's `scripts/add-sfx.py`.
+
+**YouTube chapters.** The `caption-writer` agent writes the chapter list for the description. Third-party
+guides read on 2026-11-25 give these rules; YouTube Help was not checked: the first timestamp is
+`00:00`, there are at least three chapters, each lasts 10 seconds or longer, and the times ascend.

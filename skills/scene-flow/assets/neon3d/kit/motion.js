@@ -1,6 +1,7 @@
 // Motion helpers. Every helper is a pure function of the time it is given; none keeps state between frames.
 import * as THREE from "three";
 import { glow, PALETTE } from "./look.js";
+import { W, H } from "./frame.js";
 
 export const clamp01 = x => Math.min(1, Math.max(0, Number.isFinite(x) ? x : 0));
 export const lerp = (a, b, x) => a + (b - a) * x;
@@ -101,7 +102,7 @@ export function trail(points, { color = PALETTE.accent, radius = 0.05, length = 
 }
 
 // Typewriter text on the vignette's DOM layer. Returns update(t); the text types from `start` at `cps` characters per second.
-export function type(layer, text, { x = 540, y = 300, size = 58, color = PALETTE.ink, glowColor = PALETTE.primary, start = 0, cps = 18, caret = true } = {}) {
+export function type(layer, text, { x = W / 2, y = H * 5 / 32, size = 58, color = PALETTE.ink, glowColor = PALETTE.primary, start = 0, cps = 18, caret = true } = {}) {
   const el = document.createElement("div");
   el.className = "nv-text";
   el.style.left = x + "px";

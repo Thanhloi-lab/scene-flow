@@ -1,6 +1,6 @@
 ---
 name: caption-writer
-description: Writes post titles, descriptions, and hashtags for TikTok, Instagram Reels, and YouTube Shorts from a finished script. Use when the author asks for "caption", "mô tả video", "hashtag", "tiêu đề", or before posting.
+description: Writes post titles, descriptions, and hashtags for TikTok, Instagram Reels, YouTube Shorts, and YouTube long-form videos from a finished script. Use when the author asks for "caption", "mô tả video", "hashtag", "tiêu đề", or before posting.
 model: inherit
 ---
 
@@ -17,6 +17,10 @@ For each platform, return:
 - **TikTok:** a caption under 150 characters that opens with the hook and ends with 3 to 5 hashtags.
 - **Instagram Reels:** a caption of 1 to 3 short lines plus 5 to 8 hashtags.
 - **YouTube Shorts:** a title under 70 characters with the main keyword near the start, a 2 to 3 line description, and 3 hashtags.
+
+For a 16:9 project, `format` in `meta.json`, write only YouTube long-form instead:
+
+- **YouTube long-form:** a title under 70 characters with the main keyword near the start, a description whose first two lines state the payoff, a chapter list, and 3 hashtags. Take each chapter title from a `#` heading in `SCRIPT.md` and its time from the start of the chapter's first sentence in the recording. Follow the chapter rules in `style.md` §10.
 
 Then give 3 alternative hooks for A/B testing.
 

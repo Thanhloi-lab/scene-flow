@@ -32,6 +32,7 @@
 //   card({ title, body, at, hold, anchor, x, y, width }), bigText({ text, at, hold, x, y, size = 104 }),
 //   label({ text, at, hold, x, y, size = 62, color }), mark({ kind: "x" | "check", anchor, at, hold, size }),
 //   sweep({ at, dur = 24 f }), screenOf(anchor, camera). anchor: Object3D or [x, y, z].
+// Frame: W, H, the frame size in pixels, 1080 x 1920 or 1920 x 1080 in a 16x9 project; overlay x and y use it.
 // Other: beat(name) -> seconds from the vignette start to a beat in vignettes.json; loadGlb, cloneGlb, clipPose, validateClip.
 import * as THREE from "three";
 import { LOOK, PALETTE, PRESETS, toon, ink, windowMaterial, paperTexture, stage, lightRig, canvasTexture, applyLight } from "./look.js";
@@ -41,6 +42,7 @@ import { beads, popIn, popSeq, counter, pxToWorld, timeOfDay } from "./fx.js";
 import { createOverlay, screenOf } from "./overlay.js";
 import { loadGlb, validateClip, cloneGlb, clipPose } from "./glb.js";
 import { surroundings, SETTING, passSurface, PASS_EDGE } from "./setting.js";
+import { W, H } from "./frame.js";
 
 // for the stage (template stage.part)
 export { applyLight, timeOfDay, PRESETS, flight, FLIGHT_PEAK, ease, passSurface, PASS_EDGE };
@@ -52,7 +54,7 @@ export function createKit({ id, beats = {}, layer }) {
   const group = new THREE.Group();
   group.name = "toon3d-vignette-" + id;
   const kit = {
-    THREE, LOOK, PALETTE, PRESETS, id, layer, group,
+    THREE, LOOK, PALETTE, PRESETS, id, layer, group, W, H,
     toon, ink, windowMaterial, paperTexture, stage, lightRig, canvasTexture, surroundings, SETTING,
     clamp01, lerp, ease, flight, overshoot, progress, frames, pop, hash, rand, viNumber,
     camera: makeCamera, setPose, blendPose, fly, drift, crane, push, orbit,

@@ -1,0 +1,15 @@
+      /* 16:9 layout, 1920 x 1080: overrides theme.css. Drawings sit in x 160 to 1760, y 80 to 900; the subtitle
+         line sits at the bottom, y 960 to 1024. scenes.part in this folder places the sample drawings for this frame. */
+      html, body { width:1920px; height:1080px; }
+      #root { width:1920px; height:1080px; }
+      .desk { width:1920px; }
+
+      /* subtitles (karaoke.py, format 16x9): one line of white text on a dark box at the bottom, no word lighting */
+      .kc { left:160px; right:160px; top:auto; bottom:56px; height:auto; line-height:1.3; }
+      .kin { display:inline-block; padding:6px 20px; border-radius:10px; background:rgba(0,0,0,0.72); color:#FFFFFF;
+             font-size:44px; font-weight:600; line-height:1.3; }
+
+      /* end card */
+      #ec-logo { top:240px; left:840px; }
+      #ec-brand { top:530px; left:160px; width:1600px; }
+      #ec-slogan { top:640px; left:160px; width:1600px; }
