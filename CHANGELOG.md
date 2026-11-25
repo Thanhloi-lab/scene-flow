@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.5](https://github.com/sitien173/scene-flow/compare/v0.7.4...v0.7.5) (2026-11-25)
+
+
+### Features
+
+* **cleanui:** media cards for talking heads and footage ([#38](https://github.com/sitien173/scene-flow/issues/38)) ([3cd9bc0](https://github.com/sitien173/scene-flow/commit/3cd9bc0748160d7ee83fb6fb7bbef5100b8b39d7))
+
 ## [0.7.4](https://github.com/sitien173/scene-flow/compare/v0.7.3...v0.7.4) (2026-11-24)
 
 
