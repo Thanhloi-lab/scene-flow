@@ -1,7 +1,7 @@
 ---
 name: scene-flow-channel
 description: >-
-  Set up a folder for a TikTok, Reels, or Shorts channel that holds many scene-flow videos: the
+  Set up a folder for a TikTok, Reels, Shorts, or YouTube channel that holds many scene-flow videos: the
   channel's AGENTS.md style file, brand logos, a new-video script that creates each video with the
   channel branding, and videos/ and publish/ folders. Also suggests channel ideas: niche, audience,
   look, voice, and first topics. Use it when the author wants to start or organize a channel, says

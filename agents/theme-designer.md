@@ -49,7 +49,7 @@ Mark every value as measured or estimated. When a package was used, name its pat
 | Hiệu ứng | the named effect patterns from SHOTS.md |
 | Âm nhạc | genre, tempo in BPM, mood, energy curve, level under the voice in LUFS |
 | Âm thanh và SFX | each SFX type, when it fires, and its level |
-| Phụ đề và chú thích | caption and callout measurements from SHOTS.md, sized at 1080x1920 |
+| Phụ đề và chú thích | caption and callout measurements from SHOTS.md, sized at 1080x1920, and where each callout and overlay sits in the 1920x1080 frame |
 | Typography | the reference fonts, or the closest fonts with a license that allows bundling |
 | Base theme | the existing theme to fork and why |
 | Nguồn âm thanh | per sound: the reference stem when the stated rights cover redistribution, otherwise the closest house, Freesound, or `media-use` match |
@@ -63,17 +63,18 @@ Phase 1 is done when every cut in the reference has a row in SHOTS.md. Return a 
 Run this phase only when the prompt says the spec is approved. Fork the base theme and follow the integration pattern of commit `9ff88d3`, which added `neon3d`:
 
 - `skills/scene-flow/template/themes/<name>/`: `fontfaces.txt`, `scenes.part`, `stage.part`, `theme.css`, `timeline.js`, plus a sample `SCRIPT.md` and data files if the base theme has them.
-- `skills/scene-flow/assets/<name>/` for kit code, fonts, and sounds. The kit implements every reusable transition, camera move, caption behavior, callout behavior, and effect pattern in SHOTS.md as a parameterised function of time with the measured timing and easing, plus `glb.js` copied from an existing 3D kit. The kit holds no characters or objects.
+- `skills/scene-flow/template/themes/<name>/16x9/`: `layout.css` for the 1920 x 1080 frame, built on the base theme's `16x9/layout.css` and the 16:9 rules in `style.md` §10: plain subtitles at the bottom instead of the reference caption style, corner watermarks, a centred end card, and content in x 160 to 1760, y 80 to 900. Add 16:9 versions of `scenes.part` or `cues.json` when the sample's positions do not fit the wide frame. Every theme supports both formats.
+- `skills/scene-flow/assets/<name>/` for kit code, fonts, and sounds. The kit implements every reusable transition, camera move, caption behavior, callout behavior, and effect pattern in SHOTS.md as a parameterised function of time with the measured timing and easing, plus `glb.js` and `frame.js` copied from an existing 3D kit. The kit reads the frame size from `frame.js`, never a hard-coded 1080 or 1920. The kit holds no characters or objects.
 - The sample project is a short demo of about 25 to 40 seconds that uses every kit pattern at least once, with an original script as the sample `SCRIPT.md`. Do not reuse the reference wording. Its models live in the template's `vignettes/<model-name>/`, following the "Models" section of the theme guides.
 - `skills/scene-flow/references/themes/<name>.md`: identity, captions, seams, markup catalogue, sound map, and checks, in the shape of the existing guides.
 - `skills/scene-flow/scripts/new-project.py`: add the name to `--theme` choices and its asset list.
 - `scripts/build.py` and `scripts/karaoke.py` only if the theme needs new build or caption behavior.
 - Docs: `skills/scene-flow/SKILL.md`, `README.md`, `USER-GUIDE.md`, `skills/scene-flow/scripts/README.md`.
-- Tests and CI: `tests/theme-fixture.sh` voice length for the theme, a theme test if it has build rules, `.github/workflows/ci.yml`, and the theme option in `.github/ISSUE_TEMPLATE/bug_report.yml`.
+- Tests and CI: `tests/theme-fixture.sh` voice length for the theme, a theme test if it has build rules, a 16x9 build test class like the ones in the existing theme tests, `.github/workflows/ci.yml`, and the theme option in `.github/ISSUE_TEMPLATE/bug_report.yml`.
 
 **Reference audio.** When the stated rights cover redistribution, separate the music bed and each SFX from the narration with a source-separation tool already installed, trim each SFX to its event, match the house gains, and record each file in `skills/scene-flow/assets/SOURCES.md` with the reference as source and the author's rights statement as basis. Ship only stems with no audible narration. Without redistribution rights, use the substitutes named in SPEC.md.
 
-**Verify by comparison.** Render the sample. Capture demo frames through the HyperFrames timeline or snapshot tool, so captions and callouts appear. Build `compare.png` that pairs, for each kit pattern, a reference frame showing it with the demo frame using it, including frames in the middle of transitions. Iterate until each pattern matches the reference in its measured parameters: transition type and duration within 2 frames, camera elevation and field of view, outline width, palette, caption and callout style, and effect size and visibility. Check every frame for overlay elements clipped by the frame edge and for captions overlapping callouts. Confirm the existing theme fixture hashes are unchanged and run the checks in the repository `AGENTS.md`.
+**Verify by comparison.** Render the sample. Capture demo frames through the HyperFrames timeline or snapshot tool, so captions and callouts appear. Build `compare.png` that pairs, for each kit pattern, a reference frame showing it with the demo frame using it, including frames in the middle of transitions. Iterate until each pattern matches the reference in its measured parameters: transition type and duration within 2 frames, camera elevation and field of view, outline width, palette, caption and callout style, and effect size and visibility. Check every frame for overlay elements clipped by the frame edge and for captions overlapping callouts. Build and snapshot the sample with `--format 16x9` too, and check those frames the same way, with the subtitles clear of the content. Confirm the existing theme fixture hashes are unchanged and run the checks in the repository `AGENTS.md`.
 
 Phase 2 is done when every reusable pattern matches or has a listed mismatch with its reason.
 

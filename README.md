@@ -1,11 +1,11 @@
-# scene-flow: làm video dọc có lời đọc cùng Claude
+# scene-flow: làm video có lời đọc cùng Claude
 
 [![CI](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 [English](README.EN.md)
 
-scene-flow biến một kịch bản và một file giọng đọc thành video 9:16 cho TikTok, Reels và YouTube Shorts. Hình ảnh, phụ đề và hiệu ứng âm thanh chạy khớp theo từng từ trong giọng đọc. Bạn mô tả video bằng lời bình thường, xem thử trên trình duyệt, rồi yêu cầu sửa cho tới khi ưng ý. Claude chỉ xuất file MP4 khi bạn yêu cầu.
+scene-flow biến một kịch bản và một file giọng đọc thành video 9:16 cho TikTok, Reels và YouTube Shorts, hoặc video 16:9 cho YouTube. Hình ảnh, phụ đề và hiệu ứng âm thanh chạy khớp theo từng từ trong giọng đọc. Bạn mô tả video bằng lời bình thường, xem thử trên trình duyệt, rồi yêu cầu sửa cho tới khi ưng ý. Claude chỉ xuất file MP4 khi bạn yêu cầu.
 
 ## Nên chuẩn bị trước cho kênh
 
@@ -235,6 +235,48 @@ Phong cách chỉ quyết định màu, ánh sáng, góc máy và chuyển độ
 - Nói "gửi lên Postiz" để tạo bản nháp. Claude chỉ đăng ngay hoặc hẹn giờ khi bạn yêu cầu rõ.
 
 [Hướng dẫn sử dụng](USER-GUIDE.md) giải thích chi tiết từng bước: các cách có giọng đọc, góp ý, đăng bài và xử lý sự cố. Hướng dẫn hiện chỉ có bản tiếng Anh.
+
+### Prompt mẫu trọn gói
+
+Muốn Claude làm cả quy trình trong một lần thì ghi đủ yêu cầu ngay từ đầu. Claude vẫn dừng ở từng bước để bạn duyệt, và hỏi lại những gì prompt còn thiếu, ví dụ phong cách hoặc giọng đọc.
+
+**Video TikTok từ kịch bản có sẵn, khung 9:16**
+
+```text
+Tạo video tiktok dựa theo kịch bản sau:
+<dán kịch bản ở bất kỳ dạng nào: transcript, mỗi câu một dòng, hoặc một đoạn liền>
+Yêu cầu:
+1. Phải có logo của các công cụ xuất hiện trong video nếu có.
+2. Sử dụng hình ảnh thực tế tham khảo trên internet. Dùng công cụ tạo hình ảnh hoặc video nếu cần thiết.
+3. Hạn chế chữ, dùng video và hình ảnh để giải thích.
+4. Định dạng video 9:16.
+```
+
+Khi dùng hình ảnh lấy từ internet, ghi credit tác giả ngay trên hình, hoặc đưa ảnh vào dưới dạng snapshot của trang nguồn để người xem thấy nguồn. Ưu tiên ảnh có giấy phép cho phép dùng lại, vì ghi credit không thay cho quyền sử dụng.
+
+**Video YouTube dài, khung 16:9**
+
+```text
+Làm video YouTube khoảng 10 phút về <chủ đề>, định dạng 16:9, phong cách cleanui.
+Chia kịch bản thành 4 đến 5 chương, mỗi chương mở bằng một tiêu đề.
+Nguồn: <link>. Dùng giọng AI miễn phí.
+```
+
+**Video với giọng tự thu**
+
+```text
+Tạo video stickman 9:16 từ kịch bản sau:
+<dán kịch bản>
+File giọng đọc: recordings/voice.wav
+Giữ hình đơn giản, mỗi câu một hành động của nhân vật.
+```
+
+**Bắt đầu từ một ý tưởng**
+
+```text
+Tôi muốn làm video 60 giây về <ý tưởng>, người xem là <đối tượng>.
+Tìm góc kể hay nhất, viết kịch bản, kiểm chứng thông tin, rồi dựng video neon3d 9:16 với giọng Vibi.
+```
 
 ## Lệnh
 

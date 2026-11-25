@@ -5,8 +5,8 @@ Guide for coding agents that change this repository. To make a video with the pl
 
 ## What this is
 
-scene-flow is an Agent Skills plugin for Claude Code, Codex, Pi, and agy. It builds a 9:16
-narrated short in HyperFrames from a script and a voiceover, with picture and voice aligned per
+scene-flow is an Agent Skills plugin for Claude Code, Codex, Pi, and agy. It builds a narrated
+video in HyperFrames, a 9:16 short or a 16:9 YouTube video, from a script and a voiceover, with picture and voice aligned per
 syllable. The skill in `skills/scene-flow/` is the product. Everything else packages, documents,
 or tests it.
 

@@ -7,11 +7,11 @@
     {
       "name": "scene-flow",
       "source": "./",
-      "description": "Build a vertical narrated short in HyperFrames from a script and a voiceover, with picture and voice in sync.",
+      "description": "Build a narrated video in HyperFrames from a script and a voiceover, a 9:16 short or a 16:9 YouTube video, with picture and voice in sync.",
       "version": "0.7.10",
       "repository": "https://github.com/sitien173/scene-flow",
       "license": "Apache-2.0"
     }
   ],
-  "description": "Scene-flow vertical narrated short skill for HyperFrames, with bundled dependency skills."
+  "description": "Scene-flow narrated video skill for HyperFrames, 9:16 shorts and 16:9 YouTube videos, with bundled dependency skills."
 }

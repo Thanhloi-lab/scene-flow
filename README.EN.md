@@ -1,11 +1,11 @@
-# scene-flow: narrated vertical videos with Claude
+# scene-flow: narrated videos with Claude
 
 [![CI](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 [Tiếng Việt](README.md)
 
-scene-flow turns a script and a voice recording into a 9:16 video for TikTok, Reels, and YouTube Shorts. Pictures, captions, and sound effects follow the voice word by word. You describe the video in plain language, review it in your browser, and ask for changes until you are happy. Claude exports the MP4 only when you ask.
+scene-flow turns a script and a voice recording into a 9:16 video for TikTok, Reels, and YouTube Shorts, or a 16:9 video for YouTube. Pictures, captions, and sound effects follow the voice word by word. You describe the video in plain language, review it in your browser, and ask for changes until you are happy. Claude exports the MP4 only when you ask.
 
 ## Prepare your channel first
 
@@ -270,6 +270,48 @@ A look sets only color, light, camera, and motion. 3D characters and objects com
 - Say "send it to Postiz" to create a draft. Claude posts immediately or schedules only when you ask for it explicitly.
 
 The [user guide](USER-GUIDE.md) covers each step in detail, including voice options, feedback, publishing, and troubleshooting.
+
+### Full prompt examples
+
+To have Claude run the whole pipeline from one message, state every requirement up front. Claude still stops at each step for your approval, and asks for anything the prompt leaves out, such as the look or the voice.
+
+**TikTok video from an existing script, 9:16**
+
+```text
+Make a TikTok video from this script:
+<paste the script in any form: a transcript, one sentence per line, or one paragraph>
+Requirements:
+1. Show the logo of every tool the video mentions.
+2. Use real reference images from the internet. Use image or video generation tools when needed.
+3. Keep on-screen text short; explain with footage and pictures.
+4. Use the 9:16 format.
+```
+
+When you use images from the internet, credit the author on screen, or show the image as a snapshot of its source page so viewers see where it came from. Prefer images whose license allows reuse, because a credit does not replace permission.
+
+**Long YouTube video, 16:9**
+
+```text
+Make a YouTube video of about 10 minutes about <topic>, 16:9, cleanui look.
+Split the script into 4 or 5 chapters, each opened by a heading.
+Source: <link>. Use the free AI voice.
+```
+
+**Video with your own recording**
+
+```text
+Make a 9:16 stickman video from this script:
+<paste the script>
+Voice file: recordings/voice.wav
+Keep the pictures simple, one character action per sentence.
+```
+
+**Start from an idea**
+
+```text
+I want a 60-second video about <idea> for <audience>.
+Find the strongest angle, write the script, fact-check it, then build a 9:16 neon3d video with the Vibi voice.
+```
 
 ## Commands
 
