@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Tests for the cleanui branch of skills/scene-flow/scripts/build.py and add-sfx.py. One fixture project is
 # built with tests/theme-fixture.sh; each case copies it, breaks one input in cues.json, and runs build.py.
+import hashlib
 import json
 import os
 import shutil
@@ -135,6 +136,79 @@ class CleanuiBuild(unittest.TestCase):
         self.assertEqual(page.count('id="kara"'), 1)
         self.assertEqual(page.count("tl.set({}, {}, 38.85);"), 1)
         self.assertNotIn("@@", page)
+
+    def add_media(self, d, name="talk.mp4", **media):
+        """A media scene 'talk' between pick and done, on "phần" in sentence 7, after every pick beat."""
+        f = os.path.join(d, "assets", "video", name)
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        src = "testsrc2=s=640x360:r=30:d=8" if name.endswith(".mp4") else "testsrc2=s=640x360"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", src, "-frames:v", "240" if name.endswith(".mp4") else "1",
+                        "-pix_fmt", "yuv420p", f], check=True)
+        digest = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        row = {"id": "talk", "in": "slide", "at": {"sentence": 7, "word": "phần"},
+               "media": dict({"file": "assets/video/" + name, "sha256": digest}, **media)}
+        self.edit_cues(d, lambda c: c["scenes"].insert(6, row))
+        p = os.path.join(d, "parts", "scenes.part")
+        text = open(p, encoding="utf-8").read().replace(
+            '      <div class="scene clip" id="sc-ec"',
+            '      <div class="scene" id="sc-talk">\n        <div class="wrap" id="w-talk">@@media:talk@@</div>\n      </div>\n\n'
+            '      <div class="scene clip" id="sc-ec"', 1)
+        open(p, "w", encoding="utf-8").write(text)
+
+    def test_media_video_card(self):
+        d = self.project()
+        self.add_media(d, **{"from": 1})
+        r = self.run_in(d, "build.py")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        ledger = json.load(open(os.path.join(d, "ledger.json"), encoding="utf-8"))
+        cut = {s["id"]: s["cut"] for s in ledger["seams"]}
+        start, end = cut["pick->talk"], cut["talk->done"]
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn('<video id="m-talk" class="clip media" data-start="%.2f" data-duration="%.2f" data-media-start="1.00" '
+                      'data-track-index="2" src="assets/video/talk.mp4" muted playsinline></video>' % (start, end - start), page)
+        self.assertIn('var MEDIA = [["#m-talk",%s]];' % start, page)
+        self.assertIn("[%s,980]" % start, page)  # a media scene defaults to the mid band
+        self.assertNotIn("@@", page)
+
+    def test_media_image_card(self):
+        d = self.project()
+        self.add_media(d, name="still.png")
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        page = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        self.assertIn('<img id="m-talk" class="media" src="assets/video/still.png" alt="">', page)
+
+    def test_no_media_leaves_an_empty_list(self):
+        d = self.project()
+        self.assertEqual(self.run_in(d, "build.py").returncode, 0)
+        self.assertIn("var MEDIA = [];", open(os.path.join(d, "index.html"), encoding="utf-8").read())
+
+    def test_rejects_media_hash_mismatch(self):
+        d = self.project()
+        self.add_media(d, sha256="0" * 64)
+        self.rejects(d, "media hash mismatch")
+
+    def test_rejects_media_too_short(self):
+        d = self.project()
+        self.add_media(d, **{"from": 7.5})
+        self.rejects(d, "media too short")
+
+    def test_rejects_media_on_top_band(self):
+        d = self.project()
+        self.add_media(d)
+        self.edit_cues(d, lambda c: c["scenes"][6].update({"band": "top"}))
+        self.rejects(d, "needs band mid")
+
+    def test_rejects_from_on_media_image(self):
+        d = self.project()
+        self.add_media(d, name="still.png", **{"from": 1})
+        self.rejects(d, "remove from")
+
+    def test_rejects_media_without_slot(self):
+        d = self.project()
+        self.add_media(d)
+        p = os.path.join(d, "parts", "scenes.part")
+        open(p, "w", encoding="utf-8").write(open(p, encoding="utf-8").read().replace("@@media:talk@@", ""))
+        self.rejects(d, "missing media slot")
 
     def test_dark_look_reaches_index_and_captions(self):
         d = self.project()

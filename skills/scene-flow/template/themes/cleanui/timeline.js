@@ -19,6 +19,15 @@
       var BANDS = @@bands@@;
       BANDS.forEach(function (b) { tl.set(".kc", { top: b[1] }, b[0]); });
 
+      /* media cards (cues.json "media"): on its scene's start, a card slides in from the right, tilted and blurred,
+         and settles in 0.53 s. The seam blurs it out with its scene. */
+      var MEDIA = @@media@@;
+      MEDIA.forEach(function (m) {
+        tl.fromTo(m[0], { x: 260, rotation: 6, scale: 1.06, filter: "blur(10px)", transformOrigin: "50% 50%" },
+                        { x: 0, rotation: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%", duration: 0.53,
+                          ease: "power3.out", immediateRender: false }, m[1]);
+      });
+
       /* hook: a ray overlay opens behind the marks, the two marks pop in on their words */
       var tHookRadial = @@t:hook-radial@@;
       tl.fromTo("#hook-radial", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },

@@ -2,7 +2,7 @@
 
 Cleanui is a flat 2D explainer look for short narrated videos about working with AI tools. A warm
 off-white page with a faint dot grid carries white icon tiles with soft shadows, product marks, a chat card,
-a checklist, a screenshot slot, and one original teal mascot at each chapter opener. Text on screen is short:
+a checklist, a screenshot slot, media cards for the author's footage, and one original teal mascot at each chapter opener. Text on screen is short:
 a chapter title, product names, and the picture's own labels. The spoken line stays in the captions only.
 Captions sit in the top band, or in the mid band on the scenes that set it. They show one word at a time:
 spoken words turn ink and stay ink, unread words are grey.
@@ -29,7 +29,7 @@ a word, resolved against `syl-times.json` by `build.py`.
 
 | Key | Meaning |
 |---|---|
-| `scenes` | Ordered scene list. The first scene starts at 0 and has no `in` or `at`. Every later scene needs `in` and `at`. A scene may set `band`. |
+| `scenes` | Ordered scene list. The first scene starts at 0 and has no `in` or `at`. Every later scene needs `in` and `at`. A scene may set `band` and `media`. |
 | `beats` | Named anchor words that drive the motion. The name is `<scene>-<what>` and the anchor must sit inside its scene. |
 | `sfx` | Sound per beat. Each row names a beat and one of `pop`, `laser`, `click`. |
 
@@ -49,7 +49,7 @@ Scene `band` (optional, default `top`):
 | `band` | Caption top edge | Use |
 |---|---|---|
 | `top` | y 300 | default |
-| `mid` | y 980 | scenes whose top area holds a large marks or a tile, such as the done scene |
+| `mid` | y 980 | scenes whose top area holds a large marks or a tile, such as the done scene, and every media scene |
 
 Rules that `build.py` enforces with an error:
 
@@ -59,6 +59,42 @@ Rules that `build.py` enforces with an error:
 - `band` must be `top` or `mid`. Any other value fails with `band must be one of`.
 - A beat name must start with an existing scene id, and its time must fall inside that scene.
 - A sound must name an existing beat and one of the three sound names.
+
+## Media cards: talking heads, live action, and AI footage
+
+A scene may show one media card: the author's talking head, live-action b-roll, AI-generated clip, screen
+recording, or still. The look comes from reference video 01 of `@ayaichonguoidilam` (2026-11-21), at 8 to 14 s
+and 46 to 48 s. The card is 16:9, 936 by 527 px at x 72, y 400, radius 28 px, with the tile shadow. On its scene's
+start it slides in from 260 px right, tilted 6 degrees, scaled 1.06 and blurred 10 px, and settles in 0.53 s
+(`power3.out`). The seam blurs it out with its scene. The entry values are read by eye from 15 fps frames, not
+measured per pixel. The caption reads under the card in the mid band, as in the reference.
+
+```json
+{"id": "talk", "in": "slide", "at": {"sentence": 3, "word": "Tên"},
+ "media": {"file": "assets/video/talk.mp4", "sha256": "<hash>", "from": 1.5}}
+```
+
+| Key | Meaning |
+|---|---|
+| `file` | Path under `assets/`. `.png`, `.jpg`, `.jpeg` and `.webp` are stills; any other file is a muted video. |
+| `sha256` | The file's SHA-256. A swapped file fails the build, and the message prints the actual hash. |
+| `from` | Videos only. Second inside the clip where the scene starts. Default `0`. |
+
+A media scene defaults to `band` `mid`; `top` fails with `needs band mid`. Its markup in `scenes.part` is an
+untimed scene, because a video must not sit inside a timed element. `build.py` fills the slot with a timed
+`<video class="clip media">` or an `<img class="media">`:
+
+```html
+<div class="scene" id="sc-talk">
+  <div class="wrap" id="w-talk">@@media:talk@@</div>
+</div>
+```
+
+Use landscape footage. The card is cover-fit, so a vertical clip loses its top and bottom; a vertical clip that
+must play whole belongs in the clips theme. The video plays muted; the voiceover stays the only voice track.
+
+`build.py` errors: `invalid media`, `missing media`, `media hash mismatch`, `media too short`, and
+`missing media slot` when `scenes.part` lacks exactly one `@@media:<id>@@` for the scene.
 
 ## Scene markup and tokens
 
@@ -177,6 +213,7 @@ below the 40 px floor.
   symbols in `head.part`, as style.md section 6 requires.
 - Chat card: 936 by 520 px, radius 36 px, Claude header, body at 56 px, accent send button of 88 px.
 - Screenshot slot: 936 by 420 px, radius 28 px, surface colour, 2 px `line` border, empty.
+- Media card: 936 by 527 px, radius 28 px, tile shadow, the author's clip or still, cover-fit.
 - Checklist chip: white pill, 300 by 68 px, square tick box, 44 px text. Three chips stack at 90 px pitch,
   centred at x 390 under the ChatGPT tile.
 - Large icon tile: 320 by 320 px, radius 72 px, glyph 170 px. Used for chapter openers and the done scene.
@@ -205,6 +242,7 @@ No camera moves. All motion is 2D: slides, blur, dissolves, pops, and draws.
 | Radial rays | scale 0.6 to 1 and opacity 0 to 1 over 0.2 s, fade out over 0.3 s starting 0.2 s later |
 | Terminal slide | 0.53 s from x -110% and blur 8 px to rest (`power3.out`) |
 | Download ring | dash offset 0 to -38 over 0.8 s, linear |
+| Media card entry | 0.53 s from x +260 px, rotation 6 degrees, scale 1.06 and blur 10 px to rest (`power3.out`) |
 
 Seams are stamped into `index.html` by `motion-doctrine`'s `seam-stamp.mjs` from `ledger.json`. Slide rows
 carry no `type` key and use the x axis. Fade and cut rows are `hard`, which seam-stamp turns into visibility
@@ -274,7 +312,8 @@ Cleanui uses only redistributable or original assets. Every file is listed in
 - Product marks: `assets/logos/` (Claude and OpenAI), house set, used under style.md section 6.
 
 Not used: any character, mascot, or hoodie from the reference video, any third-party app or site
-screenshot, any stock photo, and the reference's music or sound effects. Terminal and chat panels are
+screenshot, any stock photo, any footage or person from the reference videos, and the reference's music or
+sound effects. Media cards hold only files the author supplies and may publish. Terminal and chat panels are
 drawn in CSS. Screenshot slots stay empty until the author supplies an image.
 
 ## Checks
@@ -285,7 +324,7 @@ python3 tests/cleanui-build-test.py
 ```
 
 The fixture's voice is 36.50 s for the 89-word sample script. Its hash is set in `.github/workflows/ci.yml`
-(the cleanui fixture hash step). The current value is `39bc782741276be81af58063b5740fba5bf178eb72e3195b48cbe611825b9a71`.
+(the cleanui fixture hash step). The current value is `1bd676a7b3ecb6877712c965fd315ffd9273dd86c72bfea7f461dcec1ba2d036`.
 Snapshot the sample project before any render, with `npx --yes hyperframes@0.9.84 snapshot --at <times>
 --no-end -o snapshots/<name>`. Check the chapter opener frames, the hard cut frames, the fade frames, the
 pick leader frames, and the end card.

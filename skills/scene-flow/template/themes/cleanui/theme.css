@@ -62,6 +62,11 @@
       .shot { position:absolute; left:72px; width:936px; height:420px; box-sizing:border-box; border-radius:28px;
               background:var(--surface); border:2px solid var(--line); box-shadow:0 18px 40px rgba(0,0,0,0.10); }
 
+      /* media card: the author's clip or image, 16:9 at 936 x 527, above the mid caption band. Cover-fit, so other
+         aspects are cropped to the centre. */
+      .media { position:absolute; left:72px; top:400px; width:936px; height:527px; border-radius:28px; object-fit:cover;
+               background:var(--surface); box-shadow:0 18px 40px rgba(0,0,0,0.14); }
+
       /* checklist chip: white pill, square tick box, 44 px/600 */
       .chip { position:absolute; width:300px; height:68px; box-sizing:border-box; border-radius:34px; background:var(--surface);
               box-shadow:0 10px 24px rgba(0,0,0,0.10); display:flex; align-items:center; gap:14px; padding:0 22px;

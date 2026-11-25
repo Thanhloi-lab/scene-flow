@@ -302,9 +302,12 @@ def resolve_cleanui():
         sid = row.get("id") if isinstance(row, dict) else None
         if not isinstance(sid, str) or not re.fullmatch(r"[a-z][a-z0-9]*", sid) or sid == "ec" or sid in kinds:
             cues_error("invalid scene id", "entry %d: %r needs a unique id of lowercase letters or digits, not ec" % (k, sid))
-        if row.get("band", "top") not in CLEANUI_BANDS:
+        media = THEME == "cleanui" and "media" in row   # a footage card sits above the mid band
+        if row.get("band", "mid" if media else "top") not in CLEANUI_BANDS:
             cues_error("invalid band", "%r band must be one of %s" % (sid, ", ".join(CLEANUI_BANDS)))
-        bands[sid] = row.get("band", "top")
+        bands[sid] = row.get("band", "mid" if media else "top")
+        if media and bands[sid] != "mid":
+            cues_error("invalid band", "%r shows a media card, which needs band mid" % sid)
         if k == 0:
             if "in" in row or "at" in row:
                 cues_error("invalid first scene", "%r starts at 0; remove its in and at" % sid)
@@ -382,32 +385,49 @@ if CUED:
 
 
 
+MEDIA_IMAGES = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def pinned_file(sid, clip, what):
+    """A scene's clip (what "clip") or media card (what "media") file: a pinned input under assets/ whose sha256 must
+    match. A video must last at least from + the scene's duration; a media image has no from. Returns (file, from),
+    with from None for an image."""
+    if not isinstance(clip, dict) or not isinstance(clip.get("file"), str) or not clip["file"].startswith("assets/"):
+        cues_error("invalid " + what, "%r needs %s = {file, sha256}, with file under assets/" % (sid, what))
+    if not os.path.isfile(clip["file"]):
+        cues_error("missing " + what, "%r: %s" % (sid, clip["file"]))
+    digest = hashlib.sha256(open(clip["file"], "rb").read()).hexdigest()
+    if clip.get("sha256") != digest:
+        cues_error(what + " hash mismatch", "%r: %s hashes to %s; set %s.sha256 to it after checking the %s is "
+                   "the one the scene needs" % (sid, clip["file"], digest, what, what))
+    if what == "media" and clip["file"].lower().endswith(MEDIA_IMAGES):
+        if "from" in clip:
+            cues_error("invalid media", "%r media is an image; remove from" % sid)
+        return clip["file"], None
+    start = clip.get("from", 0)
+    if isinstance(start, bool) or not isinstance(start, (int, float)) or start < 0:
+        cues_error("invalid " + what, "%r %s.from must be a second count of 0 or more" % (sid, what))
+    length = probe(clip["file"])
+    if length is None or length - start < DUR[sid] - 1 / 30:
+        cues_error(what + " too short", "%r needs %.2fs from %.2fs, but %s lasts %ss; use a longer clip, an earlier from, "
+                   "or a shorter scene" % (sid, DUR[sid], start, clip["file"], length))
+    return clip["file"], float(start)
+
+
 def resolve_clips():
-    """clips: each scene plays one muted clip from its `from` second for the scene's whole slot. The clip file is a
-    pinned input: its sha256 must match, and it must last at least from + the scene's duration."""
-    clips = {}
-    for row in json.load(io.open("cues.json", encoding="utf-8"))["scenes"]:
-        sid, clip = row["id"], row.get("clip")
-        if not isinstance(clip, dict) or not isinstance(clip.get("file"), str) or not clip["file"].startswith("assets/"):
-            cues_error("invalid clip", "%r needs clip = {file, sha256}, with file under assets/" % sid)
-        if not os.path.isfile(clip["file"]):
-            cues_error("missing clip", "%r: %s" % (sid, clip["file"]))
-        digest = hashlib.sha256(open(clip["file"], "rb").read()).hexdigest()
-        if clip.get("sha256") != digest:
-            cues_error("clip hash mismatch", "%r: %s hashes to %s; set clip.sha256 to it after checking the clip is "
-                       "the one the scene needs" % (sid, clip["file"], digest))
-        start = clip.get("from", 0)
-        if isinstance(start, bool) or not isinstance(start, (int, float)) or start < 0:
-            cues_error("invalid clip", "%r clip.from must be a second count of 0 or more" % sid)
-        length = probe(clip["file"])
-        if length is None or length - start < DUR[sid] - 1 / 30:
-            cues_error("clip too short", "%r needs %.2fs from %.2fs, but %s lasts %ss; use a longer clip, an earlier from, "
-                       "or a shorter scene" % (sid, DUR[sid], start, clip["file"], length))
-        clips[sid] = (clip["file"], float(start))
-    return clips
+    """clips: each scene plays one muted clip from its `from` second for the scene's whole slot."""
+    return {row["id"]: pinned_file(row["id"], row.get("clip"), "clip")
+            for row in json.load(io.open("cues.json", encoding="utf-8"))["scenes"]}
+
+
+def resolve_media():
+    """cleanui: a scene may show one media card, the author's muted clip or image, filled into its @@media:<id>@@ slot."""
+    return {row["id"]: pinned_file(row["id"], row["media"], "media")
+            for row in json.load(io.open("cues.json", encoding="utf-8"))["scenes"] if "media" in row}
 
 
 CLIPS = resolve_clips() if THEME == "clips" else {}
+MEDIA = resolve_media() if THEME == "cleanui" else {}
 CALLOUT_ARROWS = ("up", "down", "left", "right")
 
 
@@ -507,6 +527,17 @@ for sid in START:
     html = html.replace("@@dur:%s@@" % sid, "%.2f" % DUR[sid])
 for sid, (f, start) in CLIPS.items():
     html = html.replace("@@clip:%s@@" % sid, esc(f)).replace("@@from:%s@@" % sid, "%.2f" % start)
+for sid, (f, start) in MEDIA.items():   # the scene that holds a video stays untimed; the video is the timed clip
+    if html.count("@@media:%s@@" % sid) != 1:
+        cues_error("missing media slot", "%r has media, but parts/scenes.part needs exactly one @@media:%s@@" % (sid, sid))
+    card = ('<img id="m-%s" class="media" src="%s" alt="">' % (sid, esc(f)) if start is None else
+            '<video id="m-%s" class="clip media" data-start="%.2f" data-duration="%.2f" data-media-start="%.2f" '
+            'data-track-index="2" src="%s" muted playsinline></video>' % (sid, START[sid], DUR[sid], start, esc(f)))
+    html = html.replace("@@media:%s@@" % sid, card)
+if "@@media@@" in html:
+    html = html.replace("@@media@@", json.dumps([["#m-" + s, START[s]] for s in MEDIA], separators=(",", ":")), 1)
+elif MEDIA:
+    cues_error("invalid media", "parts/ has no @@media@@ token; copy timeline.js from the cleanui template")
 if "@@callouts@@" in html:
     divs = "".join('\n        <div class="co" id="co%d" style="left:%gpx;top:%gpx;"><div class="co-pill%s">%s</div></div>'
                    % (k, c["x"], c["y"], " co-" + c["arrow"] if c["arrow"] else "", esc(c["text"]))
