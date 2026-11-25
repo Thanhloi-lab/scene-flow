@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.7](https://github.com/sitien173/scene-flow/compare/v0.7.6...v0.7.7) (2026-11-25)
+
+
+### Features
+
+* **agents:** let sub-agents use all tools and inherit the caller's model ([#42](https://github.com/sitien173/scene-flow/issues/42)) ([c2bbec1](https://github.com/sitien173/scene-flow/commit/c2bbec1f58562472264f4895fd888ca4bf75c833))
+
 ## [0.7.6](https://github.com/sitien173/scene-flow/compare/v0.7.5...v0.7.6) (2026-11-25)
 
 
