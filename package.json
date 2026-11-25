@@ -1,6 +1,6 @@
 {
   "name": "scene-flow",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "Build a vertical narrated short in HyperFrames from a script and a voiceover, with picture and voice in sync.",
   "keywords": [
     "pi-package"

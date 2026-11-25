@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.8](https://github.com/sitien173/scene-flow/compare/v0.7.7...v0.7.8) (2026-11-25)
+
+
+### Features
+
+* **theme-designer:** read VIDEO.md packages of the reference ([#44](https://github.com/sitien173/scene-flow/issues/44)) ([36c1b08](https://github.com/sitien173/scene-flow/commit/36c1b08213d58c8d57384290d23616460b3ac14a))
+
 ## [0.7.7](https://github.com/sitien173/scene-flow/compare/v0.7.6...v0.7.7) (2026-11-25)
 
 
