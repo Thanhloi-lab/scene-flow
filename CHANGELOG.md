@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.9](https://github.com/sitien173/scene-flow/compare/v0.7.8...v0.7.9) (2026-11-25)
+
+
+### Features
+
+* **scene-flow:** add toon3d theme ([#46](https://github.com/sitien173/scene-flow/issues/46)) ([f3c555f](https://github.com/sitien173/scene-flow/commit/f3c555f4cf7c598b41dbec2ee132e808b50174ec))
+
 ## [0.7.8](https://github.com/sitien173/scene-flow/compare/v0.7.7...v0.7.8) (2026-11-25)
 
 
