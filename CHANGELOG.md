@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.11](https://github.com/sitien173/scene-flow/compare/v0.7.10...v0.7.11) (2026-11-25)
+
+
+### Documentation
+
+* describe 16:9 support in manifests, READMEs, and theme-designer ([#51](https://github.com/sitien173/scene-flow/issues/51)) ([3fb045a](https://github.com/sitien173/scene-flow/commit/3fb045a4bc78695129f0e5e3c947ce54c72b0562))
+
 ## [0.7.10](https://github.com/sitien173/scene-flow/compare/v0.7.9...v0.7.10) (2026-11-25)
 
 
