@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0](https://github.com/sitien173/scene-flow/compare/v0.7.11...v0.8.0) (2026-11-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* **scene-flow:** "- term -> spelling" lines in SCRIPT.md no longer change what VieNeu-TTS says. Write the spoken form in the sentence instead.
+
+### Features
+
+* **scene-flow:** replace VieNeu-TTS respelling with non-verbal cues ([#53](https://github.com/sitien173/scene-flow/issues/53)) ([01d6db5](https://github.com/sitien173/scene-flow/commit/01d6db5a302a43a0ffcf081aa896fc66d6ff3939))
+
 ## [0.7.11](https://github.com/sitien173/scene-flow/compare/v0.7.10...v0.7.11) (2026-11-25)
 
 
