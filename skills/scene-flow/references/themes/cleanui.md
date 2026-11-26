@@ -310,7 +310,7 @@ Sounds come from the house set in `assets/audio/` only. No Freesound clips are u
 
 The sample's beats and sounds are the rows in `cues.json` `sfx`. The file is the source of truth.
 
-Music: `bgm-little-things.mp3`, the house bed, under the voice. In the sample build the bed sits 12 dB
+Music: `bgm-chill-background.mp3`, the house bed, under the voice. In the sample build the bed sits 12 dB
 under the voice. The reference tempo is estimated at 87 BPM, with low confidence. The genre is not
 verified, see the open items below.
 

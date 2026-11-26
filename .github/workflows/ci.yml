@@ -68,7 +68,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check" | tail -1)"
           echo "$got"
-          test "$got" = 83ac11d3373b021424e99d8aad711b8e1d3ee96ad326bf9814767470c7a5f60d
+          test "$got" = cd4a205e8157e3a4190910799ac8e515416f800075c393b75b16d356bd427d3b
 
       - name: Neon3d build checks
         run: python3 tests/neon3d-build-test.py
@@ -83,7 +83,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-cleanui" --theme cleanui | tail -1)"
           echo "$got"
-          test "$got" = 2819be8d5d9c1cd2ebbcad67c0e333403c0bbb89bbcf7218602da3a5bed8b6ff
+          test "$got" = 35e48be1f985a393b4bfafa2aae2212f5ac35bb1462712533d9382dd38fa0177
 
       - name: Stickman build checks
         run: python3 tests/stickman-build-test.py
@@ -92,7 +92,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-stickman" --theme stickman | tail -1)"
           echo "$got"
-          test "$got" = dbb325aac50bb2d3e0ad139cacba2e6ab5d015d74160a36f17f255b2a6126591
+          test "$got" = c7011da5a1b0a4a8fd25409e283bfd51725ebe4f4566d2dab8614981881b3b1e
 
       - name: Clips build checks
         run: python3 tests/clips-build-test.py
@@ -101,7 +101,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-clips" --theme clips | tail -1)"
           echo "$got"
-          test "$got" = cbb8e052e8a92dba9f2ea39a2bcfaa7c1e97421d6a6e3dd38f00faf9f2c26970
+          test "$got" = e49be4b77a4fce22e8a04f14a675b09a8903a8004c40fb382fc5ba1e5785b526
 
       - name: Toon3d build checks
         run: python3 tests/toon3d-build-test.py
@@ -110,7 +110,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-toon3d" --theme toon3d | tail -1)"
           echo "$got"
-          test "$got" = 1c34da749a8dcd975eb07201cf907afcb9eda627337bad7b3ac290be6b109f75
+          test "$got" = 5627e916eed968d001bd600c2611bd56ce8753aec3c5fb14a2b3187e6895233c
 
   actionlint:
     runs-on: ubuntu-24.04

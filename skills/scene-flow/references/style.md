@@ -265,7 +265,7 @@ The house sound set ships in `assets/audio/` and `scripts/add-sfx.py` places it:
 | laser | `sfx-laser.mp3` | a click on a control the picture shows | −26 dB |
 | shutter | `sfx-click.mp3` | an important number such as 99% or a count | −30 dB |
 | riser | `sfx-risercut3.mp3` | the hook; peaks on its dead stop | −24 dB |
-| bed | `bgm-little-things.mp3` | whole film | −31 to −33 dB, 10 to 12 under the voice |
+| bed | `bgm-chill-background.mp3` | whole film | −31 to −33 dB, 10 to 12 under the voice |
 
 Levels are computed, not tuned by ear: see [audio-mix.md](audio-mix.md). The voice is
 normalised to **−21.0 LUFS** first so every video lands at the same loudness.
@@ -376,7 +376,7 @@ chapter on screen with a chapter card, as in the cleanui sample scenes `ch1` and
 screen, chart, or clip carries the explanation, but something on screen still changes at least every
 5 seconds.
 
-**Music bed.** `bgm-little-things.mp3` lasts 124 seconds. For a longer film, set `LOOP_BED = True` in
+**Music bed.** `bgm-chill-background.mp3` lasts 177 seconds. For a longer film, set `LOOP_BED = True` in
 the project's `scripts/add-sfx.py`.
 
 **YouTube chapters.** The `caption-writer` agent writes the chapter list for the description. Third-party

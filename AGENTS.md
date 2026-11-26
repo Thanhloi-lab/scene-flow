@@ -79,7 +79,7 @@ claude plugin validate --strict .
 bash tests/theme-fixture.sh /tmp/sf-check | tail -1
 ```
 
-The fixture must print `83ac11d3373b021424e99d8aad711b8e1d3ee96ad326bf9814767470c7a5f60d`. If a
+The fixture must print `cd4a205e8157e3a4190910799ac8e515416f800075c393b75b16d356bd427d3b`. If a
 change intentionally alters the generated video, update the hash in `.github/workflows/ci.yml` and
 `CONTRIBUTING.md`.
 

@@ -70,7 +70,7 @@ Run `python "<skill>/scripts/gpu-check.py"` once per machine. On `recommendation
 | `scripts/` | the pipeline, copied into each project ([scripts/README.md](scripts/README.md)) |
 | `references/` | style rules, theme guides, alignment, audio mix, verification, traps |
 | `author/` | `AGENTS.template.md`, the starting author style file; not copied into projects |
-| `assets/audio/` | house sound set: `sfx-thud`, `sfx-swoosh`, `sfx-pop`, `sfx-laser`, `sfx-click` (shutter), `sfx-riser`, `sfx-risercut3`, `bgm-little-things.mp3` |
+| `assets/audio/` | house sound set: `sfx-thud`, `sfx-swoosh`, `sfx-pop`, `sfx-laser`, `sfx-click` (shutter), `sfx-riser`, `sfx-risercut3`, `bgm-chill-background.mp3` |
 | `assets/fonts/` | Be Vietnam Pro, woff2 subsets under SIL OFL |
 | `assets/logos/` | official product marks and `soi-repo-mark.svg` |
 

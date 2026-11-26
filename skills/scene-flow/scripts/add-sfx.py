@@ -13,8 +13,8 @@
 #                                            cue is written 0.05s before the moment)
 #     riser    -24   peak  -8.5   gain 0.17  (the build sits UNDER the voice)
 #     click    -30   file -25.7   gain 0.60  (the camera shutter, cut from "sound chụp ảnh nhanh")
-#     bed      -33   file -19.8   gain 0.219 (Little Things Immaterial from 0:00, mean over the film's
-#                                            105 s; 12 dB under the voice — between the house -31 and
+#     bed      -33   file -29.3   gain 0.653 (chill background music by ZHRØ from 0:00, mean over the
+#                                            first 105 s; 12 dB under the voice — between the house -31 and
 #                                            the -35 the author asked for on the last video)
 
 import io
@@ -44,7 +44,7 @@ G_POP = 0.40
 G_POP_SOFT = 0.26
 G_LASER = 0.55
 G_RISER = 0.17
-G_BED = 0.219
+G_BED = 0.653
 G_CLICK = 0.60
 
 DURATION = {"thud": 3.11, "swoosh": 1.12, "pop": 0.72, "laser": 0.37, "risercut3": 3.20, "click": 0.25}
@@ -74,9 +74,9 @@ for c in LEDGER.get("cues", []) if CLEANUI else []:
     CUES.append((float(c["t"]) - (0.05 if c["sound"] == "laser" else 0), c["sound"], CUE_GAIN[c["sound"]]))   # laser: like LASER below
 
 # ── PER-PROJECT ─────────────────────────────────────────────────────────────
-BED = "assets/audio/bgm-little-things.mp3"     # the house bed; any track works — the gain below assumes
+BED = "assets/audio/bgm-chill-background.mp3"     # the house bed; any track works — the gain below assumes
                                                # a file mean near -16 dB (re-measure a new track)
-BED_LABEL = "Little Things Immaterial"
+BED_LABEL = "chill background music (ZHRØ, CC BY 4.0)"
 LOOP_BED = False       # True: a film longer than the bed gets a looped render (the render never loops a clip)
 # Each repeat starts this many seconds early, under the bed's quiet tail; measure the tail of the bed you loop.
 LOOP_OVERLAP = 5.0

@@ -39,7 +39,7 @@ window makes that measurement wrong (see verification.md).
 | swoosh | `sfx-swoosh.mp3` (−24.9 dB) | every ledger cut | −28 dB | **0.70** |
 | pop | `sfx-pop.mp3` (−21.0 dB) | important icons only (style.md §7) | −29 dB | **0.40** |
 | pop, in a fast cascade | same | 3+ items < 0.8s apart | −33 dB | **0.26** |
-| bed | *Little Things Immaterial* (−16.1 dB) | whole film | −31 dB | **0.18** |
+| bed | `bgm-chill-background.mp3` (−29.3 dB over 105 s) | whole film | −33 dB | **0.653** |
 
 They ship in the skill's `assets/audio/`; `scripts/new-project.py` copies them into the project's
 `assets/audio/`. `scripts/add-sfx.py` writes all of them from three lists; the only

@@ -18,7 +18,11 @@ Licenses belong to each file's original creator: verify individual licenses befo
 | `sfx-click.mp3` | camera shutter cut from `sound chụp ảnh nhanh.m4a` | shutter on key numbers, gain 0.60 |
 | `sfx-riser.mp3` | `cinematic-riser-sound kịch tính.mp3` | full track |
 | `sfx-risercut3.mp3` | first 3.20s of the riser file above (to peak) | opening hook: peak lands on dead stop, gain 0.17 |
-| `bgm-little-things.mp3` | `Little Things Immaterial.mp3` (author music library) | background music from 0:00, gain 0.219 (~12 dB under voice) |
+| `bgm-little-things.mp3` | `Little Things Immaterial.mp3` (author music library) | former house bed; not used by default |
+| `bgm-chill-background.mp3` | "chill background music.mp3" by ZHRØ, [Freesound 584430](https://freesound.org/people/ZHR%C3%98/sounds/584430/), original 320 kbps MP3, MD5 `a0bd51071f6678c8645914bf493756cf`, CC BY 4.0, retrieved 2026-11-26 | house bed from 0:00, gain 0.653 (~12 dB under voice) |
+
+`bgm-chill-background.mp3` is CC BY 4.0: every video that uses it must credit it in the post description:
+`"chill background music.mp3" by ZHRØ (https://freesound.org/people/ZHR%C3%98/sounds/584430/), licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/`
 
 ## Fonts: `assets/fonts/`
 

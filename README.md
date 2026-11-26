@@ -36,7 +36,7 @@ Chọn một bài nhạc nền và mức hiệu ứng âm thanh riêng cho kênh
 
 Chưa có thì scene-flow dùng bộ âm thanh có sẵn:
 
-- **Nhạc nền:** "Little Things Immaterial" cho mọi phong cách.
+- **Nhạc nền:** "chill background music" của ZHRØ trên Freesound, giấy phép CC BY 4.0, cho mọi phong cách. Mỗi video dùng bài này phải ghi nguồn trong mô tả bài đăng; agent `caption-writer` tự thêm dòng ghi nguồn.
 - **Hiệu ứng:** tiếng "whoosh" ở mỗi lần chuyển cảnh, một tiếng "thud" mở đầu video, tiếng "pop" khi biểu tượng quan trọng hiện ra, tiếng click cho con số quan trọng. `cleanui`, `stickman` và `clips` chỉ có "whoosh" ở cắt cảnh dứt khoát và ở đầu mỗi chương.
 
 ### 4. Phong cách hình ảnh
