@@ -201,8 +201,12 @@ class AgentConversionTest(unittest.TestCase):
         for name, _, _ in self.agents:
             with self.subTest(agent=name):
                 head = yaml.safe_load(self.read(name + ".md").split("---\n", 2)[1])
-                self.assertEqual(head, {"name": name, "description": head["description"], "model": "inherit"})
+                model = "flash" if name in converter.AGY_FLASH else "inherit"
+                self.assertEqual(head, {"name": name, "description": head["description"], "model": model})
                 self.assertTrue(head["description"])
+
+    def test_agy_flash_names_real_agents(self):
+        self.assertLessEqual(converter.AGY_FLASH, {name for name, _, _ in self.agents})
 
     def test_rejects_tools_or_fixed_model(self):
         for extra in ("tools: Read", "model: sonnet"):

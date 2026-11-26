@@ -25,7 +25,7 @@ Two jobs, in this order:
 
 ## Where to look and what to invoke
 
-Read the reference before the step. In Claude Code, delegate to the listed sub-agent (`scene-flow:<name>`, shipped in this plugin's `agents/` folder). In agy and the Antigravity IDE, delegate to the plugin agent `<name>`. In Codex, delegate to the custom agent `scene-flow-<name>`. On other hosts, such as Pi, follow the reference yourself.
+Read the reference before the step. In Claude Code, delegate to the listed sub-agent (`scene-flow:<name>`, shipped in this plugin's `agents/` folder). In agy and the Antigravity IDE, delegate to the plugin agent `<name>`. In Codex, delegate to the custom agent `scene-flow-<name>`. On other hosts, such as Pi, follow the reference yourself. Pick the model per [Sub-agent models](#sub-agent-models).
 
 | Task | Read | Invoke |
 |---|---|---|
@@ -53,6 +53,21 @@ Read the reference before the step. In Claude Code, delegate to the listed sub-a
 | Make a stickman video | [Stickman videos](#stickman-videos) | none |
 
 Theme guides: [neon3d.md](references/themes/neon3d.md), [toon3d.md](references/themes/toon3d.md), [cleanui.md](references/themes/cleanui.md), [stickman.md](references/themes/stickman.md), [clips.md](references/themes/clips.md).
+
+### Sub-agent models
+
+Every sub-agent inherits the session's model unless the call names one. Name a cheaper model for routine work:
+
+| Sub-agent | Claude Code, Agent tool `model` | Codex, stated in the request | agy |
+|---|---|---|---|
+| `caption-writer` | `haiku` | `gpt-6-luna`, reasoning effort `high` | `flash`, set in the agent file |
+| `topic-scout`, `script-reviewer`, `storyboard`, `scene-composer`, `model-builder`, `video-reviewer` | `sonnet` | `gpt-6.2-sol` | `flash`, set in the agent file |
+| `script-writer`, `fact-checker`, `theme-designer` | none | none | inherit |
+
+- Only step down. When the session already runs the listed model or a cheaper one, name none.
+- The author's choice wins. When the author names a model for the session or a sub-agent, use it.
+- When a sub-agent's result fails its check or the author rejects it, run it again once with no model named.
+- In Codex, name none when the author's plan or client does not offer the listed model.
 
 ## Setup
 
