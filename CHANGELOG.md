@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.2](https://github.com/sitien173/scene-flow/compare/v0.8.1...v0.8.2) (2026-11-26)
+
+
+### Features
+
+* **scene-flow:** lint built projects and apply channel brand on every build ([#57](https://github.com/sitien173/scene-flow/issues/57)) ([b241ded](https://github.com/sitien173/scene-flow/commit/b241ded399c15690235fa19a87a3223ce20485d2))
+
+
+### Bug Fixes
+
+* **scene-flow:** responsive flex rows, auto-width chips, and extended lint checks ([#58](https://github.com/sitien173/scene-flow/issues/58)) ([78341fd](https://github.com/sitien173/scene-flow/commit/78341fd4e3b8d79c6d57454d938409e5ec1afa67))
+
 ## [0.8.1](https://github.com/sitien173/scene-flow/compare/v0.8.0...v0.8.1) (2026-11-26)
 
 

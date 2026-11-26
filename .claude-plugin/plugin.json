@@ -1,7 +1,7 @@
 {
   "name": "scene-flow",
   "description": "Build a narrated video in HyperFrames from a script and a voiceover, a 9:16 short or a 16:9 YouTube video, with picture and voice in sync.",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "author": {
     "name": "sitien173"
   },
