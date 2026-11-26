@@ -53,7 +53,7 @@ Claude asks which look to use for each video. Keep a channel to one or two looks
 
 ### 5. Real pictures and footage
 
-Use real pictures and footage instead of text. Record your screen while you use a tool. Claude trims the clips, retimes them, and blurs private data. Send a web link and Claude captures the page. Product logos always come from official files. For pictures of an idea, Claude prefers licensed stock and uses AI images only when you have added `IMAGE_API_URL`, `IMAGE_API_KEY`, and `IMAGE_MODEL` to `~/.config/scene-flow/.env`.
+Use real pictures and footage instead of text. Record your screen while you use a tool. Claude trims the clips, retimes them, and blurs private data. Send a web link and Claude captures the page. Product logos always come from official files. For pictures of an idea, Claude prefers licensed stock and makes AI images only when no stock fits, on the Colab media server or with an image tool in the agent session.
 
 ### 6. Branding and voice of the channel
 

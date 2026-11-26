@@ -53,7 +53,7 @@ Claude hỏi bạn chọn phong cách cho mỗi video. Một kênh nên giữ m�
 
 ### 5. Hình ảnh và video thật
 
-Dùng hình và video thật thay cho chữ. Tự quay màn hình khi thao tác công cụ. Claude cắt đoạn, chỉnh tốc độ và làm mờ dữ liệu riêng tư trong clip. Gửi link trang web để Claude chụp ảnh trang. Logo sản phẩm luôn lấy từ file chính thức. Với hình minh họa ý tưởng, Claude ưu tiên ảnh stock có giấy phép, và chỉ tạo ảnh bằng AI khi bạn đã thêm `IMAGE_API_URL`, `IMAGE_API_KEY` và `IMAGE_MODEL` vào `~/.config/scene-flow/.env`.
+Dùng hình và video thật thay cho chữ. Tự quay màn hình khi thao tác công cụ. Claude cắt đoạn, chỉnh tốc độ và làm mờ dữ liệu riêng tư trong clip. Gửi link trang web để Claude chụp ảnh trang. Logo sản phẩm luôn lấy từ file chính thức. Với hình minh họa ý tưởng, Claude ưu tiên ảnh stock có giấy phép, và chỉ tạo ảnh bằng AI khi không có ảnh stock phù hợp, qua server Colab hoặc công cụ tạo ảnh có sẵn trong phiên agent.
 
 ### 6. Thương hiệu và cách nói
 

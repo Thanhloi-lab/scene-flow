@@ -6,7 +6,7 @@
 #   python scripts/settings.py NAME      # print one value for a shell pipe; exit 1 if unset
 #
 # Names: VIBI_API_KEY, ELEVENLABS_API_KEY, POSTIZ_URL, POSTIZ_API_KEY, COLAB_URL, COLAB_TOKEN,
-# IMAGE_API_URL, IMAGE_API_KEY, IMAGE_MODEL, HYPERFRAMES_WHISPER_PATH, CHROME_PATH, SCENE_FLOW_SKILL.
+# HYPERFRAMES_WHISPER_PATH, CHROME_PATH, SCENE_FLOW_SKILL.
 # The freesound skill reads its FREESOUND_* names from the same file.
 import os
 import sys

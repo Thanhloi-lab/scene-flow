@@ -182,7 +182,7 @@ picture of its meaning (§4). Take the first source that fits:
 | 1 | the author's footage, screen recordings, public page captures | the default, everything above |
 | 2 | official logo files (§6) | any product the voice names |
 | 3 | HeyGen asset search through `media-use`, licence checked per file | a concrete object, place or person the voice names |
-| 4 | text-to-image through an OpenAI-compatible API, optional | an abstract idea that no search returns |
+| 4 | text-to-image on the Colab media server or an image tool in the agent session, optional | an abstract idea that no search returns |
 
 Text-to-video is not part of this pipeline, except in the clips theme, where each scene plays a supplied
 clip. In every other theme, motion comes from the composition.
@@ -201,26 +201,19 @@ or Unsplash, comes in by direct URL:
 `npx --yes hyperframes@0.9.84 media-use resolve --type image --from "<image url>" --intent "<what it shows>" --project .`.
 Never take a picture from a search-engine results page or a site with no stated licence.
 
-Generate only when the author has set `IMAGE_API_URL` (base URL ending in `/v1`),
-`IMAGE_API_KEY` and `IMAGE_MODEL` in `~/.config/scene-flow/.env`. Without them, draw the icon.
-`python scripts/settings.py IMAGE_API_KEY > /dev/null` exits non-zero when one is missing. Never
-ask for the key in chat, never type it into a command, never print it, never commit it. Require
-`IMAGE_API_URL` to start with `https://`.
+Generate only when no search returns a fitting picture. Use the Colab media server or an image tool
+connected to the agent session. Ask the author before each call to a session tool, because it sends the
+prompt to an outside service. Without either, draw the icon. On Colab, start the server, generate, then
+stop it:
 ```bash
-mkdir -p research/gen
-url=$(python scripts/settings.py IMAGE_API_URL) && model=$(python scripts/settings.py IMAGE_MODEL) &&
-jq -n --arg m "$model" --arg p "<theme prefix> <subject>" \
-  '{model: $m, prompt: $p, n: 1, size: "1024x1536"}' > research/gen/<name>.req.json &&
-python scripts/settings.py IMAGE_API_KEY | sed 's/.*/header = "Authorization: Bearer &"/' \
-| curl -sS --fail-with-body -K - "$url/images/generations" \
-    -H "Content-Type: application/json" -d @research/gen/<name>.req.json \
-    -o research/gen/<name>.json
+python "<skill>/scripts/colab-session.py" up --server media --models image
+python scripts/gen-media.py image "<theme prefix> <subject>" -o research/gen/<name>.png --width 1024 --height 1536
+python "<skill>/scripts/colab-session.py" down
 ```
-Never add `-v`, `--trace` or `--trace-ascii`; they print the key. Delete
-`research/gen/<name>.json` after decoding the picture, and keep `research/gen/` out of git.
+`up --server media` replaces the speech server, so finish voice and ASR first. Keep `research/gen/` out
+of git.
 
-Start the prompt with the selected theme's image prefix. Decode `data[0].b64_json` to a PNG, or
-download `data[0].url` when the provider returns a link. Then ingest the file with
+Start the prompt with the selected theme's image prefix. Then ingest the file with
 `npx --yes hyperframes@0.9.84 media-use resolve --type image --from <file>` so it lands in the
 ledger.
 

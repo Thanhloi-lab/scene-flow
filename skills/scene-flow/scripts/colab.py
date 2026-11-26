@@ -1,12 +1,13 @@
-# Shared client for the Google Colab Whisper and VieNeu-TTS server.
+# Shared client for the Google Colab Whisper and VieNeu-TTS server, and for the image and video server.
 #
-# Connects to colab/server.py running behind a cloudflared quick tunnel. Reads COLAB_URL
+# Connects to colab/server.py or colab/media_server.py running behind a cloudflared quick tunnel. Reads COLAB_URL
 # and COLAB_TOKEN from ~/.config/scene-flow/.env (settings.py), else the session file that
 # colab-session.py up writes. All routes except /health require the token as a Bearer token in the Authorization header.
 #
 # Handles HTTP communication using the standard library only. Maps transient connection
 # failures and timeouts to helpful diagnostic messages, and handles voice resolution,
-# reference enrolment, per-sentence synthesis, and polled transcription.
+# reference enrolment, per-sentence synthesis, polled transcription, and polled image and video jobs.
+import hashlib
 import json
 import os
 import sys
@@ -23,6 +24,8 @@ TIMEOUT_POLL = 15
 TIMEOUT_TTS = 120
 TIMEOUT_UPLOAD = 300
 STATE_PATH = settings.DIR / "colab.json"
+# One id per project folder, so colab-session.py can tell other agents' use of a shared server from ours.
+CLIENT_ID = hashlib.sha256(os.path.realpath(os.getcwd()).encode("utf-8")).hexdigest()[:16]
 
 
 class ColabError(Exception):
@@ -68,6 +71,7 @@ def _request(path, method="GET", query=None, body=None, content_type=None, timeo
 
     headers = {
         "Authorization": f"Bearer {token}",
+        "X-Scene-Flow-Client": CLIENT_ID,
     }
     if content_type:
         headers["Content-Type"] = content_type
@@ -209,3 +213,15 @@ def get_asr(job_id, timeout=TIMEOUT_POLL):
         raise_transient=True,
         return_500=True,
     )
+
+
+def submit_media(kind, params, timeout=TIMEOUT_DEFAULT):
+    """Submit an "image" or "video" job to the media server. Returns (job_id, seed)."""
+    body = json.dumps(params, ensure_ascii=False).encode("utf-8")
+    _, data = _request(f"/{kind}", method="POST", body=body, content_type="application/json", timeout=timeout)
+    return data["job"], data["seed"]
+
+
+def get_job(job_id, timeout=TIMEOUT_UPLOAD):
+    """Poll GET /jobs/<job_id>. Returns (202, state dict), (500, error dict), or (200, file bytes)."""
+    return _request(f"/jobs/{job_id}", method="GET", timeout=timeout, raise_transient=True, return_500=True)

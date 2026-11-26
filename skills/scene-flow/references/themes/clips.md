@@ -88,7 +88,10 @@ Clip audio is never played. The end card is `#sc-ec`.
    scene and action.
 2. Make the clip. The author can generate it in any tool and save the MP4 to `assets/video/<scene>.mp4`.
 3. If a video generation tool is connected, the agent may use it, but only after the author confirms each call.
-   Every call sends the prompt, and any reference image, to an outside service and may cost credits.
+   Every call sends the prompt, and any reference image, to an outside service and may cost credits. On the
+   Colab media server, start it with `colab-session.py up --server media --models video`, then run
+   `python scripts/gen-media.py video "<prompt>" -o assets/video/<scene>.mp4 --width 480 --height 832`.
+   Wan 2.1 1.3B makes at most 129 frames, so `--frames 81 --fps 16` gives 5 s.
 4. Probe each clip's length with `ffprobe`. Video tools often cannot set the length, so plan scene lengths around
    what came back.
 5. Set `sha256` with `sha256sum assets/video/<scene>.mp4`.

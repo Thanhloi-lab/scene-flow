@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import urllib.request
 import uuid
 from pathlib import Path
@@ -84,6 +85,9 @@ LOADED_KINDS = []
 MODEL_LOCK = threading.Lock()
 _JOBS_LOCK = threading.Lock()
 _JOBS = {}
+STARTED = time.time()
+_IN_FLIGHT = 0
+_CLIENTS = {}  # X-Scene-Flow-Client id: time of its last request
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -145,6 +149,27 @@ class AuthAndBodyLimitMiddleware:
         await self.app(scope, replay_receive, send)
 
 
+class ActivityMiddleware:
+    """Counts authorized requests in flight and when each client last called, for GET /activity."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        global _IN_FLIGHT
+        if scope["type"] != "http" or scope.get("path") in {"/health", "/activity"}:
+            await self.app(scope, receive, send)
+            return
+        client = dict(scope.get("headers", [])).get(b"x-scene-flow-client", b"unknown").decode("latin-1")[:64]
+        _IN_FLIGHT += 1
+        _CLIENTS[client] = time.time()
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            _IN_FLIGHT -= 1
+            _CLIENTS[client] = time.time()
+
+
+app.add_middleware(ActivityMiddleware)  # inside the auth middleware, so it sees authorized requests only
 app.add_middleware(AuthAndBodyLimitMiddleware, max_bytes=MAX_BODY_BYTES)
 
 
@@ -312,6 +337,15 @@ async def _submit(request, kind, spec, generate, suffix, media_type):
             _JOBS.pop(job_id, None)
         return JSONResponse({"error": f"could not start {kind} job"}, status_code=500)
     return {"job": job_id, "seed": params["seed"]}
+
+
+@app.get("/activity")
+async def activity():
+    with _JOBS_LOCK:
+        jobs = sum(job["state"] in {"queued", "running"} for job in _JOBS.values())
+    now = time.time()
+    return {"active": _IN_FLIGHT + jobs, "uptime": round(now - STARTED),
+            "clients": {client: round(now - seen) for client, seen in _CLIENTS.items()}}
 
 
 @app.get("/health")
