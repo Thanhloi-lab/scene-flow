@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/sitien173/scene-flow/compare/v0.8.0...v0.8.1) (2026-11-26)
+
+
+### Features
+
+* **agents:** add video-reviewer sub-agent and /scene-flow:review-video command ([#55](https://github.com/sitien173/scene-flow/issues/55)) ([9c2e195](https://github.com/sitien173/scene-flow/commit/9c2e195ddaa559ec2d97760b0c893239583112bd))
+
 ## [0.8.0](https://github.com/sitien173/scene-flow/compare/v0.7.11...v0.8.0) (2026-11-25)
 
 
