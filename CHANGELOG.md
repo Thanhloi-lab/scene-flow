@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.5](https://github.com/sitien173/scene-flow/compare/v0.8.4...v0.8.5) (2026-11-26)
+
+
+### Features
+
+* offer sharing to the community showcase after a render ([#66](https://github.com/sitien173/scene-flow/issues/66)) ([cc32cb7](https://github.com/sitien173/scene-flow/commit/cc32cb754a08507e0844414e60bc8867cb1960a3))
+
 ## [0.8.4](https://github.com/sitien173/scene-flow/compare/v0.8.3...v0.8.4) (2026-11-26)
 
 
