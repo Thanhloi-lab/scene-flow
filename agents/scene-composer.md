@@ -41,6 +41,7 @@ Take the theme from the project's `meta.json`. If it is not a 3D theme, stop and
 - Build geometry and materials once in `build`. `update` only changes transforms, colours, visibility, and uniforms.
 - No network calls or URLs. No people, hands, real photos, or brand logos unless the storyboard names an asset the author supplied.
 - Do not edit the plugin's theme kits.
+- For 2D/cleanui horizontal rows of 2–4 nodes, slots, or cards, use Flexbox (`.crow` / `.cslot` or `justify-content: space-evenly`) instead of hard-coding `left:` pixel coordinates, and never combine fixed `width` with `white-space: nowrap` on labels or pills.
 
 ## Verify
 

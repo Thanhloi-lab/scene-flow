@@ -68,7 +68,7 @@
                background:var(--surface); box-shadow:0 18px 40px rgba(0,0,0,0.14); }
 
       /* checklist chip: white pill, square tick box, 44 px/600 */
-      .chip { position:absolute; width:300px; height:68px; box-sizing:border-box; border-radius:34px; background:var(--surface);
+      .chip { position:absolute; width:auto; min-width:220px; max-width:936px; height:68px; box-sizing:border-box; border-radius:34px; background:var(--surface);
               box-shadow:0 10px 24px rgba(0,0,0,0.10); display:flex; align-items:center; gap:14px; padding:0 22px;
               font-size:44px; font-weight:600; color:var(--ink); white-space:nowrap; }
       .chip .box { width:30px; height:30px; flex:none; border-radius:8px; border:3px solid var(--ink); }
@@ -120,3 +120,8 @@
       #ec-slogan { position:absolute; top:960px; left:84px; width:912px; color:var(--ink); font-size:44px; font-weight:600; line-height:1.4; text-align:center; }
 /* full-frame screenshot: the caption sits on a frosted pill over the content */
 .capbg { position:absolute; left:21px; top:150px; width:1038px; height:110px; border-radius:55px; background:rgba(255,255,255,0.82); backdrop-filter:blur(14px); box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+
+      /* centered horizontal row of nodes/cards + labels (avoids hard-coded left offsets) */
+      .crow { position:absolute; left:72px; right:72px; display:flex; justify-content:space-evenly; align-items:flex-start; gap:24px; }
+      .cslot { display:flex; flex-direction:column; align-items:center; gap:14px; flex:1; min-width:0; }
+      .cslot .clabel { position:static; width:auto; max-width:100%; margin:0; white-space:normal; text-align:center; }

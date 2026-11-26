@@ -236,7 +236,7 @@ which `build.py` adds after the theme CSS, and 16:9 versions of `scenes.part` an
 - Chat card: 936 by 520 px, radius 36 px, Claude header, body at 56 px, accent send button of 88 px.
 - Screenshot slot: 936 by 420 px, radius 28 px, surface colour, 2 px `line` border, empty.
 - Media card: 936 by 527 px, radius 28 px, tile shadow, the author's clip or still, cover-fit.
-- Checklist chip: white pill, 300 by 68 px, square tick box, 44 px text. Three chips stack at 90 px pitch,
+- Checklist chip: white pill, `width: auto` (min 220 px, max 936 px) by 68 px, square tick box, 44 px text. Three chips stack at 90 px pitch,
   centred at x 390 under the ChatGPT tile.
 - Large icon tile: 320 by 320 px, radius 72 px, glyph 170 px. Used for chapter openers and the done scene.
 - Terminal panel: near-black `term` (`#141414`), 936 by 340 px, radius 28 px, green `term-text` (`#39D353`) at 44 px.
@@ -247,6 +247,8 @@ which `build.py` adds after the theme CSS, and 16:9 versions of `scenes.part` an
 - Chrome sphere: 200 px, a CSS radial gradient with a soft shadow. It holds no image.
 - Download glyph: 150 px, a dashed ring with the Lucide download icon at 70 px in the centre.
 - Radial rays: 1000 px circle, accent rays from a conic gradient, faded out at the rim by a radial mask.
+
+- Horizontal rows (`.crow` / `.cslot`): never hard-code `left:` pixel offsets for 2–4 column rows of nodes, slots, or cards. Wrap the row in `.crow` (`display: flex; justify-content: space-evenly`) and place each icon + label inside `.cslot` with `white-space: normal` so `>= 40 px` text never collides across columns.
 
 ## Camera and transition timings
 

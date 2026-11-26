@@ -83,7 +83,7 @@ jobs:
         run: |
           got="$(bash tests/theme-fixture.sh "$RUNNER_TEMP/sf-check-cleanui" --theme cleanui | tail -1)"
           echo "$got"
-          test "$got" = 4a8ee78646c0cef8c121c5711ed6f237c0c6fe08b05d74f1e64c778cd1d52597
+          test "$got" = 2819be8d5d9c1cd2ebbcad67c0e333403c0bbb89bbcf7218602da3a5bed8b6ff
 
       - name: Stickman build checks
         run: python3 tests/stickman-build-test.py
