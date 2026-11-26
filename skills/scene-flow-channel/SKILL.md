@@ -107,7 +107,8 @@ if the author asks.
   The script finds the skill in this order: `SCENE_FLOW_SKILL` in `~/.config/scene-flow/.env`, the
   newest version in the Claude Code plugin cache, then the path written at setup. It copies
   `brand/logos/` into the new project and sets `BRAND_NAME`, `BRAND_LOGO`, and `SLOGAN` in the
-  project's `scripts/build.py` from `brand/brand.json`.
+  project's `scripts/build.py` from `brand/brand.json`. Each build reads `brand/brand.json` again, so an
+  edit to it reaches every video on its next build.
 
 ## Rules
 

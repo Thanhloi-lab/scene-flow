@@ -11,7 +11,8 @@ the project's `parts/`, records the theme in `meta.json`, and copies that theme'
 `theme` value builds as neon3d. A project that names a removed theme stops with
 `theme <name> was removed; only neon3d, toon3d, cleanui, stickman and clips are supported`. In `build.py`, `BRAND_NAME` defaults to `Soi Repo`
 and `BRAND_LOGO` to `soi-repo-mark.svg`.
-`SLOGAN` starts as `Slogan của bạn`.
+`SLOGAN` starts as `Slogan của bạn`. On every build, the nearest `brand/brand.json` above the project, the channel's brand file,
+overrides all three; `build.py` prints the values it used.
 
 ## Voice first — the common case
 
@@ -26,7 +27,7 @@ python scripts/fix-syl.py                # starts inside a pause snap to the voi
 python scripts/silences.py               # silent span of every sentence gap -> the cuts
 python scripts/make-media.py             # the author's clips retimed + blurred, page stills
 # ... author parts/ at the syllable times, set SC & co. in build.py ...
-bash scripts/make.sh                     # build.py -> karaoke.py -> seam-stamp -> add-sfx.py
+bash scripts/make.sh                     # build.py -> karaoke.py -> seam-stamp -> add-sfx.py -> lint.py
 npm run check
 ```
 
@@ -64,7 +65,8 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 | `look.py` | **yes** | — loads and checks `look.json` for `build.py` and `karaoke.py`; colors are `#RRGGBB` or another role name |
 | `build.py` | mostly | `SC` (cuts), `STEPS`, `BRAND_NAME`, `BRAND_LOGO`, `SLOGAN`, `PARTS`; for clips it checks each scene's clip file, sha256, and length, and renders the `callouts` in `cues.json` |
 | `karaoke.py` | mostly | `SIDES`, `DARK`, `SKIP`; add `COMPOUNDS` for new two-syllable words |
-| `add-sfx.py` | mostly | `RISER`, `LASER`, `CLICK`, `POP`, `EXTRA`, `BED`. Duration, voice end and swooshes are read from the files |
+| `add-sfx.py` | mostly | `RISER`, `LASER`, `CLICK`, `POP`, `EXTRA`, `BED`. Duration, voice end and swooshes are read from the files. Every laser, ledger cues included, is led by 0.05 s. Warns on pops closer than 3 s or within 0.5 s of a swoosh, except the end-card pop |
+| `lint.py` | **yes** | — run last by `make.sh`; fails on a `bounce` or `elastic` ease, a duplicate id, or a `<use>` with no target id; warns on raw hex colors in `parts/scenes.part` and `parts/timeline.js` and on a `font-size` under 40px in `parts/scenes.part`. `npm run check` covers safe zones, overlap, overflow, and rendered text size |
 | `sfx-gain.py` | **yes** | — gain for a new sound file from its measured mean: `--cue thud|swoosh|pop|pop-soft|click|bed` or `--target <dB>`; `--seconds <n>` measures only the first n seconds |
 | `make.sh` | **yes** | Finds `motion-doctrine` in this order: `$HF_SKILLS_DIR`; the bundle named by `.skills-dir` (written by `new-project.py`); `.claude/skills` or `.agents/skills` in the project folder and each parent folder, except `/`; then the home folder (`~/.claude/skills` or `~/.agents/skills`) |
 | `render-colab.py` | **yes** | Run from the skill via `python "<skill>/scripts/render-colab.py" "<project>"`; it is not copied into each project. Uses a temporary Colab T4 session by default. `--seconds <n>` limits duration, `-o <file>` sets output, `--dry-run` prints the plan, and `--local` uses software WebGL without browser GPU. |

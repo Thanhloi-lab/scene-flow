@@ -29,7 +29,7 @@ PIPELINE = [
     "colab.py", "prep-voice.py", "tts.py", "asr.py", "plan-beats.py", "align-asr.py", "syl-times.py", "fix-syl.py", "silences.py",
     "karaoke.py", "add-sfx.py", "build.py", "look.py", "make.sh", "make-media.py", "cdp.mjs", "sheet.py", "edit_helpers.py",
     "audit-sync.py", "word-times.py", "install-map.py", "resfx.py", "synth-sfx.py",
-    "postiz.py", "sfx-gain.py", "settings.py", "scriptmd.py",
+    "postiz.py", "sfx-gain.py", "settings.py", "scriptmd.py", "lint.py",
 ]
 # (skill source, project destination)
 ASSETS = [

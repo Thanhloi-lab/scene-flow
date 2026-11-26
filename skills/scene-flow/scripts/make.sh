@@ -36,3 +36,4 @@ python scripts/build.py
 python scripts/karaoke.py
 node "$MD/scripts/seam-stamp.mjs" --ledger ledger.json --write index.html
 python scripts/add-sfx.py
+python scripts/lint.py

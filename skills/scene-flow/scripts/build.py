@@ -47,6 +47,23 @@ BRAND_LOGO = "assets/logos/soi-repo-mark.svg"
 SLOGAN = "Slogan của bạn"         # the end card's line (the author's: "AI Agent Agency Việt Nam")
 PARTS = ["head.part", "scenes.part", "script.js"]
 # ──────────────────────────────────────────────────────────────────────────────────────────
+# A channel's brand/brand.json, the nearest one above the project, overrides BRAND_NAME, SLOGAN and BRAND_LOGO.
+_d = os.getcwd()
+while True:
+    _b = os.path.join(_d, "brand", "brand.json")
+    if os.path.isfile(_b):
+        _brand = json.load(io.open(_b, encoding="utf-8"))
+        BRAND_NAME = _brand.get("name") or BRAND_NAME
+        SLOGAN = _brand.get("slogan") or SLOGAN
+        if _brand.get("logo") and os.path.isfile("assets/logos/" + _brand["logo"]):
+            BRAND_LOGO = "assets/logos/" + _brand["logo"]
+        elif _brand.get("logo"):
+            print("  brand: assets/logos/%s is missing; copy it from brand/logos/" % _brand["logo"])
+        print("  brand: %s | %s | %s from %s" % (BRAND_NAME, SLOGAN, BRAND_LOGO, _b))
+        break
+    if os.path.dirname(_d) == _d:
+        break
+    _d = os.path.dirname(_d)
 
 START = dict(SC)
 END = round(SC[-1][1] + EC_DUR, 2)

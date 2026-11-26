@@ -71,7 +71,7 @@ CLEANUI = os.path.exists("meta.json") and json.load(io.open("meta.json", encodin
 CUES = []
 for c in LEDGER.get("cues", []) if CLEANUI else []:
     assert c["sound"] in CUE_GAIN, "ledger cue at %.2fs names an unknown sound: %s" % (c["t"], c["sound"])
-    CUES.append((float(c["t"]), c["sound"], CUE_GAIN[c["sound"]]))
+    CUES.append((float(c["t"]) - (0.05 if c["sound"] == "laser" else 0), c["sound"], CUE_GAIN[c["sound"]]))   # laser: like LASER below
 
 # ── PER-PROJECT ─────────────────────────────────────────────────────────────
 BED = "assets/audio/bgm-little-things.mp3"     # the house bed; any track works — the gain below assumes
@@ -100,6 +100,16 @@ EXTRA = [
 
 rows = THUD + SWOOSH + CUES + RISER + LASER + CLICK + EXTRA + [(t, "pop", G_POP_SOFT if soft else G_POP) for t, soft in POP]
 rows.sort()
+# Warn on pops closer than 3 s, or within 0.5 s of a swoosh; the end-card logo pop just after the last cut is exempt.
+pops = [t for t, snd, _ in rows if snd == "pop"]
+EC_CUT = max([float(r["cut"]) for r in LEDGER["seams"]] or [0.0])
+for a, b in zip(pops, pops[1:]):
+    if b - a < 3.0 and not EC_CUT <= b <= EC_CUT + 0.5:
+        print("  warning: pops at %.2f and %.2f are %.2f s apart; keep about 3 s" % (a, b, b - a))
+for t in pops:
+    near = [w for w, _, _ in SWOOSH if abs(t - w) < 0.5]
+    if near and not EC_CUT <= t <= EC_CUT + 0.5:
+        print("  warning: pop at %.2f is within 0.5 s of the swoosh at %.2f" % (t, near[0]))
 
 s = io.open(P, encoding="utf-8").read()
 before = len(re.findall(r'<audio\s[^>]*\bid="sx\d+"', s))
