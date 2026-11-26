@@ -332,6 +332,7 @@ In Claude Code, type these commands to run one step at a time:
 | `/scene-flow:render` | Exports the MP4 |
 | `/scene-flow:caption` | Writes the post title, description, and hashtags |
 | `/scene-flow:publish` | Sends the video to Postiz as a draft |
+| `/scene-flow:share` | Shares a rendered project to the community showcase through a pull request |
 | `/scene-flow:theme` | Clones a reference video into a new theme |
 
 You can also just describe what you want. Claude picks the right step.

@@ -297,6 +297,7 @@ Trong Claude Code, gõ các lệnh sau để chạy từng bước:
 | `/scene-flow:render` | Xuất file MP4 |
 | `/scene-flow:caption` | Viết tiêu đề, mô tả và hashtag |
 | `/scene-flow:publish` | Gửi video lên Postiz dưới dạng bản nháp |
+| `/scene-flow:share` | Chia sẻ dự án đã render lên trang showcase cộng đồng qua pull request |
 | `/scene-flow:theme` | Clone một video mẫu thành theme mới |
 
 Bạn cũng có thể chỉ cần mô tả điều mình muốn. Claude tự chọn bước phù hợp.

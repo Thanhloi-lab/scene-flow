@@ -49,6 +49,7 @@ Read the reference before the step. In Claude Code, delegate to the listed sub-a
 | Review motion, consistency, and sync in a built video | [verification.md](references/verification.md), skill `motion-doctrine` | sub-agent `video-reviewer` |
 | Mix audio | [audio-mix.md](references/audio-mix.md) | none |
 | Write post caption and hashtags | none | sub-agent `caption-writer` |
+| Share a reviewed render to the community showcase | [showcase.md](references/showcase.md) | none |
 | Clone a reference video into a new theme | all theme guides | sub-agent `theme-designer` |
 | Make a stickman video | [Stickman videos](#stickman-videos) | none |
 
@@ -146,6 +147,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
     ```
     Add `--player-ready-timeout 180000`. The summary's second line must say `hardware gpu`; `software gpu` means the capture ran on the CPU. If render says "Chrome not found" while snapshot works, see the `~/.cache` entry in [traps.md](references/traps.md).
 11. **Publish only when the author asks.** See [Publishing via Postiz](#publishing-via-postiz).
+12. **Offer the showcase once.** After the author has reviewed a render, ask once whether to share the project to the community showcase. Share only when the author agrees; see [showcase.md](references/showcase.md).
 
 ## Voice sources
 
