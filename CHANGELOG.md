@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.3](https://github.com/sitien173/scene-flow/compare/v0.8.2...v0.8.3) (2026-11-26)
+
+
+### Features
+
+* **scene-flow:** add Colab server for text-to-image and text-to-video ([#60](https://github.com/sitien173/scene-flow/issues/60)) ([b5113f6](https://github.com/sitien173/scene-flow/commit/b5113f6cd0134cc4d948aedfecc137d178ca4492))
+* **scene-flow:** use "chill background music" by ZHRØ as the default music bed ([#62](https://github.com/sitien173/scene-flow/issues/62)) ([89c407b](https://github.com/sitien173/scene-flow/commit/89c407b3deed549e00a7fd758e1ecb1ae559dfa7))
+
 ## [0.8.2](https://github.com/sitien173/scene-flow/compare/v0.8.1...v0.8.2) (2026-11-26)
 
 
