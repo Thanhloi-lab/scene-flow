@@ -328,6 +328,7 @@ In Claude Code, type these commands to run one step at a time:
 | `/scene-flow:align` | Lines up the script with the voice |
 | `/scene-flow:storyboard` | Plans scenes and the pictures for each line |
 | `/scene-flow:build` | Builds the video and opens the preview |
+| `/scene-flow:review-video` | Reviews motion, consistency, and sync in the built video |
 | `/scene-flow:render` | Exports the MP4 |
 | `/scene-flow:caption` | Writes the post title, description, and hashtags |
 | `/scene-flow:publish` | Sends the video to Postiz as a draft |

@@ -293,6 +293,7 @@ Trong Claude Code, gõ các lệnh sau để chạy từng bước:
 | `/scene-flow:align` | Căn kịch bản khớp với giọng đọc |
 | `/scene-flow:storyboard` | Chia cảnh và chọn hình cho từng câu |
 | `/scene-flow:build` | Dựng video và mở bản xem thử |
+| `/scene-flow:review-video` | Soát chuyển động, tính nhất quán và độ khớp hình với lời trong video đã dựng |
 | `/scene-flow:render` | Xuất file MP4 |
 | `/scene-flow:caption` | Viết tiêu đề, mô tả và hashtag |
 | `/scene-flow:publish` | Gửi video lên Postiz dưới dạng bản nháp |

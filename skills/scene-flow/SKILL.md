@@ -46,6 +46,7 @@ Read the reference before the step. In Claude Code, delegate to the listed sub-a
 | Place generated or filmed clips on the voice | [clips.md](references/themes/clips.md) | none |
 | Write prompts for clips from an image or video model | [clips.md](references/themes/clips.md#prompt-packs) | none |
 | Snapshot, preview, render | [verification.md](references/verification.md) | skill `hyperframes-cli` |
+| Review motion, consistency, and sync in a built video | [verification.md](references/verification.md), skill `motion-doctrine` | sub-agent `video-reviewer` |
 | Mix audio | [audio-mix.md](references/audio-mix.md) | none |
 | Write post caption and hashtags | none | sub-agent `caption-writer` |
 | Clone a reference video into a new theme | all theme guides | sub-agent `theme-designer` |
