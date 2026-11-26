@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.4](https://github.com/sitien173/scene-flow/compare/v0.8.3...v0.8.4) (2026-11-26)
+
+
+### Features
+
+* **agents:** name a cheaper model for routine sub-agents ([#65](https://github.com/sitien173/scene-flow/issues/65)) ([2a628ae](https://github.com/sitien173/scene-flow/commit/2a628ae5e917b15d0220dc9d05fafc85cb59b87e))
+* **scene-flow:** generate media on Colab and share one Colab server across projects ([#63](https://github.com/sitien173/scene-flow/issues/63)) ([dc9fb7e](https://github.com/sitien173/scene-flow/commit/dc9fb7eb00afc626d22b314c7758029f48d4346d))
+
 ## [0.8.3](https://github.com/sitien173/scene-flow/compare/v0.8.2...v0.8.3) (2026-11-26)
 
 

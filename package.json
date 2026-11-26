@@ -1,6 +1,6 @@
 {
   "name": "scene-flow",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "Build a narrated video in HyperFrames from a script and a voiceover, a 9:16 short or a 16:9 YouTube video, with picture and voice in sync.",
   "keywords": [
     "pi-package"
