@@ -43,7 +43,11 @@ Do one step at a time and wait for the author's answer.
    - parent folder: ask "Bạn muốn tạo kênh trong thư mục nào?";
    - slogan for the end card;
    - official logo files: the author's own files only. Never generate, draw, or trace a logo;
-   - looks the channel will use, voice choice, address terms, and fixed hashtags.
+   - looks the channel will use, voice choice, address terms, and fixed hashtags;
+   - **model roles & delegation** (ask interactively, using `ask_question` when available, without hardcoding vendor/version names):
+     1. Which model the author currently uses for **Creative / Planning** (`ROADMAP.md`, `SCRIPT.md`, fact-checking, script review).
+     2. Which model the author currently uses for **Execution / Production** (TTS, ASR, alignment, composing scenes, build, preview, render).
+     3. Which subagent tier they prefer for production subagents (`inherit`, `pro`, or `flash` — noting `inherit` or a higher tier preserves full quality, and model names can be updated anytime in `AGENTS.md`).
    Leave an answer blank when the author has none yet.
 
 3. **Confirm the path.** Show the full target path, `<parent>/<folder name>`, and the tree from
@@ -69,8 +73,9 @@ Do one step at a time and wait for the author's answer.
 
 ```text
 <folder name>/
-├── AGENTS.md              # channel rules: voice, branding, hashtags
-├── CLAUDE.md              # one line: @AGENTS.md
+├── AGENTS.md              # channel rules: voice, branding, hashtags, model roles, checkpoint policy
+├── SERIES.md              # auto-synced series index & episode checkpoint digests
+├── CLAUDE.md              # optional, Claude Code only: @AGENTS.md
 ├── brand/
 │   ├── brand.json         # channel name, logo file name, slogan
 │   └── logos/             # the channel's official logo files
@@ -78,7 +83,7 @@ Do one step at a time and wait for the author's answer.
 │   └── <theme>/<model>/   # 3D characters and objects reused across videos
 ├── new-video.sh           # macOS and Linux; new-video.ps1 on Windows
 ├── videos/
-│   └── <yyyy-mm>-<slug>/  # one scene-flow project per video
+│   └── <yyyy-mm>-<slug>/  # one scene-flow project per video (includes CHECKPOINT.md)
 └── publish/
     └── <yyyy-mm>-<slug>.mp4
 ```
@@ -91,11 +96,16 @@ if the author asks.
 - **`AGENTS.md`.** Start with the title and the two opening paragraphs of
   `<scene-flow skill>/author/AGENTS.template.md`, where `<scene-flow skill>` is the base directory
   of the `scene-flow` skill. Add a `## Channel` heading with the name, niche, audience, looks, and
-  voice choice. Under the template's other headings, write only what the author told you, such as
-  address terms under "Voice and script" and fixed hashtags under "Branding". Do not copy the
-  template's example entries; they describe another author.
-- **`CLAUDE.md`.** Exactly one line: `@AGENTS.md`. Claude Code then loads the channel rules in
-  every video folder below it.
+  voice choice. Under the template's other headings ("Voice and script", "Branding", "Model roles
+  and delegation", "Series checkpoint"), write what the author chose for model roles, subagent tier,
+  address terms, and fixed hashtags. Do not copy the template's example entries; they describe
+  another author.
+- **`SERIES.md`.** Create the starter series checkpoint file by running
+  `python "<scene-flow skill>/scripts/checkpoint.py" sync "<channel path>"` (writes header plus
+  `<!-- CHECKPOINT:START -->` / `<!-- CHECKPOINT:END -->`). Agents read this file instead of
+  opening old folders in `videos/`.
+- **`CLAUDE.md` (optional, Claude Code only).** Create with one line (`@AGENTS.md`) only when the
+  author uses Claude Code; Antigravity, Codex, and other hosts read `AGENTS.md` directly.
 - **`brand/brand.json`.** `{"name": "<channel name>", "logo": "<file name in brand/logos, or empty>", "slogan": "<slogan>"}`,
   written as UTF-8 JSON. Copy the author's logo files into `brand/logos/`. When there is no logo
   yet, leave `logo` empty and tell the author that the end card keeps the template logo until
@@ -105,10 +115,11 @@ if the author asks.
   On macOS and Linux, make `new-video.sh` executable. Write `new-video.ps1` as UTF-8 with a BOM,
   so Windows PowerShell 5.1 reads a non-ASCII path correctly.
   The script finds the skill in this order: `SCENE_FLOW_SKILL` in `~/.config/scene-flow/.env`, the
-  newest version in the Claude Code plugin cache, then the path written at setup. It copies
-  `brand/logos/` into the new project and sets `BRAND_NAME`, `BRAND_LOGO`, and `SLOGAN` in the
-  project's `scripts/build.py` from `brand/brand.json`. Each build reads `brand/brand.json` again, so an
-  edit to it reaches every video on its next build.
+  Antigravity IDE plugin (`~/.gemini/config/plugins/scene-flow/skills/scene-flow`), the newest
+  version in the Claude Code plugin cache, then the path written at setup. It copies `brand/logos/`
+  when non-empty, sets `BRAND_NAME`, `BRAND_LOGO`, and `SLOGAN` in `scripts/build.py` from
+  `brand/brand.json`, and runs `checkpoint.py sync` so `SERIES.md` stays current. Each build reads
+  `brand/brand.json` again, so an edit to it reaches every video on its next build.
 
 ## Rules
 

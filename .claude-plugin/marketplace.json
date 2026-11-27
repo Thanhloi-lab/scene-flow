@@ -9,7 +9,7 @@
       "source": "./",
       "description": "Build a narrated video in HyperFrames from a script and a voiceover, a 9:16 short or a 16:9 YouTube video, with picture and voice in sync.",
       "version": "0.8.5",
-      "repository": "https://github.com/sitien173/scene-flow",
+      "repository": "https://github.com/Thanhloi-lab/scene-flow",
       "license": "Apache-2.0"
     }
   ],

@@ -2,13 +2,16 @@
 
 Read the skill first: `SKILL.md` is the pipeline, `references/style.md` holds shared rules, and
 `references/themes/<theme>.md` is the guide for the theme recorded in `meta.json`. The author's own
-preferences live in `../AGENTS.md`. The generic HyperFrames notes follow.
+preferences live in the nearest parent `AGENTS.md` above this project (for example `../AGENTS.md`
+or `../../AGENTS.md`). The generic HyperFrames notes follow.
+
+For series continuity, read the parent channel's `SERIES.md` (for example `../../SERIES.md`) instead of opening older episode folders under `videos/`, and keep this project's `CHECKPOINT.md` updated at every milestone (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `done`).
 
 ## Feedback for this video
 
 Rules here apply to this video only and override the author's style file and the skill. Add one
 entry per piece of feedback: the rule, then the reason in one line. Feedback for every future
-video goes to `../AGENTS.md` instead.
+video goes to the parent `AGENTS.md` instead.
 
 # HyperFrames Composition Project
 

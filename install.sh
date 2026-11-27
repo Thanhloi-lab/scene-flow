@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Installs scene-flow and its tools on macOS and Linux. Each missing tool is installed only after
 # you confirm; tools that are already present at the required version are left alone.
-#   curl -fsSL https://raw.githubusercontent.com/sitien173/scene-flow/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/install.sh | bash
 set -euo pipefail
 
-REPO=sitien173/scene-flow
+REPO=Thanhloi-lab/scene-flow
 RAW=https://raw.githubusercontent.com/$REPO/main
 HYPERFRAMES=hyperframes@0.9.84
 MIN_PYTHON=3.10

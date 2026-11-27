@@ -9,7 +9,7 @@ Rules live in three tiers. When two tiers disagree, the more specific one wins.
 |---|---|---|
 | Plugin | this file and the [theme guides](themes/) | rules for every author |
 | Author | `AGENTS.md` in the folder that holds the author's projects | the author's own preferences, carried into every video |
-| Project | `CLAUDE.md` in the project folder | feedback that applies to this video only |
+| Project | `AGENTS.md` in the project folder | feedback that applies to this video only |
 
 Never write an author's feedback into this file. Record it as [SKILL.md](../SKILL.md#recording-feedback) describes.
 

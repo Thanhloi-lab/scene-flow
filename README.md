@@ -1,11 +1,11 @@
-# scene-flow: làm video có lời đọc cùng Claude
+# scene-flow: làm video có lời đọc cùng AI Agent
 
-[![CI](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml)
+[![CI](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[English](README.EN.md)
+[English](README.EN.md) · Fork từ [sitien173/scene-flow](https://github.com/sitien173/scene-flow), cá nhân hóa cho Antigravity IDE, `AGENTS.md` chuẩn chung, VieNeu-TTS local, Checkpoint chuỗi video (`SERIES.md` + `CHECKPOINT.md`) và phân vai model linh hoạt.
 
-scene-flow biến một kịch bản và một file giọng đọc thành video 9:16 cho TikTok, Reels và YouTube Shorts, hoặc video 16:9 cho YouTube. Hình ảnh, phụ đề và hiệu ứng âm thanh chạy khớp theo từng từ trong giọng đọc. Bạn mô tả video bằng lời bình thường, xem thử trên trình duyệt, rồi yêu cầu sửa cho tới khi ưng ý. Claude chỉ xuất file MP4 khi bạn yêu cầu.
+scene-flow biến một kịch bản và một file giọng đọc thành video 9:16 cho TikTok, Reels và YouTube Shorts, hoặc video 16:9 cho YouTube. Hình ảnh, phụ đề và hiệu ứng âm thanh chạy khớp theo từng từ trong giọng đọc. Bạn mô tả video bằng lời bình thường, xem thử trên trình duyệt, rồi yêu cầu sửa cho tới khi ưng ý. Agent chỉ xuất file MP4 khi bạn yêu cầu.
 
 ## Nên chuẩn bị trước cho kênh
 
@@ -26,7 +26,7 @@ Chọn một giọng và giữ cố định cho mọi video của kênh. scene-f
 | Tự thu giọng | Micro và một chỗ yên tĩnh. Đây là cách tạo dấu ấn rõ nhất. | Không có |
 | Vibi, giọng ElevenLabs | Dòng `VIBI_API_KEY` trong `~/.config/scene-flow/.env`. Vibi tính credit theo số ký tự của kịch bản. | Quang Toan |
 | ElevenLabs API | Dòng `ELEVENLABS_API_KEY` trong `~/.config/scene-flow/.env`. ElevenLabs tính credit theo số ký tự của kịch bản. | Quang Toan |
-| VieNeu-TTS trên Google Colab | Lệnh `colab` đã đăng nhập tài khoản Google. Không tính phí theo ký tự, nhưng tốn compute unit của Colab. | Hải Đăng |
+| VieNeu-TTS (Local hoặc Google Colab) | Chạy thẳng trên máy với `python scripts/tts.py --provider local`, hoặc qua `colab` khi dùng GPU Colab. Không tính phí theo ký tự. | Hải Đăng |
 
 Chưa biết chọn giọng nào thì chỉ cần chọn nguồn giọng, scene-flow dùng giọng mặc định của nguồn đó. Muốn giọng AI giống giọng thật của bạn thì nhờ Claude nhái giọng từ một đoạn thu mẫu. Chỉ nhái giọng của chính bạn hoặc của người đã đồng ý. Cách chọn giọng chi tiết ở [Chọn giọng đọc](#3-chọn-giọng-đọc).
 
@@ -70,13 +70,13 @@ Bạn cần cài sẵn ít nhất một coding agent: Claude Code, Codex, Pi, ag
 **Windows:** mở PowerShell và chạy:
 
 ```powershell
-irm https://raw.githubusercontent.com/sitien173/scene-flow/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/install.ps1 | iex
 ```
 
 **macOS và Linux:** mở Terminal và chạy:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sitien173/scene-flow/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/install.sh | bash
 ```
 
 Trình cài đặt chuẩn bị:
@@ -90,24 +90,35 @@ Trình cài đặt chuẩn bị:
 | Blender, không bắt buộc, để dựng nhân vật và mô hình 3D chi tiết | 4.2 trở lên |
 | Plugin scene-flow, cho từng agent trên máy mà bạn đồng ý cài | mới nhất |
 
-Cuối cùng, trình cài đặt đề nghị chạy bước kiểm tra HyperFrames. Bước này tải trình duyệt dùng để vẽ video. Khi xong, mở cửa sổ dòng lệnh mới và khởi động agent của bạn trong thư mục làm video.
+Sau khi cài, kiểm tra môi trường HyperFrames và tải Chromium headless dùng để vẽ/render bằng lệnh `npx`:
 
-Nhận dạng giọng nói và giọng AI chạy trên Google Colab, nên bạn cần một tài khoản Google. Cách thiết lập có trong [hướng dẫn sử dụng](USER-GUIDE.md#voiceover), bản tiếng Anh.
+```powershell
+npx --yes hyperframes@0.9.84 doctor
+```
+
+Khi dựng video và xem thử / xuất MP4 (lệnh `npx` chuẩn theo flow mới):
+
+```powershell
+npx --yes hyperframes@0.9.84 preview --background
+npx --yes hyperframes@0.9.84 render --browser-gpu --player-ready-timeout 180000 -o renders/<name>.mp4
+```
+
+Nhận dạng giọng nói và giọng AI có thể chạy local (VieNeu-TTS `--provider local`) hoặc trên Google Colab ([hướng dẫn sử dụng](USER-GUIDE.md#voiceover)).
 
 ### Cập nhật
 
-Trình cập nhật đưa scene-flow lên bản mới nhất cho từng agent đã cài nó. Agent nào chưa có scene-flow thì được bỏ qua. Mỗi agent in ra một dòng kết quả. Sau đó, khởi động lại các agent vừa được cập nhật.
+Trình cập nhật đưa scene-flow lên bản mới nhất cho từng agent đã cài nó. Agent nào chưa có scene-flow thì được bỏ qua. Mỗi agent in ra một dòng kết quả. Sau đó, khởi động lại các agent vừa được cập nhật. *(Trên Windows, nếu dùng Antigravity IDE, hãy đóng hoàn toàn cửa sổ Antigravity trước khi chạy cập nhật để tránh lỗi khóa file.)*
 
 **Windows:** mở PowerShell và chạy:
 
 ```powershell
-irm https://raw.githubusercontent.com/sitien173/scene-flow/main/update.ps1 | iex
+irm https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/update.ps1 | iex
 ```
 
 **macOS và Linux:** mở Terminal và chạy:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sitien173/scene-flow/main/update.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/update.sh | bash
 ```
 
 ### Cài plugin bằng tay
@@ -116,11 +127,12 @@ Trình cài đặt tự thêm plugin cho các agent nó tìm thấy. Muốn tự
 
 | Agent | Lệnh |
 |---|---|
-| Claude Code | `claude plugin marketplace add sitien173/scene-flow` rồi `claude plugin install scene-flow@scene-flow` |
-| Codex | `codex plugin marketplace add sitien173/scene-flow` rồi `codex plugin add scene-flow@scene-flow` |
-| Pi | `pi install https://github.com/sitien173/scene-flow` |
-| agy | `git clone https://github.com/sitien173/scene-flow` rồi `agy plugin install scene-flow` |
-| Antigravity IDE | `git clone https://github.com/sitien173/scene-flow` rồi chạy `python install-agy-ide.py` trong thư mục vừa tải. Xem [README.EN.md](README.EN.md#antigravity-ide) |
+| Agent Skills CLI (`npx`) | `npx skills add Thanhloi-lab/scene-flow` |
+| Claude Code | `claude plugin marketplace add Thanhloi-lab/scene-flow` rồi `claude plugin install scene-flow@scene-flow` |
+| Codex | `codex plugin marketplace add Thanhloi-lab/scene-flow` rồi `codex plugin add scene-flow@scene-flow` |
+| Pi | `pi install https://github.com/Thanhloi-lab/scene-flow` |
+| agy | `git clone https://github.com/Thanhloi-lab/scene-flow` rồi `agy plugin install scene-flow` |
+| Antigravity IDE | `git clone https://github.com/Thanhloi-lab/scene-flow` → đóng Antigravity IDE trên Windows → chạy `python install-agy-ide.py` trong thư mục vừa tải. Xem [README.EN.md](README.EN.md#antigravity-ide) |
 
 Các lệnh ở phần dưới chỉ chạy trong Claude Code. Các agent hỗ trợ cũng chạy trong agy, Antigravity IDE và Codex.
 
@@ -136,14 +148,15 @@ Nếu bạn chưa có ý tưởng, Claude hỏi bạn thích chủ đề gì, mu
 
 ```text
 <tên-kênh>/
-├── AGENTS.md              # quy tắc chung của kênh: giọng văn, thương hiệu, hashtag
-├── CLAUDE.md              # chỉ một dòng: @AGENTS.md
+├── AGENTS.md              # quy tắc chung của kênh: giọng văn, thương hiệu, phân vai model, checkpoint
+├── SERIES.md              # tự động tổng hợp index & checkpoint mọi tập từ videos/*/CHECKPOINT.md
+├── CLAUDE.md              # tùy chọn (chỉ tạo khi dùng Claude Code): @AGENTS.md
 ├── brand/
 │   ├── brand.json         # tên kênh, file logo, slogan
 │   └── logos/             # logo chính thức của kênh
 ├── new-video.sh           # tạo một video mới và gắn thương hiệu; trên Windows là new-video.ps1
 ├── videos/
-│   └── <yyyy-mm>-<slug>/  # mỗi video là một project scene-flow riêng
+│   └── <yyyy-mm>-<slug>/  # mỗi video là một project scene-flow riêng (gồm AGENTS.md & CHECKPOINT.md)
 └── publish/
     └── <yyyy-mm>-<slug>.mp4
 ```
@@ -160,7 +173,7 @@ Trên Windows:
 powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|toon3d|cleanui|stickman|clips> [file giọng đọc]
 ```
 
-Ghi vào `AGENTS.md` những điều áp dụng cho mọi video của kênh, ví dụ màu thương hiệu, cách xưng hô, câu kết cố định, hoặc "tối đa 5 hashtag, luôn có #xuhuong". Mỗi lần làm video, mở Claude Code trong thư mục của video đó, không mở ở thư mục kênh. Nếu dùng Git, bỏ qua `publish/` và các thư mục `renders/`, `snapshots/`, `assets/audio/src/` của từng video vì chúng nặng.
+Ghi vào `AGENTS.md` những điều áp dụng cho mọi video của kênh, ví dụ màu thương hiệu, cách xưng hô, phân vai **Creative / Planning** vs **Execution / Production** model, câu kết cố định, hoặc "tối đa 5 hashtag, luôn có #xuhuong". Khi làm series nhiều tập trong Antigravity, agent chính hoạt động theo mô hình **Thin Orchestrator**: đọc `SERIES.md` thay vì đọc lại từng folder cũ trong `videos/`, giao bước nặng cho các sub-agent (trong đó có `episode-runner` chạy ở tier `inherit` cho TTS/ASR/align/dựng cảnh 2D/build/snapshot) và đồng bộ trạng thái qua `scripts/checkpoint.py` (`planned` → `scripted` → `voiced` → `built` → `rendered` → `done`). Nếu dùng Git, bỏ qua `publish/` và các thư mục `renders/`, `snapshots/`, `assets/audio/src/` của từng video vì chúng nặng.
 
 ## Làm video bằng prompt
 
@@ -304,7 +317,7 @@ Bạn cũng có thể chỉ cần mô tả điều mình muốn. Claude tự ch�
 
 ## Phong cách của bạn
 
-Claude lưu lại góp ý của bạn để không lặp lại lỗi cũ. Sở thích chung cho mọi video nằm trong `AGENTS.md` ở thư mục chứa các video. Góp ý chỉ cho một video nằm trong `CLAUDE.md` của video đó. Xem [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
+Agent lưu lại góp ý của bạn để không lặp lại lỗi cũ. Sở thích chung cho mọi video (bao gồm phân vai model và luật checkpoint) nằm trong `AGENTS.md` ở thư mục chứa các video. Góp ý chỉ cho một video nằm trong `AGENTS.md` của video đó (`CLAUDE.md` chỉ tạo thêm khi truyền `--claude-shim` cho Claude Code). Xem [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
 
 ## Giấy phép
 

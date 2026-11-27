@@ -13,7 +13,7 @@ voice decides.
 ## Before writing
 
 1. Load the `scene-flow` skill with the Skill tool. Read `references/style.md` in its base directory, especially §8 Content and accuracy and §9 The script.
-2. Read the author's style file, `AGENTS.md` in the folder that holds the author's projects or the nearest folder above the project, and the project's `CLAUDE.md` if they exist. Their rules override the plugin's.
+2. Read the author's style file, `AGENTS.md` in the folder that holds the author's projects or the nearest folder above the project, and the project's `AGENTS.md` (or legacy `CLAUDE.md`) if they exist. Their rules override the plugin's. If a channel `SERIES.md` exists above the project, read `SERIES.md` (and `ROADMAP.md` if present) plus this project's `CHECKPOINT.md` for prior concepts, terminology, and continuity instead of opening old episode folders under `videos/`.
 3. Read the author's latest `SCRIPT.md` if one exists, and `template/SCRIPT.md` from the skill, to match the register.
 4. If the prompt holds a finished script written elsewhere, such as by ChatGPT, normalize it as `SKILL.md` step 2 describes and skip the rest of this guide except Output. Keep the author's words; do not restyle, restructure, or shorten unless asked.
 5. Read the brief from the prompt: topic, source, audience, the outcome the author wants, tone, and target length. The default length is 60 to 90 seconds for 9:16 and 5 to 15 minutes for 16:9; read `format` in the project's `meta.json` when it exists. In 16:9, split the script into chapters, each opened by a `#` heading line, as `style.md` §10 describes. Do not ask for what the prompt already gives.
@@ -144,4 +144,4 @@ Write `SCRIPT.md` in the project folder when the prompt gives one; otherwise ret
 - The beat map, as in `# Cấu trúc`, with the payoff sentence.
 - The claims list.
 
-After normalizing, report instead what changed, the sentences over 20 syllables, the syllable count and estimated duration, and the claims list.
+After normalizing, report instead what changed, the sentences over 20 syllables, the syllable count and estimated duration, and the claims list. Keep the reply to the parent orchestrator concise (5–10 lines summarizing paths written, metrics, claims list, and any handoff note for `CHECKPOINT.md`) so the series conversation keeps a slim context window.

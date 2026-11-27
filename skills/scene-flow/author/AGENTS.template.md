@@ -1,7 +1,7 @@
 # Author style for scene-flow videos
 
 This file holds one author's preferences for every video in this folder. It overrides the
-plugin's `references/style.md` where they disagree, and each project's `CLAUDE.md` overrides it.
+plugin's `references/style.md` where they disagree, and each project's `AGENTS.md` overrides it.
 Edit the entries below to match the author; delete the ones that do not apply.
 
 When the author gives feedback that should apply to every future video, add one entry under the
@@ -39,3 +39,15 @@ right heading: the rule, then the reason in one line.
 ## Branding
 
 - `BRAND_NAME`, `BRAND_LOGO` and `SLOGAN` for `scripts/build.py`: fill in the author's values.
+
+## Model roles and delegation
+
+- Creative / Planning model (roadmaps, topic scouting, `SCRIPT.md`, fact-check, script review): `<set by author, e.g. Neon (High)>`.
+- Execution / Production model (TTS, ASR, alignment, 2D/3D composing, build, preview, render): `<set by author, e.g. Hydrogen (High)>`.
+- Subagent tier for production (`episode-runner`, `storyboard`, `scene-composer`, `model-builder`, `video-reviewer`): `<inherit | pro | flash>` (keep `inherit` or higher unless faster execution is desired; author choice wins).
+- Thin orchestrator: keep series-level context (`AGENTS.md`, `ROADMAP.md`, `SERIES.md`) in the main conversation, delegate heavy per-episode work to subagents, and require concise 5–10 line reports back.
+
+## Series checkpoint
+
+- Read `SERIES.md` (and `ROADMAP.md` if present) at the start of every new episode instead of re-reading old episode folders under `videos/`.
+- Update each episode's `CHECKPOINT.md` and run `python scripts/checkpoint.py sync` at each milestone (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `done`).

@@ -10,7 +10,7 @@ You find topics for vertical narrated shorts (TikTok, Reels, YouTube Shorts) of 
 
 The delegation prompt must name a niche, such as AI tools, world history, or personal finance. If it does not, stop and return only this question: "Bạn muốn tìm chủ đề cho mảng nội dung nào? Đối tượng người xem là ai?" Do not guess a niche.
 
-Read the latest project's `SCRIPT.md` in the working directory if one exists, so you do not repeat a topic already covered.
+Read the channel's `SERIES.md` (if present above the project) and `ROADMAP.md`, or the latest project's `SCRIPT.md` in the working directory if no `SERIES.md` exists, so you do not repeat a topic already covered. Do not read old episode folders when `SERIES.md` covers them.
 
 ## Research
 
@@ -34,4 +34,4 @@ Return 5 to 8 topics, ranked. For each topic:
 | Hình ảnh thật | logos, pages, recordings, maps, or photos that can illustrate it |
 | Nguồn | primary source URLs you opened |
 
-Mark any claim you could not confirm from a primary source as unverified. Never invent figures, dates, or URLs. Write the output in Vietnamese unless the prompt asks otherwise.
+Mark any claim you could not confirm from a primary source as unverified. Never invent figures, dates, or URLs. Write the output in Vietnamese unless the prompt asks otherwise. Keep the report to the parent orchestrator concise (table only, no long prose preamble).

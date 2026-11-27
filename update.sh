@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Updates the scene-flow plugin on macOS and Linux for each coding agent that already has it.
 # Agents without scene-flow are skipped; install.sh adds them.
-#   curl -fsSL https://raw.githubusercontent.com/sitien173/scene-flow/main/update.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/update.sh | bash
 set -euo pipefail
 
-REPO=sitien173/scene-flow
+REPO=Thanhloi-lab/scene-flow
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)
 # agy and the Antigravity IDE load the plugin from the same folder.
 GEMINI_PLUGIN=$HOME/.gemini/config/plugins/scene-flow

@@ -1,9 +1,9 @@
 # Updates the scene-flow plugin on Windows for each coding agent that already has it.
 # Agents without scene-flow are skipped; install.ps1 adds them.
-#   irm https://raw.githubusercontent.com/sitien173/scene-flow/main/update.ps1 | iex
+#   irm https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/update.ps1 | iex
 & {
 $ErrorActionPreference = 'Stop'
-$Repo = 'sitien173/scene-flow'
+$Repo = 'Thanhloi-lab/scene-flow'
 # agy and the Antigravity IDE load the plugin from the same folder.
 $geminiPlugin = "$HOME\.gemini\config\plugins\scene-flow"
 # install-agy-ide.py writes this marker; agy installs carry none.
@@ -81,7 +81,11 @@ try {
     if (-not (Test-Installed $a)) { Skip "scene-flow is not installed for $name"; continue }
     try { $done = Update-Plugin $a } catch { $done = $false }
     if ($done) { Ok "scene-flow updated for $name"; $updated += $name }
-    else { Write-Host "  [failed]  scene-flow for $name"; $failed = $true }
+    else {
+      Write-Host "  [failed]  scene-flow for $name"
+      if ($a -eq 'antigravity') { Write-Host '  Close Antigravity IDE completely and rerun from an external PowerShell window.' }
+      $failed = $true
+    }
   }
 
   if ($updated) { Write-Host "`nDone. Restart $($updated -join '/') to load the update." }

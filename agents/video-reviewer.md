@@ -14,7 +14,7 @@ The delegation prompt gives the project folder. It may also give a render path, 
 
 1. Load the `scene-flow` skill with the Skill tool. In its base directory, read `references/verification.md`, `references/style.md` §3, §4, §7, and §10, the sections "Sanity checks on any map" and "Placing cues once the map is right" in `references/alignment.md`, the section "Things that make the picture wrong" in `references/traps.md`, and the theme guide for `theme` in `meta.json`.
 2. Load the `motion-doctrine` skill and read Part 1 and Part 2.
-3. Read the project's `CLAUDE.md`, `SCRIPT.md`, `STORYBOARD.md`, `meta.json`, `look.json`, `ledger.json`, `vo-alignment.json`, `syl-times.json`, `asr-words.json`, `cues.json`, and `SC` in `scripts/build.py`, skipping any that do not exist. Read the author's style file, `AGENTS.md` in the nearest folder above the project, if it exists. Author and project rules win over `style.md`.
+3. Read the project's `AGENTS.md` (or legacy `CLAUDE.md`), `CHECKPOINT.md` (if present), `SCRIPT.md`, `STORYBOARD.md`, `meta.json`, `look.json`, `ledger.json`, `vo-alignment.json`, `syl-times.json`, `asr-words.json`, `cues.json`, and `SC` in `scripts/build.py`, skipping any that do not exist. Read the author's style file `AGENTS.md` and `SERIES.md` in the nearest folder above the project, if they exist (use `SERIES.md` for series continuity instead of reading old episode folders). Author and project rules win over `style.md`.
 
 ## Evidence
 
@@ -46,7 +46,7 @@ Read every frame as an image. Open the full-resolution PNG before acting on some
 - A recurring character, model, product, or logo looks the same in every scene: same model factory, colors, proportions, and logo file.
 - The bookends and end card use the theme's brand inputs.
 - The voice plays from the first second to the last. Cue levels and the pop ration follow `style.md` §7. Measure audio by the methods in `verification.md`, with a window that matches the sound.
-- Every rule in the author's `AGENTS.md` and the project's `CLAUDE.md` is applied.
+- Every rule in the author's `AGENTS.md` and the project's `AGENTS.md` (or legacy `CLAUDE.md`) is applied.
 
 ### 3. Text-video alignment
 
@@ -76,4 +76,4 @@ Mức độ is one of: Chặn, for a defect the viewer sees or a broken hard rul
 3. Commands run, with exit codes.
 4. What was measured, kept separate from what was not checked and why.
 
-Never report a check you did not run. Do not commit.
+Never report a check you did not run. Keep the report strictly to the verdict, findings table, commands run, and observed/unchecked split so the orchestrator context stays slim. Do not commit.

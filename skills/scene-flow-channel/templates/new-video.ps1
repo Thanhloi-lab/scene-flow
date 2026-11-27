@@ -13,14 +13,18 @@ try {
   $dest = Join-Path 'videos' ("{0}-{1}" -f (Get-Date -Format 'yyyy-MM'), $Slug)
   if (Test-Path $dest) { throw "$dest already exists" }
 
-  # The scene-flow skill: SCENE_FLOW_SKILL in ~/.config/scene-flow/.env, else the newest Claude Code plugin cache,
-  # else the path written at setup. The environment is not read.
+  # The scene-flow skill: SCENE_FLOW_SKILL in ~/.config/scene-flow/.env, else Antigravity IDE plugin,
+  # else the newest Claude Code plugin cache, else the path written at setup. The environment is not read.
   $skill = $null
   $envFile = Join-Path $HOME '.config/scene-flow/.env'
   if (Test-Path $envFile) {
     foreach ($line in Get-Content $envFile -Encoding UTF8) {
       if (($line.Trim() -replace '^export\s+', '') -match '^SCENE_FLOW_SKILL\s*=(.*)$') { $skill = $Matches[1].Trim().Trim('"', "'") }
     }
+  }
+  if (-not $skill) {
+    $agySkill = Join-Path $HOME '.gemini/config/plugins/scene-flow/skills/scene-flow'
+    if (Test-Path (Join-Path $agySkill 'scripts/new-project.py')) { $skill = $agySkill }
   }
   if (-not $skill) {
     $skill = Get-ChildItem (Join-Path $HOME '.claude/plugins/cache/scene-flow/scene-flow/*/skills/scene-flow') -Directory -ErrorAction SilentlyContinue |
@@ -34,7 +38,9 @@ try {
   if ($Voice) { $projectArgs += @('--voice', $Voice) }
   & python @projectArgs
   if ($LASTEXITCODE -ne 0) { throw "new-project.py failed with exit code $LASTEXITCODE" }
-  Copy-Item -Path 'brand/logos/*' -Destination (Join-Path $dest 'assets/logos') -Recurse -Force
+  if (Get-ChildItem 'brand/logos' -ErrorAction SilentlyContinue) {
+    Copy-Item -Path 'brand/logos/*' -Destination (Join-Path $dest 'assets/logos') -Recurse -Force
+  }
 
   $branding = @'
 import json, re, sys
@@ -51,6 +57,11 @@ if not brand.get("logo"):
 '@
   $branding | & python - (Join-Path $dest 'scripts/build.py')
   if ($LASTEXITCODE -ne 0) { throw "branding failed with exit code $LASTEXITCODE" }
+  $ckptScript = Join-Path $skill 'scripts/checkpoint.py'
+  if (Test-Path $ckptScript) {
+    & python $ckptScript sync '.'
+    if ($LASTEXITCODE -ne 0) { throw "checkpoint.py sync failed with exit code $LASTEXITCODE" }
+  }
   Write-Output "Created $dest"
 }
 finally {

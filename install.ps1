@@ -1,9 +1,9 @@
 # Installs scene-flow and its tools on Windows. Each missing tool is installed only after you
 # confirm; tools that are already present at the required version are left alone.
-#   irm https://raw.githubusercontent.com/sitien173/scene-flow/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/install.ps1 | iex
 & {
 $ErrorActionPreference = 'Stop'
-$Repo = 'sitien173/scene-flow'
+$Repo = 'Thanhloi-lab/scene-flow'
 $Raw = "https://raw.githubusercontent.com/$Repo/main"
 $Hyperframes = 'hyperframes@0.9.84'
 $MinPython = [version]'3.10'
@@ -195,7 +195,10 @@ for line in open(sys.argv[1]):
         if ($LASTEXITCODE -eq 0) { agy plugin install $stage | Out-Host }
         Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
       }
-      'antigravity' { python (Join-Path (Get-Source) 'install-agy-ide.py') | Out-Host }
+      'antigravity' {
+        Write-Host '  Note: close Antigravity IDE before installing/updating so Windows does not lock the plugin folder.'
+        python (Join-Path (Get-Source) 'install-agy-ide.py') | Out-Host
+      }
     }
     $LASTEXITCODE -eq 0
   }

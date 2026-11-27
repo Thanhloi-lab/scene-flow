@@ -12,16 +12,21 @@ SLUG="$1" NAME="$2" THEME="$3" VOICE="${4:-}"
 DEST="videos/$(date +%Y-%m)-$SLUG"
 [ -e "$DEST" ] && { echo "$DEST already exists" >&2; exit 1; }
 
-# The scene-flow skill: SCENE_FLOW_SKILL in ~/.config/scene-flow/.env, else the newest Claude Code plugin cache,
-# else the path written at setup. The environment is not read.
+# The scene-flow skill: SCENE_FLOW_SKILL in ~/.config/scene-flow/.env, else Antigravity IDE plugin,
+# else the newest Claude Code plugin cache, else the path written at setup. The environment is not read.
 SKILL="$( { sed -n 's/^[[:space:]]*\(export[[:space:]]*\)\{0,1\}SCENE_FLOW_SKILL[[:space:]]*=//p' "$HOME/.config/scene-flow/.env" 2>/dev/null || true; } \
   | tail -1 | tr -d "\"'\r" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
+if [ -z "$SKILL" ] && [ -f "$HOME/.gemini/config/plugins/scene-flow/skills/scene-flow/scripts/new-project.py" ]; then
+  SKILL="$HOME/.gemini/config/plugins/scene-flow/skills/scene-flow"
+fi
 SKILL="${SKILL:-$( { ls -d "$HOME"/.claude/plugins/cache/scene-flow/scene-flow/*/skills/scene-flow 2>/dev/null || true; } | sort -V | tail -1)}"
 SKILL="${SKILL:-__SCENE_FLOW_SKILL__}"
 [ -f "$SKILL/scripts/new-project.py" ] || { echo "scene-flow skill not found; set SCENE_FLOW_SKILL in ~/.config/scene-flow/.env" >&2; exit 1; }
 
 python3 "$SKILL/scripts/new-project.py" "$DEST" --name "$NAME" --theme "$THEME" --format "$FORMAT" ${VOICE:+--voice "$VOICE"}
-cp -R brand/logos/. "$DEST/assets/logos/"
+if [ -d brand/logos ] && [ -n "$(ls -A brand/logos 2>/dev/null)" ]; then
+  cp -R brand/logos/. "$DEST/assets/logos/"
+fi
 python3 - "$DEST/scripts/build.py" <<'PY'
 import json, re, sys
 brand = json.load(open("brand/brand.json", encoding="utf-8"))
@@ -35,4 +40,7 @@ open(sys.argv[1], "w", encoding="utf-8").write(src)
 if not brand.get("logo"):
     print("brand/brand.json has no logo; the end card keeps the template logo")
 PY
+if [ -f "$SKILL/scripts/checkpoint.py" ]; then
+  python3 "$SKILL/scripts/checkpoint.py" sync .
+fi
 echo "Created $DEST"

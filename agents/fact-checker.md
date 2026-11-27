@@ -26,4 +26,4 @@ Trạng thái is one of: Đúng, Sai, Thiếu ý, Không kiểm chứng được
 - For Thiếu ý, state what the line omits.
 - For Không kiểm chứng được, recommend dropping the claim.
 
-End with a short summary the author can paste into `BRIEF.md`: what was corrected, what was dropped, and why. Never claim to have checked a source you did not open. Write in Vietnamese unless the prompt asks otherwise.
+End with a short summary the author can paste into `BRIEF.md`: what was corrected, what was dropped, and why. Never claim to have checked a source you did not open. Write in Vietnamese unless the prompt asks otherwise. Keep your reply concise (table + short summary; do not quote full source pages).

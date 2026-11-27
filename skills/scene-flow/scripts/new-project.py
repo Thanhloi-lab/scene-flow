@@ -29,7 +29,7 @@ PIPELINE = [
     "colab.py", "prep-voice.py", "tts.py", "asr.py", "plan-beats.py", "align-asr.py", "syl-times.py", "fix-syl.py", "silences.py",
     "karaoke.py", "add-sfx.py", "build.py", "look.py", "make.sh", "make-media.py", "cdp.mjs", "sheet.py", "edit_helpers.py",
     "audit-sync.py", "word-times.py", "install-map.py", "resfx.py", "synth-sfx.py",
-    "postiz.py", "sfx-gain.py", "settings.py", "scriptmd.py", "lint.py", "gen-media.py",
+    "postiz.py", "sfx-gain.py", "settings.py", "scriptmd.py", "lint.py", "gen-media.py", "checkpoint.py",
 ]
 # (skill source, project destination)
 ASSETS = [
@@ -76,6 +76,7 @@ ap.add_argument("--voice", default=None)
 ap.add_argument("--theme", choices=["neon3d", "toon3d", "cleanui", "stickman", "clips"], required=True)
 ap.add_argument("--format", choices=["9x16", "16x9"], default="9x16")
 ap.add_argument("--force", action="store_true")
+ap.add_argument("--claude-shim", action="store_true", help="also write CLAUDE.md with @AGENTS.md for Claude Code")
 a = ap.parse_args()
 
 THEME_DIR = os.path.join(SKILL, "template", "themes", a.theme)
@@ -121,10 +122,16 @@ for d in ("assets/video/src", "assets/img", "research/shots", "snapshots"):
     os.makedirs(os.path.join(dest, d), exist_ok=True)
 pointer = os.path.join(dest, ".skills-dir")
 io.open(pointer, "w", encoding="utf-8", newline="\n").write(os.path.dirname(SKILL) + "\n")
+if a.claude_shim:
+    shim = os.path.join(dest, "CLAUDE.md")
+    if a.force or not os.path.exists(shim):
+        io.open(shim, "w", encoding="utf-8", newline="\n").write("@AGENTS.md\n")
 
 if a.force or not os.path.exists(meta) or json.load(io.open(meta, encoding="utf-8")).get("id") == "my-video":
     json.dump({"id": pid, "name": name, "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "theme": a.theme, "format": a.format},
               io.open(meta, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ckpt_cmd = [sys.executable, os.path.join(SKILL, "scripts", "checkpoint.py"), "init", dest, "--no-sync"] + (["--force"] if a.force else [])
+subprocess.run(ckpt_cmd, check=True)
 pkg = os.path.join(dest, "package.json")
 p = json.load(io.open(pkg, encoding="utf-8"))
 if p.get("name") in (None, "my-video"):

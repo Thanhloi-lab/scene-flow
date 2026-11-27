@@ -1,9 +1,9 @@
-# scene-flow: narrated videos with Claude
+# scene-flow: narrated videos with AI Agents
 
-[![CI](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/sitien173/scene-flow/actions/workflows/ci.yml)
+[![CI](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[Tiếng Việt](README.md)
+[Tiếng Việt](README.md) · Forked from [sitien173/scene-flow](https://github.com/sitien173/scene-flow), personalized for Antigravity IDE, generic `AGENTS.md` templates, local VieNeu-TTS, two-tier series checkpoints (`SERIES.md` + `CHECKPOINT.md`), and flexible model roles.
 
 scene-flow turns a script and a voice recording into a 9:16 video for TikTok, Reels, and YouTube Shorts, or a 16:9 video for YouTube. Pictures, captions, and sound effects follow the voice word by word. You describe the video in plain language, review it in your browser, and ask for changes until you are happy. Claude exports the MP4 only when you ask.
 
@@ -26,7 +26,7 @@ Pick one voice and keep it for every video on the channel. scene-flow supports f
 | Your own recording | A microphone and a quiet room. This is the most distinctive choice. | None |
 | Vibi, ElevenLabs voices | A `VIBI_API_KEY` line in `~/.config/scene-flow/.env`. Vibi charges credits per character of the script. | Quang Toan |
 | ElevenLabs API | An `ELEVENLABS_API_KEY` line in `~/.config/scene-flow/.env`. ElevenLabs charges credits per character of the script. | Quang Toan |
-| VieNeu-TTS on Google Colab | The `colab` command signed in to your Google account. No per-character charge, but it uses Colab compute units. | Hải Đăng |
+| VieNeu-TTS (Local or Google Colab) | Run locally with `python scripts/tts.py --provider local`, or on Colab via `colab`. No per-character charge. | Hải Đăng |
 
 If you are not sure which voice to use, just pick a source and scene-flow uses that source's default voice. For an AI voice that sounds like you, ask Claude to clone it from a sample recording. Clone only your own voice or the voice of someone who has agreed. Details are in [Choose a voice](#3-choose-a-voice).
 
@@ -70,13 +70,13 @@ You need at least one coding agent installed first: Claude Code, Codex, Pi, agy,
 **Windows:** open PowerShell and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/sitien173/scene-flow/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/install.ps1 | iex
 ```
 
 **macOS and Linux:** open Terminal and run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sitien173/scene-flow/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/install.sh | bash
 ```
 
 The installer sets up:
@@ -90,24 +90,35 @@ The installer sets up:
 | Blender, optional, for detailed 3D characters and models | 4.2 or newer |
 | The scene-flow plugin, for each agent on your computer that you agree to | latest |
 
-At the end it offers to run a HyperFrames check, which downloads the browser used to draw the video. When it finishes, open a new terminal and start your agent in the folder for your videos.
+After installing, run the HyperFrames doctor check via `npx` to verify Node, FFmpeg, and download headless Chromium:
 
-Speech recognition and the AI voice run on Google Colab. You need a Google account. Setup is in the [user guide](USER-GUIDE.md#voiceover).
+```bash
+npx --yes hyperframes@0.9.84 doctor
+```
+
+Standard `npx` preview and GPU render commands used by the pipeline:
+
+```bash
+npx --yes hyperframes@0.9.84 preview --background
+npx --yes hyperframes@0.9.84 render --browser-gpu --player-ready-timeout 180000 -o renders/<name>.mp4
+```
+
+Speech recognition and AI voice can run locally (VieNeu-TTS `--provider local`) or on Google Colab. Setup is in the [user guide](USER-GUIDE.md#voiceover).
 
 ### Update
 
-The updater brings scene-flow to the latest version for each agent that already has it. It skips agents without scene-flow and prints one line per agent. Restart each updated agent afterward.
+The updater brings scene-flow to the latest version for each agent that already has it. It skips agents without scene-flow and prints one line per agent. Restart each updated agent afterward. *(On Windows, close all Antigravity IDE windows before updating so the plugin directory is not locked.)*
 
 **Windows:** open PowerShell and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/sitien173/scene-flow/main/update.ps1 | iex
+irm https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/update.ps1 | iex
 ```
 
 **macOS and Linux:** open Terminal and run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sitien173/scene-flow/main/update.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Thanhloi-lab/scene-flow/main/update.sh | bash
 ```
 
 ### Install the plugin by hand
@@ -116,11 +127,12 @@ The installer adds the plugin for each agent it finds. To add it yourself, insta
 
 | Agent | Command |
 |---|---|
-| Claude Code | `claude plugin marketplace add sitien173/scene-flow` then `claude plugin install scene-flow@scene-flow` |
-| Codex | `codex plugin marketplace add sitien173/scene-flow` then `codex plugin add scene-flow@scene-flow` |
-| Pi | `pi install https://github.com/sitien173/scene-flow` |
-| agy | `git clone https://github.com/sitien173/scene-flow` then `agy plugin install scene-flow` |
-| Antigravity IDE | `git clone https://github.com/sitien173/scene-flow` then run `python install-agy-ide.py` from the clone folder; see [Antigravity IDE](#antigravity-ide) |
+| Agent Skills CLI (`npx`) | `npx skills add Thanhloi-lab/scene-flow` |
+| Claude Code | `claude plugin marketplace add Thanhloi-lab/scene-flow` then `claude plugin install scene-flow@scene-flow` |
+| Codex | `codex plugin marketplace add Thanhloi-lab/scene-flow` then `codex plugin add scene-flow@scene-flow` |
+| Pi | `pi install https://github.com/Thanhloi-lab/scene-flow` |
+| agy | `git clone https://github.com/Thanhloi-lab/scene-flow` then `agy plugin install scene-flow` |
+| Antigravity IDE | `git clone https://github.com/Thanhloi-lab/scene-flow` -> close Antigravity IDE on Windows -> run `python install-agy-ide.py` from the clone folder; see [Antigravity IDE](#antigravity-ide) |
 
 The commands below work only in Claude Code. The helper agents also run in agy, the Antigravity IDE, and Codex.
 
@@ -128,10 +140,10 @@ The commands below work only in Claude Code. The helper agents also run in agy, 
 
 If you installed scene-flow with `agy plugin install`, the Antigravity IDE already loads it. Skip this section. The script refuses that folder.
 
-Otherwise, clone the repository and run the install script from the clone folder. It needs Python 3.10 or later:
+Otherwise, close all Antigravity IDE windows (on Windows, an open window locks `~/.gemini/config/plugins/scene-flow`), clone the repository, and run the install script from an external terminal (Python 3.10+):
 
 ```bash
-git clone https://github.com/sitien173/scene-flow
+git clone https://github.com/Thanhloi-lab/scene-flow
 cd scene-flow
 python install-agy-ide.py
 ```
@@ -171,14 +183,15 @@ If you have no idea yet, Claude asks what you like, who you want to talk to, and
 
 ```text
 <channel-name>/
-├── AGENTS.md              # channel-wide rules: voice, branding, hashtags
-├── CLAUDE.md              # one line: @AGENTS.md
+├── AGENTS.md              # channel-wide rules: voice, branding, hashtags, model roles, checkpoint policy
+├── SERIES.md              # auto-synced index & compact digests across videos/*/CHECKPOINT.md
+├── CLAUDE.md              # optional (Claude Code only): @AGENTS.md
 ├── brand/
 │   ├── brand.json         # channel name, logo file, slogan
 │   └── logos/             # the channel's official logos
 ├── new-video.sh           # creates a new video and applies the branding; new-video.ps1 on Windows
 ├── videos/
-│   └── <yyyy-mm>-<slug>/  # each video is its own scene-flow project
+│   └── <yyyy-mm>-<slug>/  # each video is its own scene-flow project (includes AGENTS.md & CHECKPOINT.md)
 └── publish/
     └── <yyyy-mm>-<slug>.mp4
 ```
@@ -195,7 +208,7 @@ On Windows:
 powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice file]
 ```
 
-Put what applies to every video of the channel in `AGENTS.md`, for example brand colors, address terms, a fixed closing line, or "at most 5 hashtags, always include #xuhuong". For each video, open Claude Code in that video's folder, not in the channel folder. If you use Git, ignore `publish/` and each video's `renders/`, `snapshots/`, and `assets/audio/src/` folders, since they are large.
+Put what applies to every video of the channel in `AGENTS.md`, for example brand colors, address terms, **Creative / Planning** vs **Execution / Production** model roles, a fixed closing line, or "at most 5 hashtags, always include #xuhuong". For multi-episode series in Antigravity, the orchestrator follows a **Thin Orchestrator** flow: read `SERIES.md` instead of re-reading old episode folders under `videos/`, delegate heavy steps to sub-agents (including `episode-runner` at `inherit` tier for TTS/ASR/align/2D scenes/build/snapshots), and sync milestones via `scripts/checkpoint.py` (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `done`). If you use Git, ignore `publish/` and each video's `renders/`, `snapshots/`, and `assets/audio/src/` folders, since they are large.
 
 ## Make a video with prompts
 
@@ -339,7 +352,7 @@ You can also just describe what you want. Claude picks the right step.
 
 ## Your style
 
-Claude saves your feedback so it does not repeat a mistake. Preferences for all your videos go in `AGENTS.md` in the folder that holds them; feedback for one video goes in that video's `CLAUDE.md`. See [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
+The agent saves your feedback so it does not repeat a mistake. Preferences for all your videos (including model roles and checkpoint policy) go in `AGENTS.md` in the folder that holds them; feedback for one video goes in that video's `AGENTS.md` (`CLAUDE.md` is only added when `--claude-shim` is passed for Claude Code). See [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
 
 ## License
 

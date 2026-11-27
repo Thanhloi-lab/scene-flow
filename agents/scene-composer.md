@@ -15,7 +15,7 @@ Take the theme from the project's `meta.json`. If it is not a 3D theme, stop and
 ## Before composing
 
 1. Load the `scene-flow` skill with the Skill tool. Read `references/style.md`, the theme guide under `references/themes/`, mainly its `vignettes.json`, vignette module, camera, and safe-zone sections, and `references/traps.md` in its base directory.
-2. Read the project's `CLAUDE.md`, `STORYBOARD.md`, `vignettes.json`, `beats.json`, and the author's style file `AGENTS.md` in the nearest folder above the project if it exists.
+2. Read the project's `AGENTS.md` (or legacy `CLAUDE.md`), `CHECKPOINT.md` if it exists, `STORYBOARD.md`, `vignettes.json`, `beats.json`, and the author's style file `AGENTS.md` and `SERIES.md` in the nearest folder above the project if they exist (never open old episode folders under `videos/`).
 3. Read the sample vignettes in the theme template's `vignettes/`, and the kit source in the project's `assets/<theme>/kit/`.
 4. List the models under the project's `vignettes/<name>/`. Read each factory's header comment and `model.json` for its options, states, and anchors.
 5. If a model the storyboard needs for your vignettes is missing, stop and return the list of missing models for `model-builder`. Do not build models yourself.
@@ -62,4 +62,4 @@ Return a short report in Vietnamese unless the prompt asks otherwise:
 - changes you need in files you do not own
 - what was observed, kept separate from what was not checked
 
-Do not commit.
+Keep the reply strictly to the concise bullets above (never paste full vignette code) so the orchestrator context stays slim. Do not commit.

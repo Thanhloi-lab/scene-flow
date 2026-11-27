@@ -46,6 +46,7 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 | script | generic? | edit per project |
 |---|---|---|
 | `new-project.py` | **yes** | — run from the skill: shared template + selected theme + scripts + assets into a new folder; `--theme neon3d|toon3d|cleanui|stickman|clips` (required); `--format 9x16|16x9`, default 9x16, 16x9 for every theme |
+| `checkpoint.py` | **yes** | — manage per-episode `CHECKPOINT.md` (`init`, `set`) and sync all episodes under `videos/` into channel `SERIES.md` (`sync`, `show`) |
 | `prep-voice.py` | **yes** | `--tempo` only when the author chooses a faster read |
 | `tts.py` | **yes** | — Vietnamese voice from SCRIPT.md via VieNeu-TTS on Colab, or on this machine with `--provider local`: default voice Hải Đăng, `--voice <preset>`, `--ref <clip.wav>`, `--list`; or via Vibi with `--provider vibi` (`VIBI_API_KEY` from `.env`, `--voice <ElevenLabs id>`, `--lang`, `--model`); or via the ElevenLabs API with `--provider elevenlabs` (`ELEVENLABS_API_KEY` from `.env`, same options plus `--list`); applies the `scriptmd.py` marks; levels it with prep-voice.py |
 | `asr.py` | mostly | `language="vi"`; model as argv (`small`, `medium`) via OpenAI Whisper on Colab, or whisper.cpp on this machine with `--local` through `hyperframes transcribe` |
@@ -91,7 +92,7 @@ the local Three.js runtime, bloom passes, and the neon kit. Build them with `bas
 `build.py` prints the vignette table and rejects bad anchors, missing modules, banned APIs, a fly
 without `portal()`, a cut outside silence, and more than 3 flashes in 1 s. See the
 [neon3d theme guide](../references/themes/neon3d.md).
-[`tests/neon3d-check.mjs`](https://github.com/sitien173/scene-flow/blob/main/tests/neon3d-check.mjs) checks determinism, blank frames, and
+[`tests/neon3d-check.mjs`](https://github.com/Thanhloi-lab/scene-flow/blob/main/tests/neon3d-check.mjs) checks determinism, blank frames, and
 layout in a built project. Set `CHROME_PATH` to `chrome-headless-shell` and pass the built project directory.
 
 Toon3d projects receive the same root files plus `look.json` and the toon kit. `build.py` also rejects a
