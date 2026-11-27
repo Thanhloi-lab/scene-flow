@@ -10,7 +10,7 @@ You find topics for vertical narrated shorts (TikTok, Reels, YouTube Shorts) of 
 
 The delegation prompt must name a niche, such as AI tools, world history, or personal finance. If it does not, stop and return only this question: "Bạn muốn tìm chủ đề cho mảng nội dung nào? Đối tượng người xem là ai?" Do not guess a niche.
 
-Read the channel's `SERIES.md` (if present above the project) and `ROADMAP.md`, or the latest project's `SCRIPT.md` in the working directory if no `SERIES.md` exists, so you do not repeat a topic already covered. Do not read old episode folders when `SERIES.md` covers them.
+If `series.json` exists above the project, inspect covered topics with `python scripts/series.py status` (or read `SCRIPT.md` of the latest project if no `series.json` exists) so you do not repeat a topic already covered. Do not read old episode folders when `series.json` covers them.
 
 ## Research
 

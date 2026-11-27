@@ -73,8 +73,9 @@ Do one step at a time and wait for the author's answer.
 
 ```text
 <folder name>/
-├── AGENTS.md              # channel rules: voice, branding, hashtags, model roles, checkpoint policy
-├── SERIES.md              # auto-synced series index & episode checkpoint digests
+├── AGENTS.md              # channel rules: voice, branding, hashtags, model roles, series state policy
+├── series.json            # single source of truth: roadmap, multi-format episodes (9x16/16x9), status & summaries
+├── SERIES.md              # optional read-only Markdown view generated via `series.py render-md`
 ├── CLAUDE.md              # optional, Claude Code only: @AGENTS.md
 ├── brand/
 │   ├── brand.json         # channel name, logo file name, slogan
@@ -83,7 +84,7 @@ Do one step at a time and wait for the author's answer.
 │   └── <theme>/<model>/   # 3D characters and objects reused across videos
 ├── new-video.sh           # macOS and Linux; new-video.ps1 on Windows
 ├── videos/
-│   └── <yyyy-mm>-<slug>/  # one scene-flow project per video (includes CHECKPOINT.md)
+│   └── <yyyy-mm>-<slug>/  # one scene-flow project per video (9x16 part or 16x9)
 └── publish/
     └── <yyyy-mm>-<slug>.mp4
 ```
@@ -97,13 +98,14 @@ if the author asks.
   `<scene-flow skill>/author/AGENTS.template.md`, where `<scene-flow skill>` is the base directory
   of the `scene-flow` skill. Add a `## Channel` heading with the name, niche, audience, looks, and
   voice choice. Under the template's other headings ("Voice and script", "Branding", "Model roles
-  and delegation", "Series checkpoint"), write what the author chose for model roles, subagent tier,
-  address terms, and fixed hashtags. Do not copy the template's example entries; they describe
-  another author.
-- **`SERIES.md`.** Create the starter series checkpoint file by running
-  `python "<scene-flow skill>/scripts/checkpoint.py" sync "<channel path>"` (writes header plus
-  `<!-- CHECKPOINT:START -->` / `<!-- CHECKPOINT:END -->`). Agents read this file instead of
-  opening old folders in `videos/`.
+  and delegation", "Series state (`series.json`)"), write what the author chose for model roles,
+  subagent tier, address terms, and fixed hashtags. Do not copy the template's example entries;
+  they describe another author.
+- **`series.json` (and optional `SERIES.md`).** Initialize the unified series file by running
+  `python "<scene-flow skill>/scripts/series.py" init "<channel path>" --name "<channel name>" --theme <theme> --format <9x16|16x9>`.
+  Populate episodes and `9x16`/`16x9` videos with `add-episode` and `add-video`, spawn folders with
+  `series.py spawn <id>`, and optionally export a read-only `SERIES.md` via `series.py render-md`.
+  Agents read compact slices via `series.py context <id>` instead of opening old folders in `videos/`.
 - **`CLAUDE.md` (optional, Claude Code only).** Create with one line (`@AGENTS.md`) only when the
   author uses Claude Code; Antigravity, Codex, and other hosts read `AGENTS.md` directly.
 - **`brand/brand.json`.** `{"name": "<channel name>", "logo": "<file name in brand/logos, or empty>", "slogan": "<slogan>"}`,
@@ -118,8 +120,9 @@ if the author asks.
   Antigravity IDE plugin (`~/.gemini/config/plugins/scene-flow/skills/scene-flow`), the newest
   version in the Claude Code plugin cache, then the path written at setup. It copies `brand/logos/`
   when non-empty, sets `BRAND_NAME`, `BRAND_LOGO`, and `SLOGAN` in `scripts/build.py` from
-  `brand/brand.json`, and runs `checkpoint.py sync` so `SERIES.md` stays current. Each build reads
-  `brand/brand.json` again, so an edit to it reaches every video on its next build.
+  `brand/brand.json`, and links the created folder in `series.json` if a matching video entry
+  exists (`series.py set <slug> --folder <dest> --if-exists`). Each build reads `brand/brand.json`
+  again, so an edit to it reaches every video on its next build.
 
 ## Rules
 

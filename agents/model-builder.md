@@ -15,7 +15,7 @@ Take the theme from the prompt or the project's `meta.json`. If neither names a 
 ## Before building
 
 1. Load the `scene-flow` skill with the Skill tool. Read `references/style.md`, the theme guide under `references/themes/`, including its "Models" section, and `references/traps.md` in its base directory.
-2. Read the project's `AGENTS.md` (or legacy `CLAUDE.md`), `CHECKPOINT.md` if it exists, `STORYBOARD.md` if it exists, `vignettes.json`, the vignettes that will show the model, and the author's style file `AGENTS.md` and `SERIES.md` in the nearest folder above the project if they exist (never open old episode folders under `videos/`).
+2. Read the project's `AGENTS.md` (or legacy `CLAUDE.md`), `STORYBOARD.md` if it exists, `vignettes.json`, the vignettes that will show the model, and the author's style file `AGENTS.md` in the nearest folder above the project if it exists. If `series.json` exists above the project, run `python scripts/series.py context .` (never open old episode folders under `videos/`).
 3. Find the channel root: the nearest folder above the project that contains `brand/brand.json`. Without one there is no library; skip steps 4 and "Save".
 4. Read every `model.json` under `<channel>/library/<theme>/`. A folder without both `model.json` and `preview.png` is incomplete; report it and do not reuse it.
 5. Load the `3dviz-pro-max` skill. Follow its workflow steps 1, 2, 4, 7, 8, and 9 for the model. Read `references/object-reasoning.md`, `references/object-craft.md`, and `references/motion-and-state.md` in its base directory.

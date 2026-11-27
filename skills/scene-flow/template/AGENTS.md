@@ -5,7 +5,7 @@ Read the skill first: `SKILL.md` is the pipeline, `references/style.md` holds sh
 preferences live in the nearest parent `AGENTS.md` above this project (for example `../AGENTS.md`
 or `../../AGENTS.md`). The generic HyperFrames notes follow.
 
-For series continuity, read the parent channel's `SERIES.md` (for example `../../SERIES.md`) instead of opening older episode folders under `videos/`, and keep this project's `CHECKPOINT.md` updated at every milestone (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `done`).
+For series continuity, run `python scripts/series.py context .` against the parent channel's `series.json` instead of opening older episode folders under `videos/`, and update this video's milestone via `python scripts/series.py set . --status <status>` (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `published` -> `done`).
 
 ## Feedback for this video
 

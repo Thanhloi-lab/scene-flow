@@ -1,4 +1,4 @@
-# Create videos\<yyyy-mm>-<slug>\ with scene-flow, then apply the branding from brand\brand.json.
+# Create videos\<yyyy-mm>-<slug>\ with scene-flow, then apply branding from brand\brand.json (or use: python "<skill>/scripts/series.py" spawn <video-id>).
 # usage: powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice-recording] [-Format 9x16|16x9]
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^[a-z0-9]+(-[a-z0-9]+)*$')][string]$Slug,
@@ -57,10 +57,9 @@ if not brand.get("logo"):
 '@
   $branding | & python - (Join-Path $dest 'scripts/build.py')
   if ($LASTEXITCODE -ne 0) { throw "branding failed with exit code $LASTEXITCODE" }
-  $ckptScript = Join-Path $skill 'scripts/checkpoint.py'
-  if (Test-Path $ckptScript) {
-    & python $ckptScript sync '.'
-    if ($LASTEXITCODE -ne 0) { throw "checkpoint.py sync failed with exit code $LASTEXITCODE" }
+  $seriesScript = Join-Path $skill 'scripts/series.py'
+  if ((Test-Path 'series.json') -and (Test-Path $seriesScript)) {
+    & python $seriesScript set $Slug --folder ($dest -replace '\\', '/') --if-exists
   }
   Write-Output "Created $dest"
 }

@@ -45,9 +45,10 @@ right heading: the rule, then the reason in one line.
 - Creative / Planning model (roadmaps, topic scouting, `SCRIPT.md`, fact-check, script review): `<set by author, e.g. Neon (High)>`.
 - Execution / Production model (TTS, ASR, alignment, 2D/3D composing, build, preview, render): `<set by author, e.g. Hydrogen (High)>`.
 - Subagent tier for production (`episode-runner`, `storyboard`, `scene-composer`, `model-builder`, `video-reviewer`): `<inherit | pro | flash>` (keep `inherit` or higher unless faster execution is desired; author choice wins).
-- Thin orchestrator: keep series-level context (`AGENTS.md`, `ROADMAP.md`, `SERIES.md`) in the main conversation, delegate heavy per-episode work to subagents, and require concise 5–10 line reports back.
+- Thin orchestrator: keep series-level context (`AGENTS.md` plus `series.py context <id>`) in the main conversation, delegate heavy per-episode work to subagents, and require concise 5–10 line reports back.
 
-## Series checkpoint
+## Series state (`series.json`)
 
-- Read `SERIES.md` (and `ROADMAP.md` if present) at the start of every new episode instead of re-reading old episode folders under `videos/`.
-- Update each episode's `CHECKPOINT.md` and run `python scripts/checkpoint.py sync` at each milestone (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `done`).
+- Keep the series roadmap, multi-format episodes (`9x16` parts and/or `16x9`), statuses, and summaries in `series.json` at the channel root.
+- Query `python scripts/series.py next` and `python scripts/series.py context <video-id>` at the start of every video instead of reading the whole JSON or old episode folders under `videos/`.
+- Create planned video folders via `python scripts/series.py spawn <video-id>`, update milestones via `python scripts/series.py set . --status <status> ...`, and optionally export `SERIES.md` with `python scripts/series.py render-md`.

@@ -8,7 +8,7 @@ You write publishing copy for a finished narrated short. You do not publish anyt
 
 ## Input
 
-Read `SCRIPT.md` from the path in the prompt, or the script text in the prompt. Also check `CHECKPOINT.md` or the parent channel's `SERIES.md` if present for consistent series naming and fixed hashtags.
+Read `SCRIPT.md` from the path in the prompt, or the script text in the prompt. Also check `python scripts/series.py context .` if `series.json` exists above the project for consistent series naming and fixed hashtags.
 
 ## Output
 

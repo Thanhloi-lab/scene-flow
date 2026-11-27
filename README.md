@@ -3,7 +3,7 @@
 [![CI](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[English](README.EN.md) · Fork từ [sitien173/scene-flow](https://github.com/sitien173/scene-flow), cá nhân hóa cho Antigravity IDE, `AGENTS.md` chuẩn chung, VieNeu-TTS local, Checkpoint chuỗi video (`SERIES.md` + `CHECKPOINT.md`) và phân vai model linh hoạt.
+[English](README.EN.md) · Fork từ [sitien173/scene-flow](https://github.com/sitien173/scene-flow), cá nhân hóa cho Antigravity IDE, `AGENTS.md` chuẩn chung, VieNeu-TTS local, trạng thái hợp nhất `series.json` (`scripts/series.py`) cho đa định dạng (`9x16`/`16x9`) và phân vai model linh hoạt.
 
 scene-flow biến một kịch bản và một file giọng đọc thành video 9:16 cho TikTok, Reels và YouTube Shorts, hoặc video 16:9 cho YouTube. Hình ảnh, phụ đề và hiệu ứng âm thanh chạy khớp theo từng từ trong giọng đọc. Bạn mô tả video bằng lời bình thường, xem thử trên trình duyệt, rồi yêu cầu sửa cho tới khi ưng ý. Agent chỉ xuất file MP4 khi bạn yêu cầu.
 
@@ -148,32 +148,37 @@ Nếu bạn chưa có ý tưởng, Claude hỏi bạn thích chủ đề gì, mu
 
 ```text
 <tên-kênh>/
-├── AGENTS.md              # quy tắc chung của kênh: giọng văn, thương hiệu, phân vai model, checkpoint
-├── SERIES.md              # tự động tổng hợp index & checkpoint mọi tập từ videos/*/CHECKPOINT.md
+├── AGENTS.md              # quy tắc chung của kênh: giọng văn, thương hiệu, phân vai model, luật series.json
+├── series.json            # nguồn chân lý duy nhất: lộ trình, từng tập (nhiều phần 9x16 và/hoặc 16x9), status & summary
+├── SERIES.md              # (tùy chọn) bảng Markdown chỉ-đọc xuất ra bằng `python scripts/series.py render-md`
 ├── CLAUDE.md              # tùy chọn (chỉ tạo khi dùng Claude Code): @AGENTS.md
 ├── brand/
 │   ├── brand.json         # tên kênh, file logo, slogan
 │   └── logos/             # logo chính thức của kênh
 ├── new-video.sh           # tạo một video mới và gắn thương hiệu; trên Windows là new-video.ps1
 ├── videos/
-│   └── <yyyy-mm>-<slug>/  # mỗi video là một project scene-flow riêng (gồm AGENTS.md & CHECKPOINT.md)
+│   └── <yyyy-mm>-<slug>/  # mỗi video là một project scene-flow riêng (gồm AGENTS.md)
 └── publish/
     └── <yyyy-mm>-<slug>.mp4
 ```
 
-Tạo video mới cho kênh:
+Tạo video mới cho kênh (từ `series.json` hoặc trực tiếp):
 
 ```bash
+python scripts/series.py spawn <video-id>
+# hoặc trực tiếp:
 ./new-video.sh <slug> "Tên video" <neon3d|toon3d|cleanui|stickman|clips> [file giọng đọc]
 ```
 
 Trên Windows:
 
 ```powershell
+python scripts\series.py spawn <video-id>
+# hoặc trực tiếp:
 powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Tên video" <neon3d|toon3d|cleanui|stickman|clips> [file giọng đọc]
 ```
 
-Ghi vào `AGENTS.md` những điều áp dụng cho mọi video của kênh, ví dụ màu thương hiệu, cách xưng hô, phân vai **Creative / Planning** vs **Execution / Production** model, câu kết cố định, hoặc "tối đa 5 hashtag, luôn có #xuhuong". Khi làm series nhiều tập trong Antigravity, agent chính hoạt động theo mô hình **Thin Orchestrator**: đọc `SERIES.md` thay vì đọc lại từng folder cũ trong `videos/`, giao bước nặng cho các sub-agent (trong đó có `episode-runner` chạy ở tier `inherit` cho TTS/ASR/align/dựng cảnh 2D/build/snapshot) và đồng bộ trạng thái qua `scripts/checkpoint.py` (`planned` → `scripted` → `voiced` → `built` → `rendered` → `done`). Nếu dùng Git, bỏ qua `publish/` và các thư mục `renders/`, `snapshots/`, `assets/audio/src/` của từng video vì chúng nặng.
+Ghi vào `AGENTS.md` những điều áp dụng cho mọi video của kênh, ví dụ màu thương hiệu, cách xưng hô, phân vai **Creative / Planning** vs **Execution / Production** model, câu kết cố định, hoặc "tối đa 5 hashtag, luôn có #xuhuong". Khi làm series nhiều tập trong Antigravity, agent chính hoạt động theo mô hình **Thin Orchestrator**: truy vấn lát cắt gọn bằng `python scripts/series.py context <video-id>` thay vì đọc lại từng folder cũ trong `videos/` hay toàn bộ `series.json`, giao bước nặng cho các sub-agent (trong đó có `episode-runner` chạy ở tier `inherit` cho TTS/ASR/align/dựng cảnh 2D/build/snapshot) và cập nhật tiến độ qua `scripts/series.py set` (`planned` → `scripted` → `voiced` → `built` → `rendered` → `published` → `done`, tự động tính `overall_status` của từng tập). Nếu dùng Git, bỏ qua `publish/` và các thư mục `renders/`, `snapshots/`, `assets/audio/src/` của từng video vì chúng nặng.
 
 ## Làm video bằng prompt
 
@@ -317,7 +322,7 @@ Bạn cũng có thể chỉ cần mô tả điều mình muốn. Claude tự ch�
 
 ## Phong cách của bạn
 
-Agent lưu lại góp ý của bạn để không lặp lại lỗi cũ. Sở thích chung cho mọi video (bao gồm phân vai model và luật checkpoint) nằm trong `AGENTS.md` ở thư mục chứa các video. Góp ý chỉ cho một video nằm trong `AGENTS.md` của video đó (`CLAUDE.md` chỉ tạo thêm khi truyền `--claude-shim` cho Claude Code). Xem [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
+Agent lưu lại góp ý của bạn để không lặp lại lỗi cũ. Sở thích chung cho mọi video (bao gồm phân vai model và luật quản lý `series.json`) nằm trong `AGENTS.md` ở thư mục chứa các video. Góp ý chỉ cho một video nằm trong `AGENTS.md` của video đó (`CLAUDE.md` chỉ tạo thêm khi truyền `--claude-shim` cho Claude Code). Xem [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
 
 ## Giấy phép
 

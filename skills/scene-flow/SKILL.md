@@ -50,7 +50,7 @@ Read the reference before the step. In Claude Code, delegate to the listed sub-a
 | Mix audio | [audio-mix.md](references/audio-mix.md) | none |
 | Write post caption and hashtags | none | sub-agent `caption-writer` |
 | Share a reviewed render to the community showcase | [showcase.md](references/showcase.md) | none |
-| Run voice, ASR, align, 2D scenes, build, snapshots, and checkpoint sync | [alignment.md](references/alignment.md), [verification.md](references/verification.md), [traps.md](references/traps.md) | sub-agent `episode-runner` |
+| Run voice, ASR, align, 2D scenes, build, snapshots, and `series.json` updates | [alignment.md](references/alignment.md), [verification.md](references/verification.md), [traps.md](references/traps.md) | sub-agent `episode-runner` |
 | Clone a reference video into a new theme | all theme guides | sub-agent `theme-designer` |
 | Make a stickman video | [Stickman videos](#stickman-videos) | none |
 
@@ -75,13 +75,13 @@ Every sub-agent inherits the session's model unless the call names one. Name a c
 
 Split multi-episode work into two abstract roles rather than hardcoding model names in the plugin (the author records their current model names and preferred subagent tier in the channel's `AGENTS.md`, and can update them anytime without changing the plugin):
 
-- **Creative / Planning role:** roadmaps (`ROADMAP.md`), topic scouting, script writing (`SCRIPT.md`), fact-checking, script review, theme design.
+- **Creative / Planning role:** series roadmap (`series.json`), topic scouting, script writing (`SCRIPT.md`), fact-checking, script review, theme design.
 - **Execution / Production role:** TTS, ASR, alignment, 2D/3D scene composition, build, lint, snapshots, preview, render.
 
-Two-phase checkpoint handoff & context hygiene:
+Two-phase `series.json` handoff & context hygiene:
 
-- **Two-phase handoff:** Complete Creative / Planning for an episode, update `CHECKPOINT.md` (`status: scripted`) and sync `SERIES.md`, then hand off cleanly to Execution / Production (either by switching the active session model, delegating to subagents, or pinning workers under `/swarm` per `AGENTS.md`).
-- **Thin orchestrator:** Keep only series-level files (`AGENTS.md`, `ROADMAP.md`, `SERIES.md`) in the main conversation. Delegate heavy per-episode steps (`script-writer`, `fact-checker`, `script-reviewer`, `storyboard`, `model-builder`, `scene-composer`, `episode-runner`, `video-reviewer`) to subagents and require concise 5–10 line reports (paths written, metrics, findings, and checkpoint summary) so one conversation can manage an entire multi-episode series without context bloat.
+- **Two-phase handoff:** Complete Creative / Planning for a video, update `series.json` (`python scripts/series.py set <id> --status scripted --summary "..." --continuity "..." --concepts "..."`), then hand off cleanly to Execution / Production (switching the session model, delegating to subagents, or pinning workers under `/swarm` per `AGENTS.md`).
+- **Thin orchestrator:** Keep only `AGENTS.md` and minimal `scripts/series.py context <id>` slices in the main conversation (never read full `series.json` or old `videos/*` folders). Delegate heavy per-episode steps (`script-writer`, `fact-checker`, `script-reviewer`, `storyboard`, `model-builder`, `scene-composer`, `episode-runner`, `video-reviewer`) to subagents and require concise 5–10 line reports back so one conversation can manage an entire multi-episode series without context bloat.
 
 ## Setup
 
@@ -107,7 +107,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
 
 ## Order of work
 
-1. **Read the author style and series checkpoint, then ask for the theme.** Read `AGENTS.md` in the folder that holds the author's projects, or the nearest `AGENTS.md` above the project, such as a channel folder from the `scene-flow-channel` skill. When `SERIES.md` (or `ROADMAP.md`) exists at the channel root, read it for continuity, covered concepts, and prior handoff hooks instead of opening old episode folders under `videos/`. If `AGENTS.md` is missing, ask the author whether to create it from [author/AGENTS.template.md](author/AGENTS.template.md); see [Recording feedback](#recording-feedback). There is no default theme. Before creating any project, ask which of neon3d, toon3d, cleanui, stickman, or clips to use, and mark the latest project's theme as the suggestion when there is one. Never pick a theme the author has not named. Ask for the format in the same message: `9x16` for TikTok, Reels, and Shorts, or `16x9` for YouTube long-form; mark the latest project's `format` in `meta.json` as the suggestion. `16x9` exists for every theme; read [style.md §10](references/style.md#10-formats). Carry the latest project's other style choices forward.
+1. **Read the author style and series context, then ask for the theme.** Read `AGENTS.md` in the folder that holds the author's projects, or the nearest `AGENTS.md` above the project, such as a channel folder from the `scene-flow-channel` skill. When `series.json` exists at the channel root, run `python "<skill>/scripts/series.py" next` or `python "<skill>/scripts/series.py" context <video-id>` for continuity, covered concepts, and brief instead of opening the full JSON or old episode folders under `videos/`. If `AGENTS.md` is missing, ask the author whether to create it from [author/AGENTS.template.md](author/AGENTS.template.md); see [Recording feedback](#recording-feedback). There is no default theme. Before creating any project, ask which of neon3d, toon3d, cleanui, stickman, or clips to use, and mark the latest project's theme as the suggestion when there is one. Never pick a theme the author has not named. Ask for the format in the same message: `9x16` for TikTok, Reels, and Shorts, or `16x9` for YouTube long-form; mark the latest project's `format` in `meta.json` as the suggestion. `16x9` exists for every theme; read [style.md §10](references/style.md#10-formats). Carry the latest project's other style choices forward.
 2. **Get the script.** `SCRIPT.md` holds one sentence per plain line, exactly as spoken. `plan-beats.py` skips lines starting with `#`, `-`, `>`, or `|`, so a markdown table yields zero sentences. Three optional marks, read by `scripts/scriptmd.py`, never reach alignment or captions: a leading `[tense]`, `[normal]`, or `[calm]` sets the delivery, which `tts.py` sends to ElevenLabs and Vibi on `eleven_v3` as an audio tag; a `[pause:0.6s]` line sets the silence after the sentence above it; and `[cười]`, `[thở dài]`, or `[hắng giọng]` inside a sentence is a non-verbal cue that only VieNeu-TTS performs, experimental upstream.
 
    The author may bring a script written anywhere, such as ChatGPT, in any shape: a scene table, labelled prose, or paragraphs. Normalize it into `SCRIPT.md` before step 3:
@@ -117,7 +117,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
    - Carry over what maps onto the marks: tone cues as `[tense]`, `[normal]`, or `[calm]`; a pause without a length as `[pause:0.6s]`; and a laugh, sigh, or throat clear as `[cười]`, `[thở dài]`, or `[hắng giọng]`. Leave out marks the source does not suggest.
    - Run `python "<skill>/scripts/scriptmd.py" SCRIPT.md`. It prints the sentences, or stops on lines that still hold markdown, timestamps, labels, or list numbers.
    - Tell the author what changed, which sentences pass 20 syllables, and that the facts are not checked yet. Do not rewrite the script unless the author asks.
-   - Once the script (and optional fact-check/review) is approved, record `status: scripted` with summary, continuity handoff, and covered concepts in `CHECKPOINT.md` via `python scripts/checkpoint.py set ...` (see [Series checkpoints](#series-checkpoints)).
+   - Once the script (and optional fact-check/review) is approved, record `status: scripted` with summary, continuity handoff, and covered concepts in `series.json` via `python scripts/series.py set <id> --status scripted ...` (see [Series state (`series.json`)](#series-state-seriesjson)).
 3. **Get the voice.** If there is no recording yet, see [Voice sources](#voice-sources).
 4. **Start the project.**
    ```bash
@@ -133,7 +133,7 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
    python scripts/fix-syl.py            # moves starts stamped inside a pause onto the voice
    python scripts/silences.py           # cut points in silence
    ```
-   Trust the map only at 90% exact match or better; below that, rerun ASR with a larger model. Cross-check distinct brand names and numbers directly in `asr-words.json`. After alignment passes, update `CHECKPOINT.md` to `voiced` (or delegate steps 3, 5, 7, 8 to sub-agent `episode-runner`).
+   Trust the map only at 90% exact match or better; below that, rerun ASR with a larger model. Cross-check distinct brand names and numbers directly in `asr-words.json`. After alignment passes, update `series.json` to `voiced` via `python scripts/series.py set . --status voiced` (or delegate steps 3, 5, 7, 8 to sub-agent `episode-runner`).
 6. **Prepare media and models.** On neon3d and toon3d, theme kits hold only the look and the stage; every character and object the storyboard needs is a model in the project's `vignettes/<name>/`. For each model the storyboard lists, reuse it from the channel library `<channel>/library/<theme>/<name>/` by copying the folder into `vignettes/`, or build it. Use the sub-agent `model-builder` where sub-agents exist; otherwise follow `agents/model-builder.md` in the plugin root yourself. Save a new model to the channel library only after the author agrees. The model contract is in the theme guide's "Models" section. Retime recordings and blur private data with `scripts/make-media.py`. Capture public pages with `node scripts/cdp.mjs shot <url> research/shots/x.png --w 1280 --dpr 2`. Use official logo files only; never generate or trace a logo. For pictures of an idea, use licensed stock through `media-use` first; use text-to-image on the Colab media server or an image tool in the agent session only when no stock fits; see [style.md §5](references/style.md#5-real-media).
 7. **Compose.** Build scenes in `parts/` at syllable times from `syl-times.json`. On 3D themes, compose each vignette in `vignettes/<id>.js` with the sub-agent `scene-composer` where sub-agents exist; otherwise follow `agents/scene-composer.md` in the plugin root yourself. Per-project settings:
 
@@ -153,13 +153,13 @@ No mascot ships. The author may add a transparent `.webm`; its size and placemen
    npx hyperframes snapshot --at 45.5 --no-end --zoom "#b-glyph" -o snapshots/zoom
    node "<motion-doctrine>/scripts/seam-gate.mjs" verify --ledger ledger.json --url http://127.0.0.1:3002
    ```
-   Snapshot 0.2 to 0.4 s after every cut, and zoom on every icon. Set `CHROME_PATH` to the HyperFrames headless Chrome for `seam-gate.mjs`. Verify sync against the recording with `scripts/audit-sync.py`, never against captions. Update `CHECKPOINT.md` to `built` once build and snapshot verification pass.
+   Snapshot 0.2 to 0.4 s after every cut, and zoom on every icon. Set `CHROME_PATH` to the HyperFrames headless Chrome for `seam-gate.mjs`. Verify sync against the recording with `scripts/audit-sync.py`, never against captions. Update `series.json` to `built` via `python scripts/series.py set . --status built` once build and snapshot verification pass.
 9. **Hand over the preview.** Run `npx hyperframes preview --background` and give the author the URL.
 10. **Render only when the author asks.**
     ```bash
     npx --yes hyperframes@0.9.84 render --browser-gpu -o renders/<name>.mp4
     ```
-    Add `--player-ready-timeout 180000`. The summary's second line must say `hardware gpu`; `software gpu` means the capture ran on the CPU. If render says "Chrome not found" while snapshot works, see the `~/.cache` entry in [traps.md](references/traps.md). After render succeeds (or when published/completed), update `CHECKPOINT.md` to `rendered` / `done`.
+    Add `--player-ready-timeout 180000`. The summary's second line must say `hardware gpu`; `software gpu` means the capture ran on the CPU. If render says "Chrome not found" while snapshot works, see the `~/.cache` entry in [traps.md](references/traps.md). After render succeeds (or when published/completed), update `series.json` via `python scripts/series.py set . --status rendered --render renders/<name>.mp4`.
 11. **Publish only when the author asks.** See [Publishing via Postiz](#publishing-via-postiz).
 12. **Offer the showcase once.** After the author has reviewed a render, ask once whether to share the project to the community showcase. Share only when the author agrees; see [showcase.md](references/showcase.md).
 
@@ -219,17 +219,19 @@ python scripts/postiz.py renders/<file>.mp4
 - When `postiz-receipt.json` shows the file was already posted, `--schedule` and `--now` are refused unless `--again` is passed; a draft only warns.
 - Setup: [user guide §6](https://github.com/Thanhloi-lab/scene-flow/blob/main/USER-GUIDE.md#6-publishing-with-postiz).
 
-## Series checkpoints
+## Series state (`series.json`)
 
-Multi-episode channels and courses track continuity in two tiers using `scripts/checkpoint.py`:
+Multi-episode channels and courses store their unified roadmap, multi-format episodes (`9x16` parts and/or `16x9`), video statuses, and summaries in a single `series.json` at the channel root, managed by `scripts/series.py`:
 
-| Tier | File | Purpose |
-|---|---|---|
-| Episode | `CHECKPOINT.md` in the video folder | Status (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `published` -> `done`), summary, continuity handoff, covered concepts/terms, reusable assets, and production notes |
-| Series | `SERIES.md` in the channel root | Auto-synced episode index + compact digests across `videos/*`; read this instead of re-reading old episode folders |
+| Command | Purpose |
+|---|---|
+| `python scripts/series.py status` / `next` | Compact episode progress (`overall_status` auto-computed) and next unfinished videos |
+| `python scripts/series.py context <target>` | Compact ~25–45 line context slice (target brief, previous 2 summaries, covered concepts); use instead of reading full `series.json` or old `videos/*` folders |
+| `python scripts/series.py spawn <id>` | Create flat `videos/<YYYY-MM>-<slug>/` folder via `new-project.py` with branding and record `folder` in `series.json` |
+| `python scripts/series.py set . --status <s> ...` | Update video milestone (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `published` -> `done`), summary, continuity, and concepts; auto-updates `overall_status` |
+| `python scripts/series.py render-md` | Export a read-only `SERIES.md` overview for human browsing |
 
-- New episodes MUST read `SERIES.md` (and `ROADMAP.md` if present) before drafting or planning visuals.
-- Update at milestones: `python scripts/checkpoint.py set . --status <status> --summary "..." --continuity "..." --concepts "..."` (auto-syncs `SERIES.md` when inside a channel), or `python scripts/checkpoint.py sync` at the channel root.
+- Every new episode MUST run `scripts/series.py context <target>` before drafting scripts or storyboards.
 
 ## Recording feedback
 

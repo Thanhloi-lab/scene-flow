@@ -29,7 +29,7 @@ PIPELINE = [
     "colab.py", "prep-voice.py", "tts.py", "asr.py", "plan-beats.py", "align-asr.py", "syl-times.py", "fix-syl.py", "silences.py",
     "karaoke.py", "add-sfx.py", "build.py", "look.py", "make.sh", "make-media.py", "cdp.mjs", "sheet.py", "edit_helpers.py",
     "audit-sync.py", "word-times.py", "install-map.py", "resfx.py", "synth-sfx.py",
-    "postiz.py", "sfx-gain.py", "settings.py", "scriptmd.py", "lint.py", "gen-media.py", "checkpoint.py",
+    "postiz.py", "sfx-gain.py", "settings.py", "scriptmd.py", "lint.py", "gen-media.py", "series.py",
 ]
 # (skill source, project destination)
 ASSETS = [
@@ -130,8 +130,6 @@ if a.claude_shim:
 if a.force or not os.path.exists(meta) or json.load(io.open(meta, encoding="utf-8")).get("id") == "my-video":
     json.dump({"id": pid, "name": name, "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "theme": a.theme, "format": a.format},
               io.open(meta, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-ckpt_cmd = [sys.executable, os.path.join(SKILL, "scripts", "checkpoint.py"), "init", dest, "--no-sync"] + (["--force"] if a.force else [])
-subprocess.run(ckpt_cmd, check=True)
 pkg = os.path.join(dest, "package.json")
 p = json.load(io.open(pkg, encoding="utf-8"))
 if p.get("name") in (None, "my-video"):

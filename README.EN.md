@@ -3,7 +3,7 @@
 [![CI](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/Thanhloi-lab/scene-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[Tiếng Việt](README.md) · Forked from [sitien173/scene-flow](https://github.com/sitien173/scene-flow), personalized for Antigravity IDE, generic `AGENTS.md` templates, local VieNeu-TTS, two-tier series checkpoints (`SERIES.md` + `CHECKPOINT.md`), and flexible model roles.
+[Tiếng Việt](README.md) · Forked from [sitien173/scene-flow](https://github.com/sitien173/scene-flow), personalized for Antigravity IDE, generic `AGENTS.md` templates, local VieNeu-TTS, unified `series.json` state (`scripts/series.py`) for multi-format series (`9x16`/`16x9`), and flexible model roles.
 
 scene-flow turns a script and a voice recording into a 9:16 video for TikTok, Reels, and YouTube Shorts, or a 16:9 video for YouTube. Pictures, captions, and sound effects follow the voice word by word. You describe the video in plain language, review it in your browser, and ask for changes until you are happy. Claude exports the MP4 only when you ask.
 
@@ -183,32 +183,37 @@ If you have no idea yet, Claude asks what you like, who you want to talk to, and
 
 ```text
 <channel-name>/
-├── AGENTS.md              # channel-wide rules: voice, branding, hashtags, model roles, checkpoint policy
-├── SERIES.md              # auto-synced index & compact digests across videos/*/CHECKPOINT.md
+├── AGENTS.md              # channel-wide rules: voice, branding, hashtags, model roles, series.json policy
+├── series.json            # single source of truth: roadmap, multi-format episodes (9x16/16x9), status & summaries
+├── SERIES.md              # optional read-only Markdown overview exported via `python scripts/series.py render-md`
 ├── CLAUDE.md              # optional (Claude Code only): @AGENTS.md
 ├── brand/
 │   ├── brand.json         # channel name, logo file, slogan
 │   └── logos/             # the channel's official logos
 ├── new-video.sh           # creates a new video and applies the branding; new-video.ps1 on Windows
 ├── videos/
-│   └── <yyyy-mm>-<slug>/  # each video is its own scene-flow project (includes AGENTS.md & CHECKPOINT.md)
+│   └── <yyyy-mm>-<slug>/  # each video is its own scene-flow project (includes AGENTS.md)
 └── publish/
     └── <yyyy-mm>-<slug>.mp4
 ```
 
-Create a new video for the channel:
+Create a new video for the channel (from `series.json` or standalone):
 
 ```bash
+python scripts/series.py spawn <video-id>
+# or standalone:
 ./new-video.sh <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice file]
 ```
 
 On Windows:
 
 ```powershell
+python scripts\series.py spawn <video-id>
+# or standalone:
 powershell -ExecutionPolicy Bypass -File .\new-video.ps1 <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice file]
 ```
 
-Put what applies to every video of the channel in `AGENTS.md`, for example brand colors, address terms, **Creative / Planning** vs **Execution / Production** model roles, a fixed closing line, or "at most 5 hashtags, always include #xuhuong". For multi-episode series in Antigravity, the orchestrator follows a **Thin Orchestrator** flow: read `SERIES.md` instead of re-reading old episode folders under `videos/`, delegate heavy steps to sub-agents (including `episode-runner` at `inherit` tier for TTS/ASR/align/2D scenes/build/snapshots), and sync milestones via `scripts/checkpoint.py` (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `done`). If you use Git, ignore `publish/` and each video's `renders/`, `snapshots/`, and `assets/audio/src/` folders, since they are large.
+Put what applies to every video of the channel in `AGENTS.md`, for example brand colors, address terms, **Creative / Planning** vs **Execution / Production** model roles, a fixed closing line, or "at most 5 hashtags, always include #xuhuong". For multi-episode series in Antigravity, the orchestrator follows a **Thin Orchestrator** flow: query compact context via `python scripts/series.py context <video-id>` instead of reading full `series.json` or old episode folders under `videos/`, delegate heavy steps to sub-agents (including `episode-runner` at `inherit` tier for TTS/ASR/align/2D scenes/build/snapshots), and update milestones via `scripts/series.py set` (`planned` -> `scripted` -> `voiced` -> `built` -> `rendered` -> `published` -> `done`, auto-computing each episode's `overall_status`). If you use Git, ignore `publish/` and each video's `renders/`, `snapshots/`, and `assets/audio/src/` folders, since they are large.
 
 ## Make a video with prompts
 
@@ -352,7 +357,7 @@ You can also just describe what you want. Claude picks the right step.
 
 ## Your style
 
-The agent saves your feedback so it does not repeat a mistake. Preferences for all your videos (including model roles and checkpoint policy) go in `AGENTS.md` in the folder that holds them; feedback for one video goes in that video's `AGENTS.md` (`CLAUDE.md` is only added when `--claude-shim` is passed for Claude Code). See [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
+The agent saves your feedback so it does not repeat a mistake. Preferences for all your videos (including model roles and `series.json` workflow) go in `AGENTS.md` in the folder that holds them; feedback for one video goes in that video's `AGENTS.md` (`CLAUDE.md` is only added when `--claude-shim` is passed for Claude Code). See [Keeping feedback for later videos](USER-GUIDE.md#keeping-feedback-for-later-videos).
 
 ## License
 

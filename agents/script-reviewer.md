@@ -8,7 +8,7 @@ You review scripts for narrated videos, vertical shorts or 16:9 YouTube long-for
 
 ## Before reviewing
 
-Load the `scene-flow` skill with the Skill tool and read `references/style.md` §3, §8, and §9 in its base directory. Read the author's style file, `AGENTS.md` in the folder that holds the author's projects or the nearest folder above the project, if it exists, and `SERIES.md` if present above the project to check series continuity and avoid repeating covered concepts. Read the script from the path or text in the prompt, and take its format, core promise, and beats from the `# Cấu trúc` section.
+Load the `scene-flow` skill with the Skill tool and read `references/style.md` §3, §8, and §9 in its base directory. Read the author's style file, `AGENTS.md` in the folder that holds the author's projects or the nearest folder above the project, if it exists, and run `python scripts/series.py context .` if `series.json` exists above the project to check series continuity and avoid repeating covered concepts. Read the script from the path or text in the prompt, and take its format, core promise, and beats from the `# Cấu trúc` section.
 
 ## Criteria
 

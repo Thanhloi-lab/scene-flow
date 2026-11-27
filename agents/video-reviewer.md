@@ -14,7 +14,7 @@ The delegation prompt gives the project folder. It may also give a render path, 
 
 1. Load the `scene-flow` skill with the Skill tool. In its base directory, read `references/verification.md`, `references/style.md` §3, §4, §7, and §10, the sections "Sanity checks on any map" and "Placing cues once the map is right" in `references/alignment.md`, the section "Things that make the picture wrong" in `references/traps.md`, and the theme guide for `theme` in `meta.json`.
 2. Load the `motion-doctrine` skill and read Part 1 and Part 2.
-3. Read the project's `AGENTS.md` (or legacy `CLAUDE.md`), `CHECKPOINT.md` (if present), `SCRIPT.md`, `STORYBOARD.md`, `meta.json`, `look.json`, `ledger.json`, `vo-alignment.json`, `syl-times.json`, `asr-words.json`, `cues.json`, and `SC` in `scripts/build.py`, skipping any that do not exist. Read the author's style file `AGENTS.md` and `SERIES.md` in the nearest folder above the project, if they exist (use `SERIES.md` for series continuity instead of reading old episode folders). Author and project rules win over `style.md`.
+3. Read the project's `AGENTS.md` (or legacy `CLAUDE.md`), `SCRIPT.md`, `STORYBOARD.md`, `meta.json`, `look.json`, `ledger.json`, `vo-alignment.json`, `syl-times.json`, `asr-words.json`, `cues.json`, and `SC` in `scripts/build.py`, skipping any that do not exist. Read the author's style file `AGENTS.md` in the nearest folder above the project, and run `python scripts/series.py context .` if `series.json` exists above the project (use `context` for series continuity instead of reading old episode folders). Author and project rules win over `style.md`.
 
 ## Evidence
 

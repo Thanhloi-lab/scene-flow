@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create videos/<yyyy-mm>-<slug>/ with scene-flow, then apply the branding from brand/brand.json.
+# Create videos/<yyyy-mm>-<slug>/ with scene-flow, then apply branding from brand/brand.json (or use: python3 "$SKILL/scripts/series.py" spawn <video-id>).
 # usage: ./new-video.sh [--format 9x16|16x9] <slug> "Video name" <neon3d|toon3d|cleanui|stickman|clips> [voice-recording]
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -40,7 +40,7 @@ open(sys.argv[1], "w", encoding="utf-8").write(src)
 if not brand.get("logo"):
     print("brand/brand.json has no logo; the end card keeps the template logo")
 PY
-if [ -f "$SKILL/scripts/checkpoint.py" ]; then
-  python3 "$SKILL/scripts/checkpoint.py" sync .
+if [ -f series.json ] && [ -f "$SKILL/scripts/series.py" ]; then
+  python3 "$SKILL/scripts/series.py" set "$SLUG" --folder "$DEST" --if-exists
 fi
 echo "Created $DEST"
