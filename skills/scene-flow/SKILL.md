@@ -30,6 +30,7 @@ Read the reference before the step. In Claude Code, delegate to the listed sub-a
 | Task | Read | Invoke |
 |---|---|---|
 | Set up a channel folder for many videos, or suggest channel ideas | none | skill `scene-flow-channel` |
+| Batch pre-produce 3–10 videos (spawn, script, fact-check, storyboard, handoff) | `series.json` | skill `scene-flow-batch` |
 | Find a video topic | none | sub-agent `topic-scout` |
 | Write or revise `SCRIPT.md` | [style.md §8 and §9](references/style.md#9-the-script) | sub-agent `script-writer` |
 | Fact-check the script | [style.md §8](references/style.md#8-content-and-accuracy) | sub-agent `fact-checker` |

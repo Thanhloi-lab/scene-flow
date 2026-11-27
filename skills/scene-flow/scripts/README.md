@@ -46,7 +46,7 @@ python scripts/audit-sync.py 0 110       # every cue vs the sentence playing the
 | script | generic? | edit per project |
 |---|---|---|
 | `new-project.py` | **yes** | — run from the skill: shared template + selected theme + scripts + assets into a new folder; `--theme neon3d|toon3d|cleanui|stickman|clips` (required); `--format 9x16|16x9`, default 9x16, 16x9 for every theme |
-| `series.py` | **yes** | — manage unified `series.json` (`init`, `add-episode`, `add-video`, `status`, `next`, `context`, `spawn`, `set`, `validate`, `render-md`) for multi-format series |
+| `series.py` | **yes** | — manage unified `series.json` (`init`, `add-episode`, `add-video`, `status`, `next`, `context`, `spawn`, `set`, `validate`, `render-md`, `relink-skills`) for multi-format series |
 | `prep-voice.py` | **yes** | `--tempo` only when the author chooses a faster read |
 | `tts.py` | **yes** | — Vietnamese voice from SCRIPT.md via VieNeu-TTS on Colab, or on this machine with `--provider local`: default voice Hải Đăng, `--voice <preset>`, `--ref <clip.wav>`, `--list`; or via Vibi with `--provider vibi` (`VIBI_API_KEY` from `.env`, `--voice <ElevenLabs id>`, `--lang`, `--model`); or via the ElevenLabs API with `--provider elevenlabs` (`ELEVENLABS_API_KEY` from `.env`, same options plus `--list`); applies the `scriptmd.py` marks; levels it with prep-voice.py |
 | `asr.py` | mostly | `language="vi"`; model as argv (`small`, `medium`) via OpenAI Whisper on Colab, or whisper.cpp on this machine with `--local` through `hyperframes transcribe` |

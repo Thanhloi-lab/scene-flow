@@ -699,6 +699,36 @@ def cmd_render_md(args):
     print(f"rendered: {out_path} ({len(eps)} episodes, {len(active_digests)} active/completed videos)")
 
 
+def cmd_relink_skills(args):
+    if args.file:
+        channel_dir = os.path.dirname(resolve_series_path(args.file))
+    else:
+        found = find_series_file()
+        if found:
+            channel_dir = os.path.dirname(found)
+        elif os.path.isdir(os.path.join(os.getcwd(), "videos")):
+            channel_dir = os.path.abspath(os.getcwd())
+        else:
+            sys.exit("series.json or videos/ folder not found (pass --file or run from channel root)")
+
+    videos_dir = os.path.join(channel_dir, "videos")
+    if not os.path.isdir(videos_dir):
+        sys.exit(f"no videos/ folder found under {channel_dir}")
+
+    skill = resolve_skill_dir(args.skill)
+    skills_root = os.path.dirname(skill)
+    count = 0
+    for entry in sorted(os.listdir(videos_dir)):
+        proj = os.path.join(videos_dir, entry)
+        if not os.path.isdir(proj):
+            continue
+        if os.path.isfile(os.path.join(proj, "meta.json")) or os.path.isdir(os.path.join(proj, "scripts")):
+            with open(os.path.join(proj, ".skills-dir"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(skills_root + "\n")
+            count += 1
+    print(f"relinked {count} project(s) -> {skills_root}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Unified series.json manager for scene-flow.")
     ap.add_argument("--file", default=None, help="Path to series.json (auto-discovers upward by default)")
@@ -778,6 +808,9 @@ def main(argv=None):
     p_md = sub.add_parser("render-md", parents=[sub_common], help="Generate read-only SERIES.md summary from series.json")
     p_md.add_argument("-o", "--output", default=None)
 
+    p_rel = sub.add_parser("relink-skills", parents=[sub_common], help="Rewrite videos/*/.skills-dir to this machine's plugin path")
+    p_rel.add_argument("--skill", default=None)
+
     args = ap.parse_args(argv)
     if not args.file and getattr(args, "sub_file", None):
         args.file = args.sub_file
@@ -801,6 +834,8 @@ def main(argv=None):
         cmd_validate(args)
     elif args.cmd == "render-md":
         cmd_render_md(args)
+    elif args.cmd == "relink-skills":
+        cmd_relink_skills(args)
 
 
 if __name__ == "__main__":
