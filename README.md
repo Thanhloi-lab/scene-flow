@@ -26,7 +26,7 @@ Chọn một giọng và giữ cố định cho mọi video của kênh. scene-f
 | Tự thu giọng | Micro và một chỗ yên tĩnh. Đây là cách tạo dấu ấn rõ nhất. | Không có |
 | Vibi, giọng ElevenLabs | Dòng `VIBI_API_KEY` trong `~/.config/scene-flow/.env`. Vibi tính credit theo số ký tự của kịch bản. | Quang Toan |
 | ElevenLabs API | Dòng `ELEVENLABS_API_KEY` trong `~/.config/scene-flow/.env`. ElevenLabs tính credit theo số ký tự của kịch bản. | Quang Toan |
-| VieNeu-TTS (Local hoặc Google Colab) | Chạy thẳng trên máy với `python scripts/tts.py --provider local`, hoặc qua `colab` khi dùng GPU Colab. Không tính phí theo ký tự. | Hải Đăng |
+| VieNeu-TTS (Local hoặc Google Colab) | Chạy thẳng trên máy với `python scripts/tts.py --provider local` (hoặc qua `.venv` riêng của `VieNeu-TTS` như `VIENEU_PYTHON` trong `~/.config/scene-flow/.env`, chạy được cả trên CPU via ONNX), hoặc qua `colab` khi dùng GPU Colab. Không tính phí theo ký tự. | Hải Đăng |
 
 Chưa biết chọn giọng nào thì chỉ cần chọn nguồn giọng, scene-flow dùng giọng mặc định của nguồn đó. Muốn giọng AI giống giọng thật của bạn thì nhờ Claude nhái giọng từ một đoạn thu mẫu. Chỉ nhái giọng của chính bạn hoặc của người đã đồng ý. Cách chọn giọng chi tiết ở [Chọn giọng đọc](#3-chọn-giọng-đọc).
 
@@ -102,6 +102,8 @@ Khi dựng video và xem thử / xuất MP4 (lệnh `npx` chuẩn theo flow mớ
 npx --yes hyperframes@0.9.84 preview --background
 npx --yes hyperframes@0.9.84 render --browser-gpu --player-ready-timeout 180000 -o renders/<name>.mp4
 ```
+
+Để xem thử nhiều project mà không cần gõ tay lệnh `preview` từng thư mục, chạy **SceneFlow Preview Studio** (`Start-Preview-Studio.bat` trên Windows hoặc `node preview-studio/server.mjs` tại `http://127.0.0.1:4173`): chọn thư mục gốc, tự scan danh sách video và chuyển dự án trên port `3002` bằng một cú click.
 
 Nhận dạng giọng nói và giọng AI có thể chạy local (VieNeu-TTS `--provider local`) hoặc trên Google Colab ([hướng dẫn sử dụng](USER-GUIDE.md#voiceover)).
 
@@ -220,7 +222,7 @@ Nếu bạn chưa có file giọng, Claude đưa ra bốn lựa chọn theo th�
 | Tự thu giọng | `File giọng đọc: recordings/voice.wav` | Thu theo đúng `SCRIPT.md`. Claude có thể đưa từng câu để bạn đọc. |
 | Vibi, giọng ElevenLabs | `Dùng giọng Vibi` | Dòng `VIBI_API_KEY` trong `~/.config/scene-flow/.env`. Vibi tính credit theo số ký tự của kịch bản. |
 | ElevenLabs API | `Dùng giọng ElevenLabs` | Dòng `ELEVENLABS_API_KEY` trong `~/.config/scene-flow/.env`. ElevenLabs tính credit theo số ký tự của kịch bản. Giọng lấy từ Voice Library phải được thêm vào tài khoản trước. |
-| VieNeu-TTS trên Google Colab | `Dùng giọng AI miễn phí` | Lệnh `colab` đã đăng nhập tài khoản Google của bạn. Không tính phí theo ký tự, nhưng tốn compute unit của Colab. |
+| VieNeu-TTS (Local hoặc Google Colab) | `Dùng giọng AI miễn phí` | Lệnh `colab` đã đăng nhập tài khoản Google của bạn, hoặc `VieNeu-TTS` local (`VIENEU_PYTHON` trỏ tới `.venv` của `VieNeu-TTS` trong `~/.config/scene-flow/.env`, chạy được trên CPU/GPU). Không tính phí theo ký tự. |
 
 Muốn để mặc định thì không cần nêu tên giọng. Giọng mặc định của VieNeu-TTS là Hải Đăng, của Vibi và ElevenLabs là Quang Toan. Muốn chọn giọng khác:
 

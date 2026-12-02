@@ -26,7 +26,7 @@ Pick one voice and keep it for every video on the channel. scene-flow supports f
 | Your own recording | A microphone and a quiet room. This is the most distinctive choice. | None |
 | Vibi, ElevenLabs voices | A `VIBI_API_KEY` line in `~/.config/scene-flow/.env`. Vibi charges credits per character of the script. | Quang Toan |
 | ElevenLabs API | An `ELEVENLABS_API_KEY` line in `~/.config/scene-flow/.env`. ElevenLabs charges credits per character of the script. | Quang Toan |
-| VieNeu-TTS (Local or Google Colab) | Run locally with `python scripts/tts.py --provider local`, or on Colab via `colab`. No per-character charge. | Hải Đăng |
+| VieNeu-TTS (Local or Google Colab) | Run locally with `python scripts/tts.py --provider local` (or with a standalone `VieNeu-TTS` `.venv` Python via `VIENEU_PYTHON` in `~/.config/scene-flow/.env`; works on CPU via ONNX as well as GPU), or on Colab via `colab`. No per-character charge. | Hải Đăng |
 
 If you are not sure which voice to use, just pick a source and scene-flow uses that source's default voice. For an AI voice that sounds like you, ask Claude to clone it from a sample recording. Clone only your own voice or the voice of someone who has agreed. Details are in [Choose a voice](#3-choose-a-voice).
 
@@ -102,6 +102,8 @@ Standard `npx` preview and GPU render commands used by the pipeline:
 npx --yes hyperframes@0.9.84 preview --background
 npx --yes hyperframes@0.9.84 render --browser-gpu --player-ready-timeout 180000 -o renders/<name>.mp4
 ```
+
+To browse and preview multiple projects from one dashboard without manually running `preview` on port `3002` per folder, launch **SceneFlow Preview Studio** (`Start-Preview-Studio.bat` on Windows or `node preview-studio/server.mjs` at `http://127.0.0.1:4173`): pick a root folder, scan all projects, and click any card to switch and embed its Studio preview.
 
 Speech recognition and AI voice can run locally (VieNeu-TTS `--provider local`) or on Google Colab. Setup is in the [user guide](USER-GUIDE.md#voiceover).
 
@@ -255,7 +257,7 @@ If you have no voice file yet, Claude offers four options in this order:
 | Your own recording | `Voice file: recordings/voice.wav` | Record from `SCRIPT.md`. Claude can give you the script one sentence at a time. |
 | Vibi, ElevenLabs voices | `Use a Vibi voice` | A `VIBI_API_KEY` line in `~/.config/scene-flow/.env`. Vibi charges credits per character of the script. |
 | ElevenLabs API | `Use an ElevenLabs voice` | An `ELEVENLABS_API_KEY` line in `~/.config/scene-flow/.env`. ElevenLabs charges credits per character of the script. A Voice Library voice must be added to your account first. |
-| VieNeu-TTS on Google Colab | `Use the free AI voice` | The `colab` CLI signed in to your Google account. No per-character charge, but it spends Colab compute units. |
+| VieNeu-TTS (Local or Google Colab) | `Use the free AI voice` | Either a standalone local `VieNeu-TTS` `.venv` (`VIENEU_PYTHON` in `~/.config/scene-flow/.env`, runs on CPU via ONNX or GPU), or the `colab` CLI signed in to your Google account. No per-character charge. |
 
 To keep the default, do not name a voice. The VieNeu-TTS default is Hải Đăng; the Vibi and ElevenLabs default is Quang Toan. To pick another voice:
 

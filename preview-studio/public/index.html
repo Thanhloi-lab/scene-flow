@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SceneFlow Preview Studio</title>
+  <link rel="stylesheet" href="/__sf/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-bar">
+        <div class="brand-logo">SF</div>
+        <div>
+          <div class="brand-title">SceneFlow Preview</div>
+          <div class="brand-sub">Chọn thư mục · Scan · Xem ngay</div>
+        </div>
+      </div>
+
+      <section class="root-box">
+        <label class="field-label" for="rootInput">Thư mục gốc / Kênh</label>
+        <div class="root-input-row">
+          <input id="rootInput" type="text" placeholder="VD: C:\PersonalProject\TiktokShort" spellcheck="false">
+          <button id="scanBtn" class="btn btn-primary" type="button">Scan</button>
+        </div>
+        <div class="root-actions-row">
+          <button id="browseBtn" class="btn btn-ghost btn-sm" type="button">📂 Chọn thư mục...</button>
+          <span id="scanMeta" class="scan-meta">Chưa scan</span>
+        </div>
+        <div id="savedRoots" class="saved-roots"></div>
+      </section>
+
+      <section class="filter-box">
+        <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên project, slug, theme...">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all" type="button">Tất cả</button>
+          <button class="pill" data-filter="built" type="button">Đã build</button>
+          <button class="pill" data-filter="9x16" type="button">9:16</button>
+          <button class="pill" data-filter="16x9" type="button">16:9</button>
+        </div>
+      </section>
+
+      <div id="projectList" class="project-list">
+        <div class="empty-hint">Chọn hoặc nhập thư mục gốc rồi bấm <strong>Scan</strong> để liệt kê toàn bộ video project.</div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <header class="stage-bar">
+        <div class="stage-info">
+          <span id="statusDot" class="status-dot idle"></span>
+          <div class="stage-titles">
+            <div id="activeTitle" class="active-title">Chưa chọn project</div>
+            <div id="activeSub" class="active-sub">Chọn một project ở danh sách bên trái để chạy HyperFrames Studio (:3002)</div>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button id="openTabBtn" class="btn btn-ghost" type="button" disabled>↗ Mở tab mới</button>
+          <button id="reloadBtn" class="btn btn-ghost" type="button" disabled>↻ Reload</button>
+          <button id="openDirBtn" class="btn btn-ghost" type="button" disabled>📁 Mở thư mục</button>
+          <button id="stopBtn" class="btn btn-danger" type="button" disabled>■ Dừng</button>
+          <button id="toggleLogBtn" class="btn btn-ghost" type="button">Log</button>
+        </div>
+      </header>
+
+      <div class="stage-body">
+        <div id="emptyStage" class="empty-stage">
+          <div class="empty-card">
+            <div class="empty-icon">🎬</div>
+            <h2>Sẵn sàng Preview</h2>
+            <p>Không cần mở CMD hay gõ lệnh port <code>3002</code> thủ công nữa. Chọn một project đã build bên trái, hệ thống sẽ tự bật HyperFrames Studio và hiển thị ngay tại đây.</p>
+          </div>
+        </div>
+
+        <div id="loadingOverlay" class="loading-overlay hidden">
+          <div class="spinner"></div>
+          <div id="loadingText">Đang khởi động HyperFrames Studio trên port 3002...</div>
+        </div>
+
+        <iframe id="studioFrame" class="studio-frame hidden" title="HyperFrames Studio"></iframe>
+
+        <section id="logDrawer" class="log-drawer hidden">
+          <div class="log-header">
+            <span>HyperFrames Server Log</span>
+            <button id="closeLogBtn" class="btn btn-ghost btn-sm" type="button">Đóng</button>
+          </div>
+          <pre id="logContent" class="log-content"></pre>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- In-app Folder Browser Modal (instant, cross-platform, never hangs) -->
+  <div id="folderModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="folderModalTitle">Chọn thư mục gốc / Kênh</h3>
+          <div class="modal-sub">Mở vào thư mục chứa các project video (hoặc có <code>series.json</code>) rồi bấm chọn</div>
+        </div>
+        <button id="closeFolderModalBtn" class="btn btn-ghost btn-sm" type="button">✕ Đóng</button>
+      </div>
+      <div class="modal-nav">
+        <div id="drivePills" class="drive-pills"></div>
+        <div class="modal-path-row">
+          <button id="upDirBtn" class="btn btn-ghost btn-sm" type="button">⬆ Lên 1 cấp</button>
+          <input id="modalPathInput" type="text" spellcheck="false" placeholder="Nhập đường dẫn rồi Enter...">
+          <button id="goDirBtn" class="btn btn-ghost btn-sm" type="button">Đi tới</button>
+        </div>
+      </div>
+      <div id="folderEntries" class="folder-entries"></div>
+      <div class="modal-foot">
+        <span id="modalCurrentLabel" class="modal-current"></span>
+        <div class="modal-foot-actions">
+          <button id="cancelFolderBtn" class="btn btn-ghost" type="button">Hủy</button>
+          <button id="selectFolderBtn" class="btn btn-primary" type="button">✓ Chọn thư mục này &amp; Scan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/__sf/app.js"></script>
+</body>
+</html>
