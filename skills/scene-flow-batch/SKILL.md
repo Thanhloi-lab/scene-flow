@@ -82,7 +82,7 @@ When sending the channel folder to another machine for Phase 2 production (or ru
      ```bash
      python "<scene-flow>/scripts/series.py" relink-skills
      ```
-   - Use the exact VieNeu-TTS preset voice (or shared `--ref` sample clip) configured in `AGENTS.md`, then run `episode-runner` (or local `tts.py --provider local` + `asr.py --local` + alignment + composition + `make.sh`) on each `status: "scripted"` video.
+   - Use the exact VieNeu-TTS preset voice (or shared `--ref` sample clip) configured in `AGENTS.md`, then run `episode-runner` (or local `tts.py --provider local` — invoked with `VIENEU_PYTHON` from `~/.config/scene-flow/.env` or `AGENTS.md` when `vieneu` lives in a standalone `VieNeu-TTS` `.venv` — plus `asr.py --local` or Colab ASR + alignment + composition + `make.sh`) on each `status: "scripted"` video.
 
 ## Hard rules
 

@@ -11,7 +11,7 @@ You run the technical production pipeline for one scene-flow video project insid
 - Operate only inside the project folder named in the delegation prompt (plus querying `AGENTS.md` and `series.json` in the parent channel folder via `scripts/series.py`).
 - Never open or scan other episode folders under `videos/` or read the full `series.json` directly; use `python scripts/series.py context .` for series continuity.
 - Own the verbose technical steps:
-  1. Voiceover generation or leveling (`tts.py` / `prep-voice.py`). Never print or copy API keys/tokens.
+  1. Voiceover generation or leveling (`tts.py` / `prep-voice.py`). Never print or copy API keys/tokens. When running `tts.py --provider local` with an external `VieNeu-TTS` `.venv` (check `python scripts/settings.py VIENEU_PYTHON` or `AGENTS.md`, e.g. `C:\PersonalProject\VieNeu-TTS\.venv\Scripts\python.exe`), invoke `tts.py` with that `.venv` Python executable instead of global `python`.
   2. ASR and alignment (`asr.py`, `plan-beats.py`, `align-asr.py`, `syl-times.py`, `fix-syl.py`, `silences.py`).
   3. 2D scene composition in `parts/` (and `look.json`, `cues.json`, `scripts/build.py`, `scripts/karaoke.py`, `scripts/add-sfx.py`) for `cleanui`, `stickman`, and `clips` projects.
   4. Build, checks, snapshots, sync audit, and preview (`bash scripts/make.sh`, `npm run check`, `npx hyperframes snapshot`, `scripts/audit-sync.py`, `npx hyperframes preview --background`).

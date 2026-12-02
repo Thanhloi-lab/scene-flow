@@ -16,6 +16,10 @@ right heading: the rule, then the reason in one line.
   and in captions.
 - When a recording runs long, the author has preferred a 1.2x time-stretch over tightening
   pauses. Still offer the options.
+- Local VieNeu-TTS (optional, when `vieneu` lives in a standalone `.venv` instead of global Python):
+  run `tts.py --provider local` using `<path-to-VieNeu-TTS>\.venv\Scripts\python.exe` (or set
+  `VIENEU_PYTHON` in `~/.config/scene-flow/.env`, e.g. `C:\PersonalProject\VieNeu-TTS\.venv\Scripts\python.exe`),
+  default voice `Hải Đăng`.
 
 ## Mascot and bookends
 

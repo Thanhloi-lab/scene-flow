@@ -73,18 +73,23 @@ Select one of four audio sources:
      - `python scripts/tts.py` (generate with default voice `Hải Đăng`)
      - `python scripts/tts.py --voice "<name>"` (select voice by name or ID)
      - `python scripts/tts.py --ref "<clip.wav>"` (clone voice from a reference audio clip)
-4. **VieNeu-TTS and whisper.cpp on your own GPU (no Colab)**:
+4. **VieNeu-TTS locally (standalone `.venv` on CPU/GPU) and optional local `whisper.cpp`**:
    - Check the machine once:
      ```bash
      python skills/scene-flow/scripts/gpu-check.py
      ```
      It looks for an NVIDIA GPU or Apple Silicon. On `recommendation: local`, it prints the install steps that are still missing: `vieneu` for the voice, and whisper.cpp for ASR. With an NVIDIA GPU, whisper.cpp must be built with CUDA and the line `HYPERFRAMES_WHISPER_PATH=<path of its whisper-cli>` added to `~/.config/scene-flow/.env`; otherwise `hyperframes transcribe` builds a copy that runs on the CPU only.
-   - Generate the voice and run ASR on this machine. The options are the same as on Colab:
+   - **Using a standalone `VieNeu-TTS` folder (works on CPU via ONNX even without a GPU):** if `VieNeu-TTS` is already cloned with its own `.venv` (for example `C:\PersonalProject\VieNeu-TTS\.venv\Scripts\python.exe` on Windows), run `tts.py --provider local` with that `.venv` Python instead of global `python`, and optionally save `VIENEU_PYTHON=C:\PersonalProject\VieNeu-TTS\.venv\Scripts\python.exe` in `~/.config/scene-flow/.env` (`%USERPROFILE%\.config\scene-flow\.env` on Windows):
+     ```powershell
+     C:\PersonalProject\VieNeu-TTS\.venv\Scripts\python.exe scripts/tts.py --provider local --list
+     C:\PersonalProject\VieNeu-TTS\.venv\Scripts\python.exe scripts/tts.py --provider local --voice "<name>"
+     ```
+   - Or if `vieneu` is installed in your default Python:
      ```bash
      python scripts/tts.py --provider local --voice "<name>"
-     python scripts/asr.py small --local
      ```
-   - The first run downloads the models. On `recommendation: colab`, use option 3.
+   - Run ASR locally with `python scripts/asr.py small --local` (when `whisper-cli` is available), or use Colab (option 3) for ASR when running on CPU without local `whisper-cli`.
+   - The first run downloads the models. On `recommendation: colab` without a local `VieNeu-TTS` `.venv`, use option 3.
 
 ### Optional Assets
 
